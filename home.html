@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accueil vols · Maquette</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F8FB}
+a{color:#0B3C75}a:hover{color:#0F1F33}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #B8430E;outline-offset:2px}
+.rise{animation:rise .5s ease-out backwards}
+a,button,input,select,.vol,.lift{transition:background .18s,transform .18s,box-shadow .18s,border-color .18s}
+.btn:hover{background:#FFA245!important;transform:translateY(-2px);box-shadow:0 8px 16px rgba(242,140,40,.35)}
+.btn:active{background:#E07B18!important;transform:none;box-shadow:none}
+.btn2:hover,.ghost:hover,.chipd:hover,.pill:hover{background:#E3EEF9!important;transform:translateY(-1px)}
+.nb:hover{background:#0F5AAE!important;transform:translateY(-1px)}
+.vol:hover,.lift:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,31,51,.14);border-color:#0B3C75!important}
+.vol:active,.lift:active{transform:none}
+.nav:hover{box-shadow:inset 0 -3px 0 #F28C28}.side:hover{background:rgba(255,255,255,.1)!important}
+input:not([aria-invalid]):hover,select:hover{border-color:#0B3C75!important}input:focus,select:focus{box-shadow:0 0 0 4px rgba(11,60,117,.18)}
+button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!important;cursor:progress}
+@media (prefers-reduced-motion:reduce){.btn:hover,.btn2:hover,.ghost:hover,.chipd:hover,.pill:hover,.nb:hover,.vol:hover,.lift:hover{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sk{background:linear-gradient(90deg,#E1E9F1 25%,#F1F5F9 50%,#E1E9F1 75%);background-size:800px 100%;animation:shimmer 1.4s infinite linear;border-radius:6px}
+@keyframes shimmer{from{background-position:-400px 0}to{background-position:400px 0}}
+.plane{position:absolute;left:0;top:0;offset-path:path('M0 70 Q 260 -30 520 70');offset-rotate:auto;animation:fly 3.2s ease-in-out infinite}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+.bar{position:absolute;inset:0;overflow:hidden}.bar i{position:absolute;top:0;bottom:0;width:40%;background:rgba(15,31,51,.18);animation:slide 1s infinite linear}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}.plane{animation:none}}
+</style>
+
+<style>[data-dc-root]{visibility:hidden}</style>
+</head>
+<body>
+<div data-dc-root>
+
+
+<div style="font-family:Inter,sans-serif;color:#0F1F33;background:#F5F8FB">
+<header style="background:#fff;border-bottom:1px solid #D5DEE8">
+<div style="max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px">
+<a href="home.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F1F33;font:700 20px 'Space Grotesk',sans-serif;min-height:44px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0B3C75"/><path d="M7 8l14 6-14 6 2.5-6z" fill="#fff"/></svg>[MARQUE]</a>
+<nav aria-label="Navigation" style="display:flex;flex-wrap:wrap;gap:0 8px;flex:1;font-size:15px"><a class="nav" href="home.html" style="color:#0B3C75;text-decoration:none;padding:12px 10px;font-weight:700">Vols</a><a class="nav" href="#" style="color:#0F1F33;text-decoration:none;padding:12px 10px;font-weight:500">Destinations</a><a class="nav" href="#" style="color:#0F1F33;text-decoration:none;padding:12px 10px;font-weight:500">Aide</a></nav>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:14px;font-weight:500">
+<button type="button" class="ghost" style="min-height:44px;padding:0 12px;border:1px solid #D5DEE8;background:#fff;border-radius:8px;font:inherit;color:#0F1F33">EUR €</button>
+<button type="button" class="ghost" style="min-height:44px;padding:0 12px;border:1px solid #D5DEE8;background:#fff;border-radius:8px;font:inherit;color:#0F1F33">FR · EN</button>
+<a href="billet.html" style="color:#0F1F33;text-decoration:none;padding:12px 4px">Mes billets</a>
+<a href="#" class="nb" style="color:#fff;background:#0B3C75;text-decoration:none;padding:12px 18px;border-radius:8px">Se connecter</a>
+</div></div></header>
+<section style="background:#0B3C75;color:#fff;padding:56px 24px 120px"><div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#BFD6EE">Madagascar · Maurice · La Réunion · Seychelles · Maldives</p>
+<h1 style="margin:0;max-width:780px;font:700 50px/1.1 'Space Grotesk',sans-serif">Vos billets d'avion pour l'océan Indien, clairs et sans surprise.</h1>
+<p style="margin:0;max-width:640px;font-size:18px;line-height:1.5;color:#DCE9F7">Comparez les vols depuis l'Europe et entre les îles. Bagages, taxes et conditions affichés avant de choisir.</p></div></section>
+<section style="max-width:1200px;margin:-76px auto 0;padding:0 24px"><form style="background:#fff;border:1px solid #D5DEE8;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 24px rgba(15,31,51,.12)">
+<div role="radiogroup" aria-label="Type de voyage" style="display:flex;flex-wrap:wrap;gap:4px 24px"><label style="display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px;font-weight:500"><input type="radio" name="trip" checked> Aller-retour</label><label style="display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px;font-weight:500"><input type="radio" name="trip"> Aller simple</label><label style="display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px;font-weight:500"><input type="radio" name="trip"> Plusieurs étapes</label></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end">
+<div style="flex:2 1 200px;display:flex;flex-direction:column;gap:6px;min-width:0"><label for="from" style="font-size:13px;font-weight:600;color:#4A5D73">Départ de</label><select id="from" value="{{ fromIdx }}" onChange="{{ onFrom }}" style="min-height:48px;box-sizing:border-box;width:100%;border:1px solid #9FB0C2;border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;background:#fff;color:#0F1F33"><option value="0">Paris (CDG)</option><option value="1">Antananarivo (TNR)</option><option value="2">Maurice (MRU)</option><option value="3">La Réunion (RUN)</option><option value="4">Mahé (SEZ)</option><option value="5">Malé (MLE)</option></select></div><button type="button" class="ghost" onClick="{{ onSwap }}" aria-label="Inverser départ et arrivée" style="display:flex;align-items:center;justify-content:center;border:1px solid #9FB0C2;background:#fff;border-radius:50%;flex:0 0 48px;width:48px;height:48px;padding:0"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="transition:transform .35s;transform:rotate({{ swapDeg }}deg)"><path d="M3 7h12m0 0l-3-3m3 3l-3 3M17 13H5m0 0l3-3m-3 3l3 3" fill="none" stroke="#0B3C75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div style="flex:2 1 200px;display:flex;flex-direction:column;gap:6px;min-width:0"><label for="to" style="font-size:13px;font-weight:600;color:#4A5D73">Arrivée à</label><select id="to" value="{{ toIdx }}" onChange="{{ onTo }}" style="min-height:48px;box-sizing:border-box;width:100%;border:1px solid #9FB0C2;border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;background:#fff;color:#0F1F33"><option value="0">Paris (CDG)</option><option value="1">Antananarivo (TNR)</option><option value="2">Maurice (MRU)</option><option value="3">La Réunion (RUN)</option><option value="4">Mahé (SEZ)</option><option value="5">Malé (MLE)</option></select></div><div style="flex:1 1 160px;display:flex;flex-direction:column;gap:6px"><label for="d1" style="font-size:13px;font-weight:600;color:#4A5D73">Aller</label><input id="d1" type="text" value="sam. 13 mars 2027" style="min-height:48px;box-sizing:border-box;width:100%;border:1px solid #9FB0C2;border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"></div><div style="flex:1 1 160px;display:flex;flex-direction:column;gap:6px"><label for="d2" style="font-size:13px;font-weight:600;color:#4A5D73">Retour</label><input id="d2" type="text" value="sam. 27 mars 2027" style="min-height:48px;box-sizing:border-box;width:100%;border:1px solid #9FB0C2;border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"></div><div style="flex:2 1 200px;display:flex;flex-direction:column;gap:6px"><label for="pax" style="font-size:13px;font-weight:600;color:#4A5D73">Voyageurs et cabine</label><input id="pax" type="text" value="2 adultes · Économique" style="min-height:48px;box-sizing:border-box;width:100%;border:1px solid #9FB0C2;border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"></div>
+<a href="loading.html" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#F28C28;color:#0F1F33;text-decoration:none;font-weight:700;font-size:16px;flex:0 0 auto;min-height:48px" class="btn">Rechercher des vols</a></div><p aria-live="polite" style="margin:0;min-height:18px;font-size:13px;font-weight:600;color:#B8430E">{{ sameMsg }}</p></form>
+<p style="margin:12px 4px 0;font-size:14px;color:#4A5D73">Prix affichés en euros, taxes comprises. Vous réglez dans la devise de l'offre, indiquée avant le paiement.</p></section>
+<section style="max-width:1200px;margin:48px auto 0;padding:0 24px"><h2 style="margin:0 0 6px;font:700 30px 'Space Grotesk',sans-serif">Au départ de Paris</h2><p style="margin:0 0 20px;color:#4A5D73">Les destinations les plus demandées de l'océan Indien.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px"><a href="loading.html" onClick="{{ pick0 }}" class="rise lift" style="text-decoration:none;color:#0F1F33;background:#fff;border:1px solid #D5DEE8;border-radius:12px;overflow:hidden;display:flex;flex-direction:column"><div style="height:120px;background:#C9DCD6;display:flex;align-items:flex-end;padding:10px;font-size:12px;font-weight:600">PHOTO · Antananarivo</div><div style="padding:14px 16px 16px"><div style="font:700 18px 'Space Grotesk',sans-serif">Paris → Antananarivo</div><div style="font-size:13px;color:#4A5D73;margin-top:2px">CDG → TNR · aller-retour dès <strong style="color:#B85C00">[PRIX]</strong></div></div></a><a href="loading.html" onClick="{{ pick1 }}" class="rise lift" style="text-decoration:none;color:#0F1F33;background:#fff;border:1px solid #D5DEE8;border-radius:12px;overflow:hidden;display:flex;flex-direction:column"><div style="height:120px;background:#BFD6EE;display:flex;align-items:flex-end;padding:10px;font-size:12px;font-weight:600">PHOTO · Maurice</div><div style="padding:14px 16px 16px"><div style="font:700 18px 'Space Grotesk',sans-serif">Paris → Maurice</div><div style="font-size:13px;color:#4A5D73;margin-top:2px">CDG → MRU · aller-retour dès <strong style="color:#B85C00">[PRIX]</strong></div></div></a><a href="loading.html" onClick="{{ pick2 }}" class="rise lift" style="text-decoration:none;color:#0F1F33;background:#fff;border:1px solid #D5DEE8;border-radius:12px;overflow:hidden;display:flex;flex-direction:column"><div style="height:120px;background:#D6D9BE;display:flex;align-items:flex-end;padding:10px;font-size:12px;font-weight:600">PHOTO · La Réunion</div><div style="padding:14px 16px 16px"><div style="font:700 18px 'Space Grotesk',sans-serif">Paris → La Réunion</div><div style="font-size:13px;color:#4A5D73;margin-top:2px">CDG → RUN · aller-retour dès <strong style="color:#B85C00">[PRIX]</strong></div></div></a><a href="loading.html" onClick="{{ pick3 }}" class="rise lift" style="text-decoration:none;color:#0F1F33;background:#fff;border:1px solid #D5DEE8;border-radius:12px;overflow:hidden;display:flex;flex-direction:column"><div style="height:120px;background:#E6D9C2;display:flex;align-items:flex-end;padding:10px;font-size:12px;font-weight:600">PHOTO · Mahé</div><div style="padding:14px 16px 16px"><div style="font:700 18px 'Space Grotesk',sans-serif">Paris → Mahé</div><div style="font-size:13px;color:#4A5D73;margin-top:2px">CDG → SEZ · aller-retour dès <strong style="color:#B85C00">[PRIX]</strong></div></div></a><a href="loading.html" onClick="{{ pick4 }}" class="rise lift" style="text-decoration:none;color:#0F1F33;background:#fff;border:1px solid #D5DEE8;border-radius:12px;overflow:hidden;display:flex;flex-direction:column"><div style="height:120px;background:#B7DCE8;display:flex;align-items:flex-end;padding:10px;font-size:12px;font-weight:600">PHOTO · Malé</div><div style="padding:14px 16px 16px"><div style="font:700 18px 'Space Grotesk',sans-serif">Paris → Malé</div><div style="font-size:13px;color:#4A5D73;margin-top:2px">CDG → MLE · aller-retour dès <strong style="color:#B85C00">[PRIX]</strong></div></div></a></div></section>
+<section style="max-width:1200px;margin:40px auto 0;padding:0 24px"><div style="background:#E3EEF9;border-radius:16px;padding:28px 32px"><h2 style="margin:0 0 6px;font:700 26px 'Space Grotesk',sans-serif">Entre les îles</h2><p style="margin:0 0 16px;color:#2B4A6B">Une recherche en un clic pour vos vols régionaux.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a href="loading.html" onClick="{{ chip0 }}" class="pill" style="padding:12px 18px;border-radius:999px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:15px;min-height:20px">Maurice ⇄ La Réunion</a><a href="loading.html" onClick="{{ chip1 }}" class="pill" style="padding:12px 18px;border-radius:999px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:15px;min-height:20px">Antananarivo ⇄ La Réunion</a><a href="loading.html" onClick="{{ chip2 }}" class="pill" style="padding:12px 18px;border-radius:999px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:15px;min-height:20px">Antananarivo ⇄ Maurice</a><a href="loading.html" onClick="{{ chip3 }}" class="pill" style="padding:12px 18px;border-radius:999px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:15px;min-height:20px">Maurice ⇄ Mahé</a></div></div></section>
+<section style="max-width:1200px;margin:48px auto 0;padding:0 24px"><h2 style="margin:0 0 20px;font:700 30px 'Space Grotesk',sans-serif">Pourquoi réserver ici</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px"><div style="background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:24px"><div style="font:700 20px 'Space Grotesk',sans-serif;margin-bottom:8px">Le prix final dès la liste</div><p style="margin:0;color:#4A5D73;line-height:1.5">Taxes et surcharges comprises. Pas de frais cachés au moment de payer.</p></div><div style="background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:24px"><div style="font:700 20px 'Space Grotesk',sans-serif;margin-bottom:8px">Des conditions lisibles</div><p style="margin:0;color:#4A5D73;line-height:1.5">Bagages, modification et remboursement affichés pour chaque tarif.</p></div><div style="background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:24px"><div style="font:700 20px 'Space Grotesk',sans-serif;margin-bottom:8px">Une équipe qui connaît la région</div><p style="margin:0;color:#4A5D73;line-height:1.5">Un conseiller répond si votre trajet est compliqué. [CANAL ET HORAIRES À DÉFINIR]</p></div></div></section>
+<footer style="margin-top:56px;background:#0F1F33;color:#BFD6EE;padding:28px 24px"><div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:14px"><span>© [MARQUE] · agence de voyages enregistrée à Madagascar [MENTIONS LÉGALES À FOURNIR]</span><span>Conditions · Confidentialité · Aide</span></div></footer></div>
+
+</div>
+<script src="dc-lite.js"></script>
+<script src="i18n.js"></script>
+<script>
+
+class Component extends DCLogic {
+getRoute() {
+  const A = [{ c: 'Paris', k: 'CDG' }, { c: 'Antananarivo', k: 'TNR' }, { c: 'Maurice', k: 'MRU' }, { c: 'La Réunion', k: 'RUN' }, { c: 'Mahé', k: 'SEZ' }, { c: 'Malé', k: 'MLE' }];
+  const st = this.state || {};
+  const f = st.fi != null ? st.fi : 0, t = st.ti != null ? st.ti : 2;
+  return { f: f, t: t, F: A[f], T: A[t] };
+}
+componentDidMount() {
+  this._r = () => { try {
+    const a = window.localStorage.getItem('fromIdx'), b = window.localStorage.getItem('toIdx'), o = {};
+    if (a !== null && +a >= 0 && +a <= 5) o.fi = +a;
+    if (b !== null && +b >= 0 && +b <= 5) o.ti = +b;
+    if (Object.keys(o).length) this.setState(o);
+  } catch (e) {} };
+  this._r();
+  try { window.addEventListener('storage', this._r); } catch (e) {}
+}
+componentWillUnmount() { try { window.removeEventListener('storage', this._r); } catch (e) {} }
+setRoute(f, t) { try { window.localStorage.setItem('fromIdx', String(f)); window.localStorage.setItem('toIdx', String(t)); } catch (e) {} this.setState({ fi: f, ti: t }); }
+destOut() {
+  const r = this.getRoute(), F = r.F, T = r.T;
+  return { fromCity: F.c, fromCode: F.k, toCity: T.c, toCode: T.k, routeShort: F.c + ' → ' + T.c, routeRound: F.c + ' ⇄ ' + T.c,
+    routeBar: F.c + ' (' + F.k + ') → ' + T.c + ' (' + T.k + ') · 13 → 27 mars 2027 · 2 adultes · Économique' };
+}
+renderVals() {
+const out = this.destOut(), r = this.getRoute(), sw = (this.state && this.state.sw) || 0;
+out.fromIdx = String(r.f); out.toIdx = String(r.t);
+out.onFrom = (e) => this.setRoute(+e.target.value, r.t);
+out.onTo = (e) => this.setRoute(r.f, +e.target.value);
+out.onSwap = () => { this.setRoute(r.t, r.f); this.setState({ sw: sw + 1 }); };
+out.swapDeg = sw * 180;
+out.sameMsg = r.f === r.t ? '✕ Choisissez deux villes différentes' : '';
+for (let i = 0; i < 5; i++) { out['pick' + i] = () => this.setRoute(0, i + 1); }
+const C = [[2, 3], [1, 3], [1, 2], [2, 4]];
+C.forEach((c, i) => { out['chip' + i] = () => this.setRoute(c[0], c[1]); });
+return out;
+}
+}
+
+</script>
+<script>
+DCLite.mount(document.querySelector('[data-dc-root]'), Component);
+I18N.init();
+
+</script>
+</body>
+</html>

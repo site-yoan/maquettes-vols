@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquettes · Billets d'avion océan Indien</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F8FB;color:#0F1F33;font-family:Inter,sans-serif}
+main{max-width:960px;margin:0 auto;padding:40px 24px 64px}
+h1{font:700 36px/1.15 'Space Grotesk',sans-serif;margin:0 0 8px}
+h2{font:700 20px 'Space Grotesk',sans-serif;margin:36px 0 12px}
+p{line-height:1.6;color:#4A5D73;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+a.card{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:16px 18px;text-decoration:none;color:#0F1F33;transition:transform .18s,box-shadow .18s,border-color .18s}
+a.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,31,51,.14);border-color:#0B3C75}
+a.card:focus-visible{outline:3px solid #B8430E;outline-offset:2px}
+a.card b{font-size:16px}a.card span{font-size:14px;color:#4A5D73}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:8px;background:#F28C28;color:#0F1F33;font-weight:700;text-decoration:none;margin-top:20px;transition:transform .18s,box-shadow .18s,background .18s}
+.go:hover{background:#FFA245;transform:translateY(-2px);box-shadow:0 8px 16px rgba(242,140,40,.35)}
+.note{margin-top:36px;font-size:14px;background:#fff;border:1px dashed #9FB0C2;border-radius:10px;padding:14px 16px}
+</style>
+</head>
+<body>
+<main>
+<h1>Maquettes interactives<br>Billets d'avion · océan Indien</h1>
+<p>Parcours voyageur cliquable, écrans mobile et back-office. Les compagnies, horaires et prix sont fictifs ; les mots entre crochets, comme [MARQUE], sont des éléments à définir.</p>
+<a class="go" href="opener.html">Lancer le parcours depuis l'opener</a>
+<h2>Voyageur · desktop</h2>
+<div class="grid">
+<a class="card" href="opener.html"><b>0 · Opener</b><span>Écran d'ouverture avec l'avion</span></a>
+<a class="card" href="home.html"><b>1 · Accueil</b><span>Recherche de vols, inversion départ et arrivée</span></a>
+<a class="card" href="loading.html"><b>2 · Chargement</b><span>Skeleton et avion sur l'arc</span></a>
+<a class="card" href="results.html"><b>3 · Résultats</b><span>Filtres à côté, liste en cascade</span></a>
+<a class="card" href="results-empty.html"><b>4 · Aucun résultat</b><span>État vide qui propose des actions</span></a>
+<a class="card" href="checkout.html"><b>5 · Passagers et paiement</b><span>Validation en direct, bouton qui charge</span></a>
+<a class="card" href="billet.html"><b>6 · Mon billet</b><span>Confirmation et conditions du tarif</span></a>
+</div>
+<h2>Mobile (s'affiche dans un cadre de téléphone sur ordinateur)</h2>
+<div class="grid">
+<a class="card" href="m-opener.html"><b>Opener</b><span>Version mobile</span></a>
+<a class="card" href="m-home.html"><b>Accueil</b><span>Recherche de vols</span></a>
+<a class="card" href="m-results.html"><b>Résultats</b><span>Liste en cascade</span></a>
+<a class="card" href="m-checkout.html"><b>Paiement</b><span>États de validation</span></a>
+</div>
+<h2>Back-office</h2>
+<div class="grid"><a class="card" href="admin.html"><b>Admin · Marges et frais</b><span>Réglages, exceptions par compagnie, aperçu du prix</span></a></div>
+<p class="note">Astuce : choisissez une destination sur l'accueil, elle se retrouve sur le chargement, les résultats, le paiement et le billet.</p>
+</main>
+<script src="i18n.js"></script>
+<script>I18N.init();</script>
+</body>
+</html>
