@@ -49,29 +49,32 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 <button type="button" class="ghost" style="min-height:44px;padding:0 12px;border:1px solid #D5DEE8;background:#fff;border-radius:8px;font:inherit;color:#0F1F33">EUR €</button>
 <button type="button" class="ghost" style="min-height:44px;padding:0 12px;border:1px solid #D5DEE8;background:#fff;border-radius:8px;font:inherit;color:#0F1F33">FR · EN</button>
 <a href="billet.html" style="color:#0F1F33;text-decoration:none;padding:12px 4px">Mes billets</a>
-<a href="#" class="nb" style="color:#fff;background:#0B3C75;text-decoration:none;padding:12px 18px;border-radius:8px">Se connecter</a>
+<a href="login.html" class="nb" style="color:#fff;background:#0B3C75;text-decoration:none;padding:12px 18px;border-radius:8px">Se connecter</a>
 </div></div></header>
 <div style="max-width:1200px;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:20px">
-<section style="background:#E3EEF9;border:2px solid #0B3C75;border-radius:12px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between"><div><h1 style="margin:0 0 4px;font:700 28px 'Space Grotesk',sans-serif">Billets émis</h1><div style="font-size:15px;color:#2B4A6B">Confirmation envoyée par e-mail. Référence de réservation : [RÉFÉRENCE]</div></div><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#F28C28;color:#0F1F33;text-decoration:none;font-weight:700;font-size:16px;" class="btn">Télécharger les billets (PDF)</a></section>
-<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start"><main style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
-<section style="background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:18px"><div style="font:700 20px 'Space Grotesk',sans-serif">Air Lagon · {{ routeRound }}</div>
-<div><div style="font-size:13px;font-weight:700;color:#B85C00;margin-bottom:8px">ALLER · sam. 13 mars 2027</div><div style="display:flex;align-items:center;gap:14px"><div style="min-width:64px"><div style="font:700 22px 'Space Grotesk',sans-serif">22:05</div><div style="font-size:13px;color:#4A5D73">{{ fromCode }}</div></div>
+<section style="background:#E3EEF9;border-radius:12px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between"><div><h1 style="margin:0 0 4px;font:700 28px 'Space Grotesk',sans-serif">Billets émis</h1><div style="font-size:15px;color:#2B4A6B">Confirmation envoyée par e-mail. Référence de réservation : [RÉFÉRENCE]</div></div><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#F28C28;color:#0F1F33;text-decoration:none;font-weight:700;font-size:16px;" class="btn">Télécharger les billets (PDF)</a></section>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<main style="flex:1 1 560px;min-width:0;background:#fff;border:1px solid #D5DEE8;border-radius:12px;overflow:hidden">
+<section style="padding:24px 28px;display:flex;flex-direction:column;gap:18px"><div style="font:700 20px 'Space Grotesk',sans-serif">Air Lagon · {{ routeRound }}</div><div><div style="font-size:13px;font-weight:700;color:#B85C00;margin-bottom:8px">ALLER · {{ depLongY }}</div><div style="display:flex;align-items:center;gap:14px"><div style="min-width:64px"><div style="font:700 22px 'Space Grotesk',sans-serif">22:05</div><div style="font-size:13px;color:#4A5D73">{{ fromCode }}</div></div>
 <div style="flex:1;min-width:110px;text-align:center;font-size:12px;color:#4A5D73">11 h 20<div style="height:2px;background:#9FB0C2;margin:6px 0;position:relative"><span style="position:absolute;left:-1px;top:-3px;width:8px;height:8px;border-radius:50%;background:#9FB0C2"></span><span style="position:absolute;right:-1px;top:-3px;width:8px;height:8px;border-radius:50%;background:#0B3C75"></span></div><strong style="color:#0B3C75">Direct</strong></div>
 <div style="min-width:64px;text-align:right"><div style="font:700 22px 'Space Grotesk',sans-serif">12:25<sup style="font-size:11px;color:#B85C00"> +1</sup></div><div style="font-size:13px;color:#4A5D73">{{ toCode }}</div></div></div></div>
-<div><div style="font-size:13px;font-weight:700;color:#B85C00;margin-bottom:8px">RETOUR · sam. 27 mars 2027</div><div style="display:flex;align-items:center;gap:14px"><div style="min-width:64px"><div style="font:700 22px 'Space Grotesk',sans-serif">14:10</div><div style="font-size:13px;color:#4A5D73">{{ toCode }}</div></div>
+<div><div style="font-size:13px;font-weight:700;color:#B85C00;margin-bottom:8px">RETOUR · {{ retLongY }}</div><div style="display:flex;align-items:center;gap:14px"><div style="min-width:64px"><div style="font:700 22px 'Space Grotesk',sans-serif">14:10</div><div style="font-size:13px;color:#4A5D73">{{ toCode }}</div></div>
 <div style="flex:1;min-width:110px;text-align:center;font-size:12px;color:#4A5D73">11 h 35<div style="height:2px;background:#9FB0C2;margin:6px 0;position:relative"><span style="position:absolute;left:-1px;top:-3px;width:8px;height:8px;border-radius:50%;background:#9FB0C2"></span><span style="position:absolute;right:-1px;top:-3px;width:8px;height:8px;border-radius:50%;background:#0B3C75"></span></div><strong style="color:#0B3C75">Direct</strong></div>
 <div style="min-width:64px;text-align:right"><div style="font:700 22px 'Space Grotesk',sans-serif">22:45<sup style="font-size:11px;color:#B85C00"> </sup></div><div style="font-size:13px;color:#4A5D73">{{ fromCode }}</div></div></div></div>
-<div style="font-size:14px;color:#4A5D73">Économique · 1 bagage cabine + 1 bagage en soute 23 kg par adulte</div></section>
-<section style="background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:24px"><h2 style="margin:0 0 8px;font:700 20px 'Space Grotesk',sans-serif">Passagers</h2><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:12px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>Passager 1</strong> · [PRÉNOM NOM]</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:12px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>Passager 2</strong> · [PRÉNOM NOM]</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></section>
-<section style="background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:24px"><h2 style="margin:0 0 8px;font:700 20px 'Space Grotesk',sans-serif">Conditions de votre tarif</h2><p style="margin:0 0 16px;line-height:1.6;color:#2B4A6B">Modification : [CONDITIONS DU TARIF]. Annulation : [CONDITIONS DU TARIF]. Ces règles sont celles affichées au moment de votre achat.</p>
+<div style="font-size:14px;color:#4A5D73">{{ cabinLabel }} · 1 bagage cabine + 1 bagage en soute 23 kg par adulte</div></section>
+<section style="padding:24px 28px;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 4px;font:700 20px 'Space Grotesk',sans-serif">Passagers</h2><sc-if value="{{ pRow1 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>{{ pLabel1 }}</strong> · {{ pName1 }}</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></sc-if><sc-if value="{{ pRow2 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>{{ pLabel2 }}</strong> · {{ pName2 }}</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></sc-if><sc-if value="{{ pRow3 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>{{ pLabel3 }}</strong> · {{ pName3 }}</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></sc-if><sc-if value="{{ pRow4 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>{{ pLabel4 }}</strong> · {{ pName4 }}</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></sc-if><sc-if value="{{ pRow5 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>{{ pLabel5 }}</strong> · {{ pName5 }}</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></sc-if><sc-if value="{{ pRow6 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>{{ pLabel6 }}</strong> · {{ pName6 }}</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></sc-if><sc-if value="{{ pRow7 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>{{ pLabel7 }}</strong> · {{ pName7 }}</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></sc-if><sc-if value="{{ pRow8 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>{{ pLabel8 }}</strong> · {{ pName8 }}</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></sc-if><sc-if value="{{ pRow9 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>{{ pLabel9 }}</strong> · {{ pName9 }}</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></sc-if></section>
+<sc-if value="{{ hasIns }}" hint-placeholder-val="{{ false }}"><section style="padding:24px 28px;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 4px;font:700 20px 'Space Grotesk',sans-serif">Assurance voyage · {{ insName }}</h2><p style="margin:0;line-height:1.6;color:#2B4A6B">Contrat n° [N° DE CONTRAT]. Document d'information et conditions : [DOCUMENT D'INFORMATION À FOURNIR].</p></section></sc-if>
+<section style="padding:24px 28px;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 4px;font:700 20px 'Space Grotesk',sans-serif">Conditions de votre tarif</h2><p style="margin:0 0 16px;line-height:1.6;color:#2B4A6B">Modification : [CONDITIONS DU TARIF]. Annulation : [CONDITIONS DU TARIF]. Ces règles sont celles affichées au moment de votre achat.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">Modifier mon vol</a><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">Demander une annulation</a><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">Ajouter au calendrier</a></div></section></main>
 <aside aria-label="Paiement" style="flex:0 0 340px;background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px"><h2 style="margin:0;font:700 20px 'Space Grotesk',sans-serif">Paiement</h2>
-<div style="display:flex;justify-content:space-between;font-size:15px"><span>Montant débité</span><strong>1 224,00 EUR</strong></div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Statut</span><strong style="color:#0B3C75">Payé</strong></div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Date</span><span>[DATE DU PAIEMENT]</span></div>
+<div style="display:flex;justify-content:space-between;font-size:15px"><span>Montant débité</span><strong>{{ grandDec }} EUR</strong></div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Statut</span><strong style="color:#0B3C75">Payé</strong></div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Date</span><span>[DATE DU PAIEMENT]</span></div>
 <hr style="border:0;border-top:1px solid #D5DEE8;width:100%;margin:2px 0"><div style="font-size:13px;color:#4A5D73;line-height:1.5">Besoin d'aide ? Un conseiller répond à vos questions. [CANAL ET HORAIRES À DÉFINIR]</div><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;margin-top:4px" class="btn2">Contacter un conseiller</a></aside></div></div></div>
 
 </div>
 <script src="dc-lite.js"></script>
 <script src="i18n.js"></script>
+<script src="datepicker.js"></script>
+<script src="paxpicker.js"></script>
 <script>
 
 class Component extends DCLogic {
@@ -86,17 +89,78 @@ componentDidMount() {
     const a = window.localStorage.getItem('fromIdx'), b = window.localStorage.getItem('toIdx'), o = {};
     if (a !== null && +a >= 0 && +a <= 5) o.fi = +a;
     if (b !== null && +b >= 0 && +b <= 5) o.ti = +b;
-    if (Object.keys(o).length) this.setState(o);
+    this.setState(o);
   } catch (e) {} };
   this._r();
   try { window.addEventListener('storage', this._r); } catch (e) {}
 }
 componentWillUnmount() { try { window.removeEventListener('storage', this._r); } catch (e) {} }
 setRoute(f, t) { try { window.localStorage.setItem('fromIdx', String(f)); window.localStorage.setItem('toIdx', String(t)); } catch (e) {} this.setState({ fi: f, ti: t }); }
+dates() {
+  const M = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'], W = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+  let a = '2027-03-13', b = '2027-03-27';
+  try {
+    const x = window.localStorage.getItem('depDate'), y = window.localStorage.getItem('retDate');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(x || '')) a = x;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(y || '')) b = y;
+  } catch (e) {}
+  const P = (s) => { const p = s.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); };
+  const sh = (d) => d.getUTCDate() + ' ' + M[d.getUTCMonth()];
+  const lg = (d) => W[d.getUTCDay()] + ' ' + sh(d);
+  const da = P(a), db = P(b < a ? a : b), ya = da.getUTCFullYear(), yb = db.getUTCFullYear();
+  let range, rangeY;
+  if (ya === yb) {
+    range = da.getUTCMonth() === db.getUTCMonth() ? da.getUTCDate() + ' → ' + sh(db) : sh(da) + ' → ' + sh(db);
+    rangeY = range + ' ' + ya;
+  } else { range = sh(da) + ' ' + ya + ' → ' + sh(db) + ' ' + yb; rangeY = range; }
+  const o = { depShort: sh(da), nextShort: sh(new Date(da.getTime() + 86400000)), depLong: lg(da), retLong: lg(db), depLongY: lg(da) + ' ' + ya, retLongY: lg(db) + ' ' + yb, range: range, rangeY: rangeY };
+  for (let k = 0; k < 5; k++) o['c' + k] = sh(new Date(da.getTime() + (k - 2) * 86400000));
+  return o;
+}
+pax() {
+  const g = (n, d) => { try { const v = window.localStorage.getItem(n); return v !== null && /^\d+$/.test(v) ? +v : d; } catch (e) { return d; } };
+  const a = Math.min(Math.max(g('adults', 2), 1), 9), c = Math.min(g('children', 0), 9 - a), i = Math.min(g('infants', 0), a), k = Math.min(g('cabin', 0), 3);
+  const CAB = ['Économique', 'Premium économique', 'Affaires', 'Première'];
+  const parts = [a + (a > 1 ? ' adultes' : ' adulte')];
+  if (c) parts.push(c + (c > 1 ? ' enfants' : ' enfant'));
+  if (i) parts.push(i + (i > 1 ? ' bébés' : ' bébé'));
+  return { a: a, c: c, i: i, k: k, n: a + c + i, label: parts.join(', '), cabin: CAB[k], line: parts.join(', ') + ' · ' + CAB[k] };
+}
+fmt(x) { return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+money(x) { return this.fmt(x) + ' €'; }
+fares() {
+  const p = this.pax();
+  const tk = p.a * 504 + p.c * 378 + p.i * 50, tx = p.a * 96 + p.c * 96 + p.i * 20, fe = (p.a + p.c) * 12;
+  let ins = 'none';
+  try { const v = window.localStorage.getItem('ins'); if (v === 'ess' || v === 'plus') ins = v; } catch (e) {}
+  const per = ins === 'ess' ? 18 : ins === 'plus' ? 39 : 0, it = per * p.n, sub = tk + tx + fe;
+  return { p: p, tk: tk, tx: tx, fe: fe, sub: sub, ins: ins, per: per, it: it, grand: sub + it };
+}
+paxOut() {
+  const f = this.fares(), p = f.p, o = {};
+  const pr = (x) => p.a * x + p.c * Math.round(x * 0.75) + p.i * Math.round(x * 0.1);
+  let name = '';
+  try { name = window.localStorage.getItem('p1name') || ''; } catch (e) {}
+  Object.assign(o, { paxLabel: p.label, paxLine: p.line, cabinLabel: p.cabin, tkStr: this.money(f.tk), txStr: this.money(f.tx), feStr: this.money(f.fe), subStr: this.money(f.sub),
+    insStr: this.money(f.it), grandStr: this.money(f.grand), grandDec: this.fmt(f.grand) + ',00', hasIns: f.ins !== 'none', noIns: f.ins === 'none',
+    insName: f.ins === 'plus' ? 'Complète' : f.ins === 'ess' ? 'Essentielle' : '', travelers: p.n, payLabelStatic: 'Payer ' + this.money(f.grand),
+    tot0: this.money(pr(612)), tot1: this.money(pr(489)), tot2: this.money(pr(698)), tot3: this.money(pr(534)) });
+  const kinds = [];
+  for (let x = 0; x < p.a; x++) kinds.push('Adulte');
+  for (let x = 0; x < p.c; x++) kinds.push('Enfant');
+  for (let x = 0; x < p.i; x++) kinds.push('Bébé');
+  for (let k = 1; k <= 9; k++) {
+    o['pRow' + k] = k <= p.n;
+    o['pLabel' + k] = 'Passager ' + k + ' · ' + (kinds[k - 1] || 'Adulte');
+    o['pBtn' + k] = 'Ajouter le passager ' + k;
+    o['pName' + k] = k === 1 && name ? name : '[PRÉNOM NOM]';
+  }
+  return o;
+}
 destOut() {
-  const r = this.getRoute(), F = r.F, T = r.T;
-  return { fromCity: F.c, fromCode: F.k, toCity: T.c, toCode: T.k, routeShort: F.c + ' → ' + T.c, routeRound: F.c + ' ⇄ ' + T.c,
-    routeBar: F.c + ' (' + F.k + ') → ' + T.c + ' (' + T.k + ') · 13 → 27 mars 2027 · 2 adultes · Économique' };
+  const r = this.getRoute(), F = r.F, T = r.T, d = this.dates();
+  return Object.assign({}, d, this.paxOut(), { fromCity: F.c, fromCode: F.k, toCity: T.c, toCode: T.k, routeShort: F.c + ' → ' + T.c, routeRound: F.c + ' ⇄ ' + T.c,
+    routeBar: F.c + ' (' + F.k + ') → ' + T.c + ' (' + T.k + ') · ' + d.rangeY + ' · ' + this.pax().line });
 }
 renderVals() {
 return this.destOut();
@@ -106,6 +170,8 @@ return this.destOut();
 </script>
 <script>
 DCLite.mount(document.querySelector('[data-dc-root]'), Component);
+window.DatePicker && DatePicker.init();
+window.PaxPicker && PaxPicker.init();
 I18N.init();
 
 </script>

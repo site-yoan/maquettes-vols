@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Passagers et paiement · Maquette</title>
+<title>Passagers · Maquette</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -41,36 +41,32 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 <div data-dc-root>
 
 
-<div style="font-family:Inter,sans-serif;color:#0F1F33;background:#F5F8FB">
-<header style="background:#fff;border-bottom:1px solid #D5DEE8"><div style="max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px"><a href="home.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F1F33;font:700 20px 'Space Grotesk',sans-serif;min-height:44px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0B3C75"/><path d="M7 8l14 6-14 6 2.5-6z" fill="#fff"/></svg>[MARQUE]</a><ol style="display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding:0;list-style:none;font-size:14px;font-weight:500;color:#4A5D73"><li>1 · Vol</li><li style="color:#0B3C75;font-weight:700">2 · Passagers et paiement</li><li>3 · Billet</li></ol></div></header>
+<div style="font-family:Inter,sans-serif;color:#0F1F33;background:#F5F8FB"><header style="background:#fff;border-bottom:1px solid #D5DEE8"><div style="max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px"><a href="home.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F1F33;font:700 20px 'Space Grotesk',sans-serif;min-height:44px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0B3C75"/><path d="M7 8l14 6-14 6 2.5-6z" fill="#fff"/></svg>[MARQUE]</a><ol style="display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding:0;list-style:none;font-size:14px;font-weight:500;color:#4A5D73"><li style="">1 · Vol</li><li style="color:#0B3C75;font-weight:700" aria-current="step">2 · Passagers</li><li style="">3 · Récapitulatif</li><li style="">4 · Paiement</li></ol></div></header>
 <div style="max-width:1200px;margin:0 auto;padding:24px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
-<main style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
-<a href="results.html" style="font-size:14px;padding:6px 0">← Changer de vol</a>
-<section style="background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:24px"><h1 style="margin:0 0 4px;font:700 24px 'Space Grotesk',sans-serif">Passager 1 · Adulte</h1><p style="margin:0 0 16px;font-size:14px;color:#4A5D73">Les noms doivent correspondre exactement au passeport ou à la pièce d'identité.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 16px"><div style="display:flex;flex-direction:column;gap:6px"><label for="first" style="font-size:13px;font-weight:600;color:#4A5D73">Prénom</label><input id="first" type="text" value="{{ firstValue }}" onChange="{{ onFirst }}" aria-describedby="firstm" aria-invalid="{{ firstInvalid }}" autocomplete="off" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ firstBorder }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="firstm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ firstColor }}">{{ firstMsg }}</p></div><div style="display:flex;flex-direction:column;gap:6px"><label for="last" style="font-size:13px;font-weight:600;color:#4A5D73">Nom</label><input id="last" type="text" value="{{ lastValue }}" onChange="{{ onLast }}" aria-describedby="lastm" aria-invalid="{{ lastInvalid }}" autocomplete="off" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ lastBorder }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="lastm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ lastColor }}">{{ lastMsg }}</p></div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 16px"><div style="display:flex;flex-direction:column;gap:6px"><label for="dob" style="font-size:13px;font-weight:600;color:#4A5D73">Date de naissance</label><input id="dob" type="text" value="{{ dobValue }}" onChange="{{ onDob }}" aria-describedby="dobm" aria-invalid="{{ dobInvalid }}" autocomplete="off" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ dobBorder }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="dobm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ dobColor }}">{{ dobMsg }}</p></div><div style="display:flex;flex-direction:column;gap:6px"><label for="phone" style="font-size:13px;font-weight:600;color:#4A5D73">Téléphone</label><input id="phone" type="text" value="{{ phoneValue }}" onChange="{{ onPhone }}" aria-describedby="phonem" aria-invalid="{{ phoneInvalid }}" autocomplete="off" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ phoneBorder }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="phonem" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ phoneColor }}">{{ phoneMsg }}</p></div></div><div style="display:flex;flex-direction:column;gap:6px"><label for="email" style="font-size:13px;font-weight:600;color:#4A5D73">Adresse e-mail</label><input id="email" type="text" value="{{ emailValue }}" onChange="{{ onEmail }}" aria-describedby="emailm" aria-invalid="{{ emailInvalid }}" autocomplete="off" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ emailBorder }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="emailm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ emailColor }}">{{ emailMsg }}</p></div></section>
-<section style="background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between"><div><div style="font:700 18px 'Space Grotesk',sans-serif">Passager 2 · Adulte</div><div style="font-size:14px;color:#4A5D73">Même formulaire, à remplir juste après.</div></div><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">Ajouter le passager 2</a></section>
-<section style="background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:24px"><h2 style="margin:0 0 12px;font:700 24px 'Space Grotesk',sans-serif">Paiement</h2>
-<div style="background:#E3EEF9;border:2px solid #0B3C75;border-radius:10px;padding:16px"><div style="font-weight:700;margin-bottom:6px">Montant débité : 1 224,00 EUR</div><div style="font-size:15px;line-height:1.5;color:#2B4A6B">Vous serez débité de <strong>1 224,00 €</strong>, la devise de l'offre. Votre banque peut appliquer ses propres frais.</div></div>
-<div style="margin-top:16px;border:1px dashed #9FB0C2;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px"><div style="font-size:14px;font-weight:600;color:#4A5D73">Champs de carte hébergés par [PRESTATAIRE DE PAIEMENT À CHOISIR]</div><div style="font-size:13px;font-weight:600;color:#4A5D73">Numéro de carte</div><div style="height:48px;border:1px solid #9FB0C2;border-radius:8px;background:#F5F8FB"></div><div style="display:flex;gap:12px"><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;font-weight:600;color:#4A5D73">Expiration</div><div style="height:48px;border:1px solid #9FB0C2;border-radius:8px;background:#F5F8FB"></div></div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;font-weight:600;color:#4A5D73">Code de sécurité</div><div style="height:48px;border:1px solid #9FB0C2;border-radius:8px;background:#F5F8FB"></div></div></div></div></section>
-<section style="background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px">
-<label style="display:flex;gap:10px;align-items:flex-start;min-height:44px;font-size:15px;line-height:1.5"><input type="checkbox" style="margin-top:4px"> J'accepte les conditions de vente et les conditions du tarif choisi. [CGV À FOURNIR]</label>
-<p aria-live="polite" style="margin:0;min-height:20px;font-size:14px;font-weight:600;color:#B8430E">{{ summaryMsg }}</p>
-<sc-if value="{{ paid }}" hint-placeholder-val="{{ false }}"><div style="background:#E3EEF9;border:2px solid #0B3C75;border-radius:10px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div><strong>Paiement reçu.</strong><div style="font-size:14px;color:#2B4A6B">Nous émettons vos billets, vous les recevrez par e-mail.</div></div><a href="billet.html" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#F28C28;color:#0F1F33;text-decoration:none;font-weight:700;font-size:16px;" class="btn">Voir mon billet</a></div></sc-if>
-<sc-if value="{{ notPaid }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{ onPay }}" disabled="{{ paying }}" aria-busy="{{ payingStr }}" style="position:relative;overflow:hidden;min-height:56px;width:100%;border:0;border-radius:10px;background:#F28C28;color:#0F1F33;font:700 17px Inter,sans-serif;cursor:pointer"><sc-if value="{{ paying }}" hint-placeholder-val="{{ false }}"><span class="bar" aria-hidden="true"><i></i></span></sc-if><span style="position:relative">{{ payLabel }}</span></button></sc-if></section>
-</main>
-<aside aria-label="Récapitulatif" style="flex:0 0 360px;background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<main style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<a href="results.html" style="font-size:14px;padding:6px 0;align-self:flex-start">← Changer de vol</a>
+<div style="background:#fff;border:1px solid #D5DEE8;border-radius:12px;overflow:hidden">
+<section style="padding:24px 28px"><h1 style="margin:0 0 4px;font:700 24px 'Space Grotesk',sans-serif">Passager 1 · Adulte</h1><p style="margin:0 0 16px;font-size:14px;color:#4A5D73">Les noms doivent correspondre exactement au passeport ou à la pièce d'identité.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 16px"><div style="display:flex;flex-direction:column;gap:6px"><label for="first" style="font-size:13px;font-weight:600;color:#4A5D73">Prénom</label><input id="first" type="text" value="{{ firstValue }}" onChange="{{ onFirst }}" aria-describedby="firstm" aria-invalid="{{ firstInvalid }}" autocomplete="off" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ firstBorder }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="firstm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ firstColor }}">{{ firstMsg }}</p></div><div style="display:flex;flex-direction:column;gap:6px"><label for="last" style="font-size:13px;font-weight:600;color:#4A5D73">Nom</label><input id="last" type="text" value="{{ lastValue }}" onChange="{{ onLast }}" aria-describedby="lastm" aria-invalid="{{ lastInvalid }}" autocomplete="off" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ lastBorder }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="lastm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ lastColor }}">{{ lastMsg }}</p></div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 16px"><div style="display:flex;flex-direction:column;gap:6px"><label for="dob" style="font-size:13px;font-weight:600;color:#4A5D73">Date de naissance</label><input id="dob" type="text" value="{{ dobValue }}" onChange="{{ onDob }}" aria-describedby="dobm" aria-invalid="{{ dobInvalid }}" autocomplete="off" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ dobBorder }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="dobm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ dobColor }}">{{ dobMsg }}</p></div><div></div></div></section>
+<sc-if value="{{ pRow2 }}" hint-placeholder-val="{{ false }}"><div style="padding:18px 28px;border-top:1px solid #D5DEE8;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between"><div><div style="font:700 18px 'Space Grotesk',sans-serif">{{ pLabel2 }}</div><div style="font-size:14px;color:#4A5D73">Même formulaire, à remplir juste après.</div></div><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">{{ pBtn2 }}</a></div></sc-if><sc-if value="{{ pRow3 }}" hint-placeholder-val="{{ false }}"><div style="padding:18px 28px;border-top:1px solid #D5DEE8;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between"><div><div style="font:700 18px 'Space Grotesk',sans-serif">{{ pLabel3 }}</div><div style="font-size:14px;color:#4A5D73">Même formulaire, à remplir juste après.</div></div><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">{{ pBtn3 }}</a></div></sc-if><sc-if value="{{ pRow4 }}" hint-placeholder-val="{{ false }}"><div style="padding:18px 28px;border-top:1px solid #D5DEE8;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between"><div><div style="font:700 18px 'Space Grotesk',sans-serif">{{ pLabel4 }}</div><div style="font-size:14px;color:#4A5D73">Même formulaire, à remplir juste après.</div></div><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">{{ pBtn4 }}</a></div></sc-if><sc-if value="{{ pRow5 }}" hint-placeholder-val="{{ false }}"><div style="padding:18px 28px;border-top:1px solid #D5DEE8;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between"><div><div style="font:700 18px 'Space Grotesk',sans-serif">{{ pLabel5 }}</div><div style="font-size:14px;color:#4A5D73">Même formulaire, à remplir juste après.</div></div><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">{{ pBtn5 }}</a></div></sc-if><sc-if value="{{ pRow6 }}" hint-placeholder-val="{{ false }}"><div style="padding:18px 28px;border-top:1px solid #D5DEE8;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between"><div><div style="font:700 18px 'Space Grotesk',sans-serif">{{ pLabel6 }}</div><div style="font-size:14px;color:#4A5D73">Même formulaire, à remplir juste après.</div></div><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">{{ pBtn6 }}</a></div></sc-if><sc-if value="{{ pRow7 }}" hint-placeholder-val="{{ false }}"><div style="padding:18px 28px;border-top:1px solid #D5DEE8;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between"><div><div style="font:700 18px 'Space Grotesk',sans-serif">{{ pLabel7 }}</div><div style="font-size:14px;color:#4A5D73">Même formulaire, à remplir juste après.</div></div><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">{{ pBtn7 }}</a></div></sc-if><sc-if value="{{ pRow8 }}" hint-placeholder-val="{{ false }}"><div style="padding:18px 28px;border-top:1px solid #D5DEE8;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between"><div><div style="font:700 18px 'Space Grotesk',sans-serif">{{ pLabel8 }}</div><div style="font-size:14px;color:#4A5D73">Même formulaire, à remplir juste après.</div></div><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">{{ pBtn8 }}</a></div></sc-if><sc-if value="{{ pRow9 }}" hint-placeholder-val="{{ false }}"><div style="padding:18px 28px;border-top:1px solid #D5DEE8;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between"><div><div style="font:700 18px 'Space Grotesk',sans-serif">{{ pLabel9 }}</div><div style="font-size:14px;color:#4A5D73">Même formulaire, à remplir juste après.</div></div><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">{{ pBtn9 }}</a></div></sc-if>
+<section style="padding:24px 28px;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 4px;font:700 20px 'Space Grotesk',sans-serif">Contact</h2><p style="margin:0 0 16px;font-size:14px;color:#4A5D73">Pour vous envoyer vos billets et vous prévenir en cas de changement.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 16px"><div style="display:flex;flex-direction:column;gap:6px"><label for="email" style="font-size:13px;font-weight:600;color:#4A5D73">Adresse e-mail</label><input id="email" type="text" value="{{ emailValue }}" onChange="{{ onEmail }}" aria-describedby="emailm" aria-invalid="{{ emailInvalid }}" autocomplete="off" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ emailBorder }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="emailm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ emailColor }}">{{ emailMsg }}</p></div><div style="display:flex;flex-direction:column;gap:6px"><label for="phone" style="font-size:13px;font-weight:600;color:#4A5D73">Téléphone</label><input id="phone" type="text" value="{{ phoneValue }}" onChange="{{ onPhone }}" aria-describedby="phonem" aria-invalid="{{ phoneInvalid }}" autocomplete="off" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ phoneBorder }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="phonem" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ phoneColor }}">{{ phoneMsg }}</p></div></div></section>
+<section style="padding:24px 28px;border-top:1px solid #D5DEE8;display:flex;flex-direction:column;gap:10px"><p aria-live="polite" style="margin:0;min-height:20px;font-size:14px;font-weight:600;color:#B8430E">{{ summaryMsg }}</p><button type="button" class="btn" onClick="{{ onNext }}" disabled="{{ busy }}" aria-busy="{{ busyStr }}" style="position:relative;overflow:hidden;min-height:56px;width:100%;border:0;border-radius:10px;background:#F28C28;color:#0F1F33;font:700 17px Inter,sans-serif;cursor:pointer;"><sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><span class="bar" aria-hidden="true"><i></i></span></sc-if><span style="position:relative">{{ nextLabel }}</span></button></section>
+</div></main>
+<aside aria-label="Récapitulatif" style="flex:0 0 360px;background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;position:sticky;top:16px">
 <div style="font:700 20px 'Space Grotesk',sans-serif">{{ routeShort }}</div>
-<div style="font-size:14px;line-height:1.6"><strong>Aller</strong> · sam. 13 mars · 22:05 {{ fromCode }} → 12:25 {{ toCode }} (+1) · Direct<br><strong>Retour</strong> · sam. 27 mars · 14:10 {{ toCode }} → 22:45 {{ fromCode }} · Direct</div>
-<div style="font-size:13px;color:#4A5D73">Air Lagon · 2 adultes · Économique · 1 bagage en soute 23 kg inclus</div>
-<hr style="border:0;border-top:1px solid #D5DEE8;width:100%;margin:2px 0">
-<div style="display:flex;justify-content:space-between;font-size:15px;"><span>Billets (2 × 504 €)</span><span>1 008 €</span></div><div style="display:flex;justify-content:space-between;font-size:15px;"><span>Taxes et surcharges (2 × 96 €)</span><span>192 €</span></div><div style="display:flex;justify-content:space-between;font-size:15px;"><span>Frais de service (2 × 12 €)</span><span>24 €</span></div>
-<hr style="border:0;border-top:1px solid #D5DEE8;width:100%;margin:2px 0">
-<div style="display:flex;justify-content:space-between;align-items:baseline"><strong>Total à régler</strong><span style="font:700 26px 'Space Grotesk',sans-serif;color:#B85C00">1 224 €</span></div></aside>
+<div style="font-size:14px;line-height:1.6"><strong>Aller</strong> · {{ depLong }} · 22:05 {{ fromCode }} → 12:25 {{ toCode }} (+1) · Direct<br><strong>Retour</strong> · {{ retLong }} · 14:10 {{ toCode }} → 22:45 {{ fromCode }} · Direct</div>
+<div style="font-size:13px;color:#4A5D73">Air Lagon · {{ paxLine }} · 1 bagage en soute 23 kg inclus</div>
+<hr style="border:0;border-top:1px solid #D5DEE8;width:100%;margin:2px 0"><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>Billets · {{ paxLabel }}</span><span>{{ tkStr }}</span></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>Taxes et surcharges</span><span>{{ txStr }}</span></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>Frais de service</span><span>{{ feStr }}</span></div>
+<sc-if value="{{ hasIns }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>Assurance voyage · {{ insName }}</span><span>{{ insStr }}</span></div></sc-if>
+<hr style="border:0;border-top:1px solid #D5DEE8;width:100%;margin:2px 0"><div style="display:flex;justify-content:space-between;align-items:baseline"><strong>Total à régler</strong><span style="font:700 26px 'Space Grotesk',sans-serif;color:#B85C00">{{ grandStr }}</span></div></aside>
 </div></div>
 
 </div>
 <script src="dc-lite.js"></script>
 <script src="i18n.js"></script>
+<script src="datepicker.js"></script>
+<script src="paxpicker.js"></script>
 <script>
 
 class Component extends DCLogic {
@@ -85,17 +81,78 @@ componentDidMount() {
     const a = window.localStorage.getItem('fromIdx'), b = window.localStorage.getItem('toIdx'), o = {};
     if (a !== null && +a >= 0 && +a <= 5) o.fi = +a;
     if (b !== null && +b >= 0 && +b <= 5) o.ti = +b;
-    if (Object.keys(o).length) this.setState(o);
+    this.setState(o);
   } catch (e) {} };
   this._r();
   try { window.addEventListener('storage', this._r); } catch (e) {}
 }
 componentWillUnmount() { try { window.removeEventListener('storage', this._r); } catch (e) {} }
 setRoute(f, t) { try { window.localStorage.setItem('fromIdx', String(f)); window.localStorage.setItem('toIdx', String(t)); } catch (e) {} this.setState({ fi: f, ti: t }); }
+dates() {
+  const M = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'], W = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+  let a = '2027-03-13', b = '2027-03-27';
+  try {
+    const x = window.localStorage.getItem('depDate'), y = window.localStorage.getItem('retDate');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(x || '')) a = x;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(y || '')) b = y;
+  } catch (e) {}
+  const P = (s) => { const p = s.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); };
+  const sh = (d) => d.getUTCDate() + ' ' + M[d.getUTCMonth()];
+  const lg = (d) => W[d.getUTCDay()] + ' ' + sh(d);
+  const da = P(a), db = P(b < a ? a : b), ya = da.getUTCFullYear(), yb = db.getUTCFullYear();
+  let range, rangeY;
+  if (ya === yb) {
+    range = da.getUTCMonth() === db.getUTCMonth() ? da.getUTCDate() + ' → ' + sh(db) : sh(da) + ' → ' + sh(db);
+    rangeY = range + ' ' + ya;
+  } else { range = sh(da) + ' ' + ya + ' → ' + sh(db) + ' ' + yb; rangeY = range; }
+  const o = { depShort: sh(da), nextShort: sh(new Date(da.getTime() + 86400000)), depLong: lg(da), retLong: lg(db), depLongY: lg(da) + ' ' + ya, retLongY: lg(db) + ' ' + yb, range: range, rangeY: rangeY };
+  for (let k = 0; k < 5; k++) o['c' + k] = sh(new Date(da.getTime() + (k - 2) * 86400000));
+  return o;
+}
+pax() {
+  const g = (n, d) => { try { const v = window.localStorage.getItem(n); return v !== null && /^\d+$/.test(v) ? +v : d; } catch (e) { return d; } };
+  const a = Math.min(Math.max(g('adults', 2), 1), 9), c = Math.min(g('children', 0), 9 - a), i = Math.min(g('infants', 0), a), k = Math.min(g('cabin', 0), 3);
+  const CAB = ['Économique', 'Premium économique', 'Affaires', 'Première'];
+  const parts = [a + (a > 1 ? ' adultes' : ' adulte')];
+  if (c) parts.push(c + (c > 1 ? ' enfants' : ' enfant'));
+  if (i) parts.push(i + (i > 1 ? ' bébés' : ' bébé'));
+  return { a: a, c: c, i: i, k: k, n: a + c + i, label: parts.join(', '), cabin: CAB[k], line: parts.join(', ') + ' · ' + CAB[k] };
+}
+fmt(x) { return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+money(x) { return this.fmt(x) + ' €'; }
+fares() {
+  const p = this.pax();
+  const tk = p.a * 504 + p.c * 378 + p.i * 50, tx = p.a * 96 + p.c * 96 + p.i * 20, fe = (p.a + p.c) * 12;
+  let ins = 'none';
+  try { const v = window.localStorage.getItem('ins'); if (v === 'ess' || v === 'plus') ins = v; } catch (e) {}
+  const per = ins === 'ess' ? 18 : ins === 'plus' ? 39 : 0, it = per * p.n, sub = tk + tx + fe;
+  return { p: p, tk: tk, tx: tx, fe: fe, sub: sub, ins: ins, per: per, it: it, grand: sub + it };
+}
+paxOut() {
+  const f = this.fares(), p = f.p, o = {};
+  const pr = (x) => p.a * x + p.c * Math.round(x * 0.75) + p.i * Math.round(x * 0.1);
+  let name = '';
+  try { name = window.localStorage.getItem('p1name') || ''; } catch (e) {}
+  Object.assign(o, { paxLabel: p.label, paxLine: p.line, cabinLabel: p.cabin, tkStr: this.money(f.tk), txStr: this.money(f.tx), feStr: this.money(f.fe), subStr: this.money(f.sub),
+    insStr: this.money(f.it), grandStr: this.money(f.grand), grandDec: this.fmt(f.grand) + ',00', hasIns: f.ins !== 'none', noIns: f.ins === 'none',
+    insName: f.ins === 'plus' ? 'Complète' : f.ins === 'ess' ? 'Essentielle' : '', travelers: p.n, payLabelStatic: 'Payer ' + this.money(f.grand),
+    tot0: this.money(pr(612)), tot1: this.money(pr(489)), tot2: this.money(pr(698)), tot3: this.money(pr(534)) });
+  const kinds = [];
+  for (let x = 0; x < p.a; x++) kinds.push('Adulte');
+  for (let x = 0; x < p.c; x++) kinds.push('Enfant');
+  for (let x = 0; x < p.i; x++) kinds.push('Bébé');
+  for (let k = 1; k <= 9; k++) {
+    o['pRow' + k] = k <= p.n;
+    o['pLabel' + k] = 'Passager ' + k + ' · ' + (kinds[k - 1] || 'Adulte');
+    o['pBtn' + k] = 'Ajouter le passager ' + k;
+    o['pName' + k] = k === 1 && name ? name : '[PRÉNOM NOM]';
+  }
+  return o;
+}
 destOut() {
-  const r = this.getRoute(), F = r.F, T = r.T;
-  return { fromCity: F.c, fromCode: F.k, toCity: T.c, toCode: T.k, routeShort: F.c + ' → ' + T.c, routeRound: F.c + ' ⇄ ' + T.c,
-    routeBar: F.c + ' (' + F.k + ') → ' + T.c + ' (' + T.k + ') · 13 → 27 mars 2027 · 2 adultes · Économique' };
+  const r = this.getRoute(), F = r.F, T = r.T, d = this.dates();
+  return Object.assign({}, d, this.paxOut(), { fromCity: F.c, fromCode: F.k, toCity: T.c, toCode: T.k, routeShort: F.c + ' → ' + T.c, routeRound: F.c + ' ⇄ ' + T.c,
+    routeBar: F.c + ' (' + F.k + ') → ' + T.c + ' (' + T.k + ') · ' + d.rangeY + ' · ' + this.pax().line });
 }
 
 vals() { return Object.assign({ first: 'Camille', last: '', dob: '', email: 'camille@mail', phone: '' }, (this.state && this.state.v) || {}); }
@@ -144,16 +201,18 @@ renderVals() {
     out[k + 'Invalid'] = r.st === 'err' ? 'true' : 'false';
     out['on' + K] = (e) => { const nv = Object.assign({}, this.vals()); nv[k] = e.target.value; this.setState({ v: nv }); };
   });
-  const paying = !!s.paying, paid = !!s.paid;
-  out.paying = paying; out.payingStr = paying ? 'true' : 'false'; out.paid = paid; out.notPaid = !paid;
-  out.payLabel = paying ? 'Paiement en cours…' : 'Payer 1 224 €';
-  out.summaryMsg = att && bad > 0 ? 'Corrigez ' + bad + ' champ' + (bad > 1 ? 's' : '') + ' pour payer.' : '';
-  out.onPay = () => {
-    if (this.state && this.state.paying) return;
-    const b = keys.filter((k) => this.check(k, this.vals()[k], true).st !== 'ok').length;
+  const busy = !!s.busy;
+  out.busy = busy; out.busyStr = busy ? 'true' : 'false';
+  out.nextLabel = busy ? 'Vérification…' : 'Vérifier ma commande';
+  out.summaryMsg = att && bad > 0 ? 'Corrigez ' + bad + ' champ' + (bad > 1 ? 's' : '') + ' pour continuer.' : '';
+  out.onNext = () => {
+    if (this.state && this.state.busy) return;
+    const vv = this.vals();
+    const b = keys.filter((k) => this.check(k, vv[k], true).st !== 'ok').length;
     if (b > 0) { this.setState({ attempted: true }); return; }
-    this.setState({ paying: true, attempted: true });
-    setTimeout(() => this.setState({ paying: false, paid: true }), 2200);
+    try { window.localStorage.setItem('p1name', (vv.first + ' ' + vv.last).trim()); window.localStorage.setItem('p1mail', vv.email); window.localStorage.removeItem('accepted'); } catch (e) {}
+    this.setState({ busy: true, attempted: true });
+    setTimeout(() => { window.location.href = 'recap.html'; }, 700);
   };
   return out;
 }
@@ -162,6 +221,8 @@ renderVals() {
 </script>
 <script>
 DCLite.mount(document.querySelector('[data-dc-root]'), Component);
+window.DatePicker && DatePicker.init();
+window.PaxPicker && PaxPicker.init();
 I18N.init();
 
 </script>

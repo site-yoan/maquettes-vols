@@ -42,7 +42,7 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 
 
 <div style="width:100%;max-width:390px;height:min(844px,100dvh);margin:0 auto;box-sizing:border-box;overflow:hidden;font-family:Inter,sans-serif;color:#0F1F33;background:#F5F8FB;display:flex;flex-direction:column;position:relative"><header style="background:#fff;border-bottom:1px solid #D5DEE8;padding:4px 12px;display:flex;align-items:center;justify-content:space-between"><a href="m-home.html" aria-label="Retour" style="min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" fill="none" stroke="#0F1F33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div style="display:flex;gap:8px"><button type="button" style="min-height:44px;min-width:44px;border:1px solid #D5DEE8;background:#fff;border-radius:8px;font:500 14px Inter,sans-serif;color:#0F1F33">EUR</button><button type="button" aria-label="Menu" style="min-height:44px;min-width:44px;border:1px solid #D5DEE8;background:#fff;border-radius:8px"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="#0F1F33" stroke-width="2" stroke-linecap="round"/></svg></button></div></header>
-<div style="background:#0B3C75;color:#fff;padding:10px 16px"><div style="font-size:14px;font-weight:600">{{ routeShort }}</div><div style="font-size:12px;color:#DCE9F7">13 → 27 mars · 2 adultes · Économique</div></div>
+<div style="background:#0B3C75;color:#fff;padding:10px 16px"><div style="font-size:14px;font-weight:600">{{ routeShort }}</div><div style="font-size:12px;color:#DCE9F7">{{ range }} · {{ paxLine }}</div></div>
 <div style="display:flex;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid #D5DEE8;overflow-x:auto"><button type="button" class="ghost" style="flex:0 0 auto;min-height:44px;padding:0 14px;border:1px solid #9FB0C2;background:#fff;border-radius:22px;font:600 14px Inter,sans-serif;color:#0F1F33">Filtres · 1</button><button type="button" class="ghost" style="flex:0 0 auto;min-height:44px;padding:0 14px;border:1px solid #9FB0C2;background:#fff;border-radius:22px;font:600 14px Inter,sans-serif;color:#0F1F33">Trier</button><button type="button" class="ghost" style="flex:0 0 auto;min-height:44px;padding:0 14px;border:1px solid #9FB0C2;background:#fff;border-radius:22px;font:600 14px Inter,sans-serif;color:#0F1F33">Direct</button><button type="button" class="ghost" style="flex:0 0 auto;min-height:44px;padding:0 14px;border:1px solid #9FB0C2;background:#fff;border-radius:22px;font:600 14px Inter,sans-serif;color:#0F1F33">Bagage inclus</button></div>
 <div style="padding:12px;display:flex;flex-direction:column;gap:12px;overflow:hidden"><div style="font-size:13px;color:#4A5D73">[N] vols · prix par adulte</div>
 <a href="m-checkout.html" class="rise vol" style="animation-delay:0s;text-decoration:none;color:#0F1F33;background:#fff;border:1px solid #D5DEE8;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">Air Lagon</strong><span style="font-size:11px;font-weight:700;color:#8A4300;background:#FDEBD3;padding:3px 8px;border-radius:999px">MEILLEUR ÉQUILIBRE</span></div><div style="display:flex;align-items:center;gap:8px"><div><div style="font:700 17px 'Space Grotesk',sans-serif">22:05</div><div style="font-size:11px;color:#4A5D73">{{ fromCode }}</div></div><div style="flex:1;text-align:center;font-size:11px;color:#4A5D73">11 h 20<div style="height:2px;background:#9FB0C2;margin:4px 0"></div><strong style="color:#0B3C75">Direct</strong></div><div style="text-align:right"><div style="font:700 17px 'Space Grotesk',sans-serif">12:25<sup style="font-size:10px;color:#B85C00"> +1</sup></div><div style="font-size:11px;color:#4A5D73">{{ toCode }}</div></div></div><div style="display:flex;align-items:center;gap:8px"><div><div style="font:700 17px 'Space Grotesk',sans-serif">14:10</div><div style="font-size:11px;color:#4A5D73">{{ toCode }}</div></div><div style="flex:1;text-align:center;font-size:11px;color:#4A5D73">11 h 35<div style="height:2px;background:#9FB0C2;margin:4px 0"></div><strong style="color:#0B3C75">Direct</strong></div><div style="text-align:right"><div style="font:700 17px 'Space Grotesk',sans-serif">22:45<sup style="font-size:10px;color:#B85C00"> </sup></div><div style="font-size:11px;color:#4A5D73">{{ fromCode }}</div></div></div><div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #D5DEE8;padding-top:10px"><span style="font-size:12px;color:#4A5D73">par adulte, taxes incluses</span><span style="font:700 24px 'Space Grotesk',sans-serif;color:#B85C00">612 €</span></div></a>
@@ -51,6 +51,8 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 </div>
 <script src="dc-lite.js"></script>
 <script src="i18n.js"></script>
+<script src="datepicker.js"></script>
+<script src="paxpicker.js"></script>
 <script>
 
 class Component extends DCLogic {
@@ -65,17 +67,78 @@ componentDidMount() {
     const a = window.localStorage.getItem('fromIdx'), b = window.localStorage.getItem('toIdx'), o = {};
     if (a !== null && +a >= 0 && +a <= 5) o.fi = +a;
     if (b !== null && +b >= 0 && +b <= 5) o.ti = +b;
-    if (Object.keys(o).length) this.setState(o);
+    this.setState(o);
   } catch (e) {} };
   this._r();
   try { window.addEventListener('storage', this._r); } catch (e) {}
 }
 componentWillUnmount() { try { window.removeEventListener('storage', this._r); } catch (e) {} }
 setRoute(f, t) { try { window.localStorage.setItem('fromIdx', String(f)); window.localStorage.setItem('toIdx', String(t)); } catch (e) {} this.setState({ fi: f, ti: t }); }
+dates() {
+  const M = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'], W = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+  let a = '2027-03-13', b = '2027-03-27';
+  try {
+    const x = window.localStorage.getItem('depDate'), y = window.localStorage.getItem('retDate');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(x || '')) a = x;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(y || '')) b = y;
+  } catch (e) {}
+  const P = (s) => { const p = s.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); };
+  const sh = (d) => d.getUTCDate() + ' ' + M[d.getUTCMonth()];
+  const lg = (d) => W[d.getUTCDay()] + ' ' + sh(d);
+  const da = P(a), db = P(b < a ? a : b), ya = da.getUTCFullYear(), yb = db.getUTCFullYear();
+  let range, rangeY;
+  if (ya === yb) {
+    range = da.getUTCMonth() === db.getUTCMonth() ? da.getUTCDate() + ' → ' + sh(db) : sh(da) + ' → ' + sh(db);
+    rangeY = range + ' ' + ya;
+  } else { range = sh(da) + ' ' + ya + ' → ' + sh(db) + ' ' + yb; rangeY = range; }
+  const o = { depShort: sh(da), nextShort: sh(new Date(da.getTime() + 86400000)), depLong: lg(da), retLong: lg(db), depLongY: lg(da) + ' ' + ya, retLongY: lg(db) + ' ' + yb, range: range, rangeY: rangeY };
+  for (let k = 0; k < 5; k++) o['c' + k] = sh(new Date(da.getTime() + (k - 2) * 86400000));
+  return o;
+}
+pax() {
+  const g = (n, d) => { try { const v = window.localStorage.getItem(n); return v !== null && /^\d+$/.test(v) ? +v : d; } catch (e) { return d; } };
+  const a = Math.min(Math.max(g('adults', 2), 1), 9), c = Math.min(g('children', 0), 9 - a), i = Math.min(g('infants', 0), a), k = Math.min(g('cabin', 0), 3);
+  const CAB = ['Économique', 'Premium économique', 'Affaires', 'Première'];
+  const parts = [a + (a > 1 ? ' adultes' : ' adulte')];
+  if (c) parts.push(c + (c > 1 ? ' enfants' : ' enfant'));
+  if (i) parts.push(i + (i > 1 ? ' bébés' : ' bébé'));
+  return { a: a, c: c, i: i, k: k, n: a + c + i, label: parts.join(', '), cabin: CAB[k], line: parts.join(', ') + ' · ' + CAB[k] };
+}
+fmt(x) { return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+money(x) { return this.fmt(x) + ' €'; }
+fares() {
+  const p = this.pax();
+  const tk = p.a * 504 + p.c * 378 + p.i * 50, tx = p.a * 96 + p.c * 96 + p.i * 20, fe = (p.a + p.c) * 12;
+  let ins = 'none';
+  try { const v = window.localStorage.getItem('ins'); if (v === 'ess' || v === 'plus') ins = v; } catch (e) {}
+  const per = ins === 'ess' ? 18 : ins === 'plus' ? 39 : 0, it = per * p.n, sub = tk + tx + fe;
+  return { p: p, tk: tk, tx: tx, fe: fe, sub: sub, ins: ins, per: per, it: it, grand: sub + it };
+}
+paxOut() {
+  const f = this.fares(), p = f.p, o = {};
+  const pr = (x) => p.a * x + p.c * Math.round(x * 0.75) + p.i * Math.round(x * 0.1);
+  let name = '';
+  try { name = window.localStorage.getItem('p1name') || ''; } catch (e) {}
+  Object.assign(o, { paxLabel: p.label, paxLine: p.line, cabinLabel: p.cabin, tkStr: this.money(f.tk), txStr: this.money(f.tx), feStr: this.money(f.fe), subStr: this.money(f.sub),
+    insStr: this.money(f.it), grandStr: this.money(f.grand), grandDec: this.fmt(f.grand) + ',00', hasIns: f.ins !== 'none', noIns: f.ins === 'none',
+    insName: f.ins === 'plus' ? 'Complète' : f.ins === 'ess' ? 'Essentielle' : '', travelers: p.n, payLabelStatic: 'Payer ' + this.money(f.grand),
+    tot0: this.money(pr(612)), tot1: this.money(pr(489)), tot2: this.money(pr(698)), tot3: this.money(pr(534)) });
+  const kinds = [];
+  for (let x = 0; x < p.a; x++) kinds.push('Adulte');
+  for (let x = 0; x < p.c; x++) kinds.push('Enfant');
+  for (let x = 0; x < p.i; x++) kinds.push('Bébé');
+  for (let k = 1; k <= 9; k++) {
+    o['pRow' + k] = k <= p.n;
+    o['pLabel' + k] = 'Passager ' + k + ' · ' + (kinds[k - 1] || 'Adulte');
+    o['pBtn' + k] = 'Ajouter le passager ' + k;
+    o['pName' + k] = k === 1 && name ? name : '[PRÉNOM NOM]';
+  }
+  return o;
+}
 destOut() {
-  const r = this.getRoute(), F = r.F, T = r.T;
-  return { fromCity: F.c, fromCode: F.k, toCity: T.c, toCode: T.k, routeShort: F.c + ' → ' + T.c, routeRound: F.c + ' ⇄ ' + T.c,
-    routeBar: F.c + ' (' + F.k + ') → ' + T.c + ' (' + T.k + ') · 13 → 27 mars 2027 · 2 adultes · Économique' };
+  const r = this.getRoute(), F = r.F, T = r.T, d = this.dates();
+  return Object.assign({}, d, this.paxOut(), { fromCity: F.c, fromCode: F.k, toCity: T.c, toCode: T.k, routeShort: F.c + ' → ' + T.c, routeRound: F.c + ' ⇄ ' + T.c,
+    routeBar: F.c + ' (' + F.k + ') → ' + T.c + ' (' + T.k + ') · ' + d.rangeY + ' · ' + this.pax().line });
 }
 renderVals() {
 return this.destOut();
@@ -85,6 +148,8 @@ return this.destOut();
 </script>
 <script>
 DCLite.mount(document.querySelector('[data-dc-root]'), Component);
+window.DatePicker && DatePicker.init();
+window.PaxPicker && PaxPicker.init();
 I18N.init();
 
 </script>

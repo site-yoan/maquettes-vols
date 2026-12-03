@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connexion · Maquette</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F8FB}
+a{color:#0B3C75}a:hover{color:#0F1F33}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #B8430E;outline-offset:2px}
+.rise{animation:rise .5s ease-out backwards}
+a,button,input,select,.vol,.lift{transition:background .18s,transform .18s,box-shadow .18s,border-color .18s}
+.btn:hover{background:#FFA245!important;transform:translateY(-2px);box-shadow:0 8px 16px rgba(242,140,40,.35)}
+.btn:active{background:#E07B18!important;transform:none;box-shadow:none}
+.btn2:hover,.ghost:hover,.chipd:hover,.pill:hover{background:#E3EEF9!important;transform:translateY(-1px)}
+.nb:hover{background:#0F5AAE!important;transform:translateY(-1px)}
+.vol:hover,.lift:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,31,51,.14);border-color:#0B3C75!important}
+.vol:active,.lift:active{transform:none}
+.nav:hover{box-shadow:inset 0 -3px 0 #F28C28}.side:hover{background:rgba(255,255,255,.1)!important}
+input:not([aria-invalid]):hover,select:hover{border-color:#0B3C75!important}input:focus,select:focus{box-shadow:0 0 0 4px rgba(11,60,117,.18)}
+button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!important;cursor:progress}
+@media (prefers-reduced-motion:reduce){.btn:hover,.btn2:hover,.ghost:hover,.chipd:hover,.pill:hover,.nb:hover,.vol:hover,.lift:hover{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sk{background:linear-gradient(90deg,#E1E9F1 25%,#F1F5F9 50%,#E1E9F1 75%);background-size:800px 100%;animation:shimmer 1.4s infinite linear;border-radius:6px}
+@keyframes shimmer{from{background-position:-400px 0}to{background-position:400px 0}}
+.plane{position:absolute;left:0;top:0;offset-path:path('M0 70 Q 260 -30 520 70');offset-rotate:auto;animation:fly 3.2s ease-in-out infinite}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+.bar{position:absolute;inset:0;overflow:hidden}.bar i{position:absolute;top:0;bottom:0;width:40%;background:rgba(15,31,51,.18);animation:slide 1s infinite linear}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}.plane{animation:none}}
+.lg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+@media (max-width:820px){.lg{grid-template-columns:minmax(0,1fr)}.lg-side{display:none!important}}
+.tabb:hover{background:#E3EEF9!important}
+.lnk{background:none;border:0;padding:12px 0;font:600 14px Inter,sans-serif;color:#0B3C75;text-decoration:underline;cursor:pointer;min-height:44px}.lnk:hover{color:#0F1F33}
+</style>
+
+<style>[data-dc-root]{visibility:hidden}</style>
+</head>
+<body>
+<div data-dc-root>
+
+
+<div style="font-family:Inter,sans-serif;color:#0F1F33;background:#F5F8FB;min-height:100vh"><header style="background:#fff;border-bottom:1px solid #D5DEE8"><div style="max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px"><a href="home.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F1F33;font:700 20px 'Space Grotesk',sans-serif;min-height:44px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0B3C75"/><path d="M7 8l14 6-14 6 2.5-6z" fill="#fff"/></svg>[MARQUE]</a><a href="home.html" style="font-size:14px;padding:12px 4px">← Retour au site</a></div></header>
+<div style="max-width:1000px;margin:32px auto;padding:0 24px"><div class="lg" style="background:#fff;border:1px solid #D5DEE8;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(15,31,51,.08)">
+<div class="lg-side" style="background:#0B3C75;color:#fff;padding:40px 36px;display:flex;flex-direction:column;justify-content:space-between;gap:32px"><div><h2 style="margin:0 0 16px;font:700 30px/1.15 'Space Grotesk',sans-serif">Retrouvez vos billets, où que vous soyez.</h2><p style="margin:0;color:#DCE9F7;line-height:1.6">Un compte pour réserver plus vite et suivre vos voyages dans l'océan Indien.</p></div>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;color:#DCE9F7"><li style="padding-left:14px;border-left:3px solid #F28C28">Toutes vos réservations au même endroit</li><li style="padding-left:14px;border-left:3px solid #F28C28">Passagers enregistrés, plus besoin de tout ressaisir</li><li style="padding-left:14px;border-left:3px solid #F28C28">Alertes prix sur vos trajets favoris</li></ul></div>
+<div style="padding:32px 36px;display:flex;flex-direction:column;gap:16px">
+<div role="tablist" aria-label="Compte" style="display:flex;border-bottom:1px solid #D5DEE8"><button type="button" role="tab" class="tabb" aria-selected="{{ sel_login }}" onClick="{{ goLogin }}" style="flex:1;min-height:48px;border:0;border-bottom:3px solid {{ bd_login }};background:transparent;font:600 16px Inter,sans-serif;color:#0F1F33;cursor:pointer">Se connecter</button><button type="button" role="tab" class="tabb" aria-selected="{{ sel_signup }}" onClick="{{ goSignup }}" style="flex:1;min-height:48px;border:0;border-bottom:3px solid {{ bd_signup }};background:transparent;font:600 16px Inter,sans-serif;color:#0F1F33;cursor:pointer">Créer un compte</button></div>
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}"><form style="display:flex;flex-direction:column;gap:4px" onSubmit="{{ onLogin }}"><h1 style="margin:8px 0 12px;font:700 26px 'Space Grotesk',sans-serif">Bon retour parmi nous</h1>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><label for="lEmail" style="font-size:13px;font-weight:600;color:#4A5D73">Adresse e-mail</label></div><input id="lEmail" type="text" value="{{ lEmailValue }}" onChange="{{ onLEmail }}" aria-describedby="lEmailm" aria-invalid="{{ lEmailInvalid }}" autocomplete="email" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ lEmailBorder }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="lEmailm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ lEmailColor }}">{{ lEmailMsg }}</p></div><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><label for="lPass" style="font-size:13px;font-weight:600;color:#4A5D73">Mot de passe</label><button type="button" class="lnk" onClick="{{ toggle_lPass }}" style="padding:0;min-height:24px;font-size:13px" aria-controls="lPass">{{ toggleLabel_lPass }}</button></div><input id="lPass" type="{{ lPassType }}" value="{{ lPassValue }}" onChange="{{ onLPass }}" aria-describedby="lPassm" aria-invalid="{{ lPassInvalid }}" autocomplete="current-password" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ lPassBorder }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="lPassm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ lPassColor }}">{{ lPassMsg }}</p></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px"><label style="display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px"><input type="checkbox"> Rester connecté sur cet appareil</label><button type="button" class="lnk" onClick="{{ goForgot }}">Mot de passe oublié ?</button></div>
+<p aria-live="polite" style="margin:0;min-height:20px;font-size:14px;font-weight:600;color:#B8430E">{{ loginMsg }}</p><button type="submit" class="btn" disabled="{{ busy }}" aria-busy="{{ busyStr }}" style="position:relative;overflow:hidden;min-height:52px;width:100%;border:0;border-radius:10px;background:#F28C28;color:#0F1F33;font:700 17px Inter,sans-serif;cursor:pointer"><sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><span class="bar" aria-hidden="true"><i></i></span></sc-if><span style="position:relative">{{ loginLabel }}</span></button></form></sc-if>
+<sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}"><sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}"><form style="display:flex;flex-direction:column;gap:4px" onSubmit="{{ onSignup }}"><h1 style="margin:8px 0 12px;font:700 26px 'Space Grotesk',sans-serif">Créez votre compte</h1>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 16px"><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><label for="sFirst" style="font-size:13px;font-weight:600;color:#4A5D73">Prénom</label></div><input id="sFirst" type="text" value="{{ sFirstValue }}" onChange="{{ onSFirst }}" aria-describedby="sFirstm" aria-invalid="{{ sFirstInvalid }}" autocomplete="given-name" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ sFirstBorder }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="sFirstm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ sFirstColor }}">{{ sFirstMsg }}</p></div><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><label for="sLast" style="font-size:13px;font-weight:600;color:#4A5D73">Nom</label></div><input id="sLast" type="text" value="{{ sLastValue }}" onChange="{{ onSLast }}" aria-describedby="sLastm" aria-invalid="{{ sLastInvalid }}" autocomplete="family-name" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ sLastBorder }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="sLastm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ sLastColor }}">{{ sLastMsg }}</p></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><label for="sEmail" style="font-size:13px;font-weight:600;color:#4A5D73">Adresse e-mail</label></div><input id="sEmail" type="text" value="{{ sEmailValue }}" onChange="{{ onSEmail }}" aria-describedby="sEmailm" aria-invalid="{{ sEmailInvalid }}" autocomplete="email" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ sEmailBorder }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="sEmailm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ sEmailColor }}">{{ sEmailMsg }}</p></div><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><label for="sPass" style="font-size:13px;font-weight:600;color:#4A5D73">Mot de passe</label><button type="button" class="lnk" onClick="{{ toggle_sPass }}" style="padding:0;min-height:24px;font-size:13px" aria-controls="sPass">{{ toggleLabel_sPass }}</button></div><input id="sPass" type="{{ sPassType }}" value="{{ sPassValue }}" onChange="{{ onSPass }}" aria-describedby="sPassm" aria-invalid="{{ sPassInvalid }}" autocomplete="new-password" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ sPassBorder }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="sPassm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ sPassColor }}">{{ sPassMsg }}</p></div>
+<div><label style="display:flex;gap:10px;align-items:flex-start;min-height:44px;font-size:14px;line-height:1.5"><input type="checkbox" id="terms" onChange="{{ on_terms }}" aria-describedby="termsm" aria-invalid="{{ inv_terms }}" style="margin-top:3px"><span>J'accepte les conditions d'utilisation et la politique de confidentialité [CGV À FOURNIR].</span></label><p id="termsm" aria-live="polite" style="margin:0 0 0 28px;min-height:18px;font-size:13px;font-weight:600;color:#B8430E">{{ msg_terms }}</p></div>
+<label style="display:flex;gap:10px;align-items:flex-start;min-height:44px;font-size:14px;line-height:1.5"><input type="checkbox" style="margin-top:3px"> Je souhaite recevoir les offres par e-mail (facultatif)</label>
+<p aria-live="polite" style="margin:0;min-height:20px;font-size:14px;font-weight:600;color:#B8430E">{{ signupMsg }}</p><button type="submit" class="btn" disabled="{{ busy }}" aria-busy="{{ busyStr }}" style="position:relative;overflow:hidden;min-height:52px;width:100%;border:0;border-radius:10px;background:#F28C28;color:#0F1F33;font:700 17px Inter,sans-serif;cursor:pointer"><sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><span class="bar" aria-hidden="true"><i></i></span></sc-if><span style="position:relative">{{ signupLabel }}</span></button></form></sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:12px;padding:12px 0"><div style="background:#E3EEF9;border:2px solid #0B3C75;border-radius:10px;padding:16px"><strong>Compte créé.</strong><div style="font-size:15px;line-height:1.5;color:#2B4A6B;margin-top:4px">Un e-mail de confirmation vient d'être envoyé à {{ sEmailValue }}.</div></div><a href="home.html" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#F28C28;color:#0F1F33;text-decoration:none;font-weight:700;font-size:16px;width:100%" class="btn">Continuer vers l'accueil</a></div></sc-if></sc-if>
+<sc-if value="{{ isForgot }}" hint-placeholder-val="{{ false }}"><sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}"><form style="display:flex;flex-direction:column;gap:4px" onSubmit="{{ onForgot }}"><h1 style="margin:8px 0 6px;font:700 26px 'Space Grotesk',sans-serif">Mot de passe oublié</h1><p style="margin:0 0 12px;color:#4A5D73;line-height:1.5">Indiquez votre adresse e-mail, nous vous envoyons un lien pour choisir un nouveau mot de passe.</p>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><label for="fEmail" style="font-size:13px;font-weight:600;color:#4A5D73">Adresse e-mail</label></div><input id="fEmail" type="text" value="{{ fEmailValue }}" onChange="{{ onFEmail }}" aria-describedby="fEmailm" aria-invalid="{{ fEmailInvalid }}" autocomplete="email" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ fEmailBorder }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="fEmailm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ fEmailColor }}">{{ fEmailMsg }}</p></div><p aria-live="polite" style="margin:0;min-height:20px;font-size:14px;font-weight:600;color:#B8430E">{{ forgotMsg }}</p><button type="submit" class="btn" disabled="{{ busy }}" aria-busy="{{ busyStr }}" style="position:relative;overflow:hidden;min-height:52px;width:100%;border:0;border-radius:10px;background:#F28C28;color:#0F1F33;font:700 17px Inter,sans-serif;cursor:pointer"><sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><span class="bar" aria-hidden="true"><i></i></span></sc-if><span style="position:relative">{{ forgotLabel }}</span></button><button type="button" class="lnk" onClick="{{ goLogin }}" style="align-self:center">Revenir à la connexion</button></form></sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:12px;padding:12px 0"><div style="background:#E3EEF9;border:2px solid #0B3C75;border-radius:10px;padding:16px"><strong>Lien envoyé.</strong><div style="font-size:15px;line-height:1.5;color:#2B4A6B;margin-top:4px">Si un compte existe pour {{ fEmailValue }}, un e-mail avec un lien de réinitialisation vient d'être envoyé.</div></div><button type="button" class="lnk" onClick="{{ goLogin }}" style="align-self:center">Revenir à la connexion</button></div></sc-if></sc-if>
+</div></div></div></div>
+
+</div>
+<script src="dc-lite.js"></script>
+<script src="i18n.js"></script>
+<script src="datepicker.js"></script>
+<script src="paxpicker.js"></script>
+<script>
+
+class Component extends DCLogic {
+getRoute() {
+  const A = [{ c: 'Paris', k: 'CDG' }, { c: 'Antananarivo', k: 'TNR' }, { c: 'Maurice', k: 'MRU' }, { c: 'La Réunion', k: 'RUN' }, { c: 'Mahé', k: 'SEZ' }, { c: 'Malé', k: 'MLE' }];
+  const st = this.state || {};
+  const f = st.fi != null ? st.fi : 0, t = st.ti != null ? st.ti : 2;
+  return { f: f, t: t, F: A[f], T: A[t] };
+}
+componentDidMount() {
+  this._r = () => { try {
+    const a = window.localStorage.getItem('fromIdx'), b = window.localStorage.getItem('toIdx'), o = {};
+    if (a !== null && +a >= 0 && +a <= 5) o.fi = +a;
+    if (b !== null && +b >= 0 && +b <= 5) o.ti = +b;
+    this.setState(o);
+  } catch (e) {} };
+  this._r();
+  try { window.addEventListener('storage', this._r); } catch (e) {}
+}
+componentWillUnmount() { try { window.removeEventListener('storage', this._r); } catch (e) {} }
+setRoute(f, t) { try { window.localStorage.setItem('fromIdx', String(f)); window.localStorage.setItem('toIdx', String(t)); } catch (e) {} this.setState({ fi: f, ti: t }); }
+dates() {
+  const M = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'], W = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+  let a = '2027-03-13', b = '2027-03-27';
+  try {
+    const x = window.localStorage.getItem('depDate'), y = window.localStorage.getItem('retDate');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(x || '')) a = x;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(y || '')) b = y;
+  } catch (e) {}
+  const P = (s) => { const p = s.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); };
+  const sh = (d) => d.getUTCDate() + ' ' + M[d.getUTCMonth()];
+  const lg = (d) => W[d.getUTCDay()] + ' ' + sh(d);
+  const da = P(a), db = P(b < a ? a : b), ya = da.getUTCFullYear(), yb = db.getUTCFullYear();
+  let range, rangeY;
+  if (ya === yb) {
+    range = da.getUTCMonth() === db.getUTCMonth() ? da.getUTCDate() + ' → ' + sh(db) : sh(da) + ' → ' + sh(db);
+    rangeY = range + ' ' + ya;
+  } else { range = sh(da) + ' ' + ya + ' → ' + sh(db) + ' ' + yb; rangeY = range; }
+  const o = { depShort: sh(da), nextShort: sh(new Date(da.getTime() + 86400000)), depLong: lg(da), retLong: lg(db), depLongY: lg(da) + ' ' + ya, retLongY: lg(db) + ' ' + yb, range: range, rangeY: rangeY };
+  for (let k = 0; k < 5; k++) o['c' + k] = sh(new Date(da.getTime() + (k - 2) * 86400000));
+  return o;
+}
+pax() {
+  const g = (n, d) => { try { const v = window.localStorage.getItem(n); return v !== null && /^\d+$/.test(v) ? +v : d; } catch (e) { return d; } };
+  const a = Math.min(Math.max(g('adults', 2), 1), 9), c = Math.min(g('children', 0), 9 - a), i = Math.min(g('infants', 0), a), k = Math.min(g('cabin', 0), 3);
+  const CAB = ['Économique', 'Premium économique', 'Affaires', 'Première'];
+  const parts = [a + (a > 1 ? ' adultes' : ' adulte')];
+  if (c) parts.push(c + (c > 1 ? ' enfants' : ' enfant'));
+  if (i) parts.push(i + (i > 1 ? ' bébés' : ' bébé'));
+  return { a: a, c: c, i: i, k: k, n: a + c + i, label: parts.join(', '), cabin: CAB[k], line: parts.join(', ') + ' · ' + CAB[k] };
+}
+fmt(x) { return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+money(x) { return this.fmt(x) + ' €'; }
+fares() {
+  const p = this.pax();
+  const tk = p.a * 504 + p.c * 378 + p.i * 50, tx = p.a * 96 + p.c * 96 + p.i * 20, fe = (p.a + p.c) * 12;
+  let ins = 'none';
+  try { const v = window.localStorage.getItem('ins'); if (v === 'ess' || v === 'plus') ins = v; } catch (e) {}
+  const per = ins === 'ess' ? 18 : ins === 'plus' ? 39 : 0, it = per * p.n, sub = tk + tx + fe;
+  return { p: p, tk: tk, tx: tx, fe: fe, sub: sub, ins: ins, per: per, it: it, grand: sub + it };
+}
+paxOut() {
+  const f = this.fares(), p = f.p, o = {};
+  const pr = (x) => p.a * x + p.c * Math.round(x * 0.75) + p.i * Math.round(x * 0.1);
+  let name = '';
+  try { name = window.localStorage.getItem('p1name') || ''; } catch (e) {}
+  Object.assign(o, { paxLabel: p.label, paxLine: p.line, cabinLabel: p.cabin, tkStr: this.money(f.tk), txStr: this.money(f.tx), feStr: this.money(f.fe), subStr: this.money(f.sub),
+    insStr: this.money(f.it), grandStr: this.money(f.grand), grandDec: this.fmt(f.grand) + ',00', hasIns: f.ins !== 'none', noIns: f.ins === 'none',
+    insName: f.ins === 'plus' ? 'Complète' : f.ins === 'ess' ? 'Essentielle' : '', travelers: p.n, payLabelStatic: 'Payer ' + this.money(f.grand),
+    tot0: this.money(pr(612)), tot1: this.money(pr(489)), tot2: this.money(pr(698)), tot3: this.money(pr(534)) });
+  const kinds = [];
+  for (let x = 0; x < p.a; x++) kinds.push('Adulte');
+  for (let x = 0; x < p.c; x++) kinds.push('Enfant');
+  for (let x = 0; x < p.i; x++) kinds.push('Bébé');
+  for (let k = 1; k <= 9; k++) {
+    o['pRow' + k] = k <= p.n;
+    o['pLabel' + k] = 'Passager ' + k + ' · ' + (kinds[k - 1] || 'Adulte');
+    o['pBtn' + k] = 'Ajouter le passager ' + k;
+    o['pName' + k] = k === 1 && name ? name : '[PRÉNOM NOM]';
+  }
+  return o;
+}
+destOut() {
+  const r = this.getRoute(), F = r.F, T = r.T, d = this.dates();
+  return Object.assign({}, d, this.paxOut(), { fromCity: F.c, fromCode: F.k, toCity: T.c, toCode: T.k, routeShort: F.c + ' → ' + T.c, routeRound: F.c + ' ⇄ ' + T.c,
+    routeBar: F.c + ' (' + F.k + ') → ' + T.c + ' (' + T.k + ') · ' + d.rangeY + ' · ' + this.pax().line });
+}
+
+check(k, val, att) {
+  const t = (val || '');
+  const empty = t.trim() === '';
+  if (/Email$/.test(k)) {
+    if (empty) return att ? { st: 'err', msg: 'Champ requis' } : { st: 'idle', msg: k === 'sEmail' ? 'Votre e-mail servira d\'identifiant' : '' };
+    if (/\s/.test(t.trim())) return { st: 'err', msg: 'Pas d\'espace dans l\'adresse' };
+    if (t.indexOf('@') < 0) return { st: 'prog', msg: 'Il manque encore le @' };
+    if (!/^[^@]+@[^@]+\.[^@.]{2,}$/.test(t.trim())) return { st: 'prog', msg: 'Il manque l\'extension (.com, .fr…)' };
+    return { st: 'ok', msg: 'Adresse valide' };
+  }
+  if (k === 'lPass') return empty ? (att ? { st: 'err', msg: 'Champ requis' } : { st: 'idle', msg: '' }) : { st: 'idle', msg: '' };
+  if (k === 'sPass') {
+    if (empty) return att ? { st: 'err', msg: 'Champ requis' } : { st: 'idle', msg: '8 caractères minimum, avec au moins un chiffre' };
+    if (t.length < 8) return { st: 'prog', msg: '8 caractères minimum (' + t.length + '/8)' };
+    if (!/\d/.test(t)) return { st: 'prog', msg: 'Ajoutez au moins un chiffre' };
+    if (!/[A-Za-zÀ-ÿ]/.test(t)) return { st: 'prog', msg: 'Ajoutez au moins une lettre' };
+    return { st: 'ok', msg: 'Mot de passe valide' };
+  }
+  // names
+  if (empty) return att ? { st: 'err', msg: 'Champ requis' } : { st: 'idle', msg: '' };
+  if (/[^A-Za-zÀ-ÿ' -]/.test(t.trim())) return { st: 'err', msg: 'Lettres uniquement, sans chiffres' };
+  if (t.trim().length < 2) return { st: 'prog', msg: 'Encore une lettre au minimum' };
+  return { st: 'ok', msg: 'Valide' };
+}
+
+v(k) { return ((this.state && this.state.v) || {})[k] || ''; }
+renderVals() {
+  const s = this.state || {}, out = this.destOut(), mode = s.mode || 'login';
+  const keys = ['lEmail', 'lPass', 'sFirst', 'sLast', 'sEmail', 'sPass', 'fEmail'];
+  const att = (m) => s.att === m;
+  keys.forEach((k) => {
+    const mm = k[0] === 'l' ? 'login' : k[0] === 's' ? 'signup' : 'forgot';
+    const r = this.check(k, this.v(k), att(mm));
+    const K = k[0].toUpperCase() + k.slice(1);
+    const icon = { ok: '✓ ', err: '✕ ', prog: '… ', idle: '' }[r.st];
+    out[k + 'Value'] = this.v(k);
+    out[k + 'Msg'] = r.msg ? icon + r.msg : '';
+    out[k + 'Border'] = { ok: '#0B3C75', err: '#B8430E', prog: '#9FB0C2', idle: '#9FB0C2' }[r.st];
+    out[k + 'Color'] = { ok: '#0B3C75', err: '#B8430E', prog: '#4A5D73', idle: '#4A5D73' }[r.st];
+    out[k + 'Invalid'] = r.st === 'err' ? 'true' : 'false';
+    out['on' + K] = (e) => { const nv = Object.assign({}, (this.state && this.state.v) || {}); nv[k] = e.target.value; this.setState({ v: nv }); };
+    if (/Pass$/.test(k)) {
+      const shown = !!(s.show && s.show[k]);
+      out[k + 'Type'] = shown ? 'text' : 'password';
+      out['toggleLabel_' + k] = shown ? 'Masquer' : 'Afficher';
+      out['toggle_' + k] = () => this.setState({ show: Object.assign({}, this.state.show || {}, { [k]: !shown }) });
+    }
+    out['r_' + k] = r.st;
+  });
+  ['login', 'signup'].forEach((m) => { out['sel_' + m] = mode === m || (m === 'login' && mode === 'forgot') ? 'true' : 'false'; out['bd_' + m] = (mode === m || (m === 'login' && mode === 'forgot')) ? '#0B3C75' : 'transparent'; });
+  out.isLogin = mode === 'login'; out.isSignup = mode === 'signup'; out.isForgot = mode === 'forgot';
+  out.done = !!s.done; out.notDone = !s.done; out.sent = !!s.sent; out.notSent = !s.sent;
+  const go = (m) => () => this.setState({ mode: m, att: null, done: false, sent: false, busy: false });
+  out.goLogin = go('login'); out.goSignup = go('signup'); out.goForgot = go('forgot');
+  out.noop = (e) => { if (e && e.preventDefault) e.preventDefault(); };
+  const busy = !!s.busy; out.busy = busy; out.busyStr = busy ? 'true' : 'false';
+  out.loginLabel = busy ? 'Connexion…' : 'Se connecter';
+  out.signupLabel = busy ? 'Création du compte…' : 'Créer mon compte';
+  out.forgotLabel = busy ? 'Envoi…' : 'Envoyer le lien';
+  // terms
+  const ta = !!s.terms;
+  out.on_terms = (e) => this.setState({ terms: !!e.target.checked });
+  out.inv_terms = s.att === 'signup' && !ta ? 'true' : 'false';
+  out.msg_terms = s.att === 'signup' && !ta ? '✕ Acceptez les conditions pour créer votre compte' : '';
+  const bad = (ks) => ks.filter((k) => out['r_' + k] !== 'ok').length;
+  const lbad = ['lEmail'].filter((k) => out['r_' + k] !== 'ok').length + (this.v('lPass') ? 0 : 1);
+  out.loginMsg = s.att === 'login' && lbad > 0 ? 'Complétez ' + lbad + ' champ' + (lbad > 1 ? 's' : '') + ' pour vous connecter.' : (s.err ? 'Adresse e-mail ou mot de passe incorrect.' : '');
+  const sbad = bad(['sFirst', 'sLast', 'sEmail', 'sPass']) + (ta ? 0 : 1);
+  out.signupMsg = s.att === 'signup' && sbad > 0 ? 'Complétez ' + sbad + ' point' + (sbad > 1 ? 's' : '') + ' pour créer votre compte.' : '';
+  out.forgotMsg = s.att === 'forgot' && out.r_fEmail !== 'ok' ? 'Indiquez une adresse e-mail valide.' : '';
+  out.onLogin = (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    if (s.busy) return;
+    const ok = out.r_lEmail === 'ok' && this.v('lPass');
+    if (!ok) { this.setState({ att: 'login' }); return; }
+    this.setState({ att: 'login', busy: true });
+    setTimeout(() => { window.location.href = 'billet.html'; }, 1400);
+  };
+  out.onSignup = (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    if (s.busy) return;
+    if (sbad > 0) { this.setState({ att: 'signup' }); return; }
+    this.setState({ att: 'signup', busy: true });
+    setTimeout(() => this.setState({ busy: false, done: true }), 1400);
+  };
+  out.onForgot = (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    if (s.busy) return;
+    if (out.r_fEmail !== 'ok') { this.setState({ att: 'forgot' }); return; }
+    this.setState({ att: 'forgot', busy: true });
+    setTimeout(() => this.setState({ busy: false, sent: true }), 1200);
+  };
+  return out;
+}
+}
+
+</script>
+<script>
+DCLite.mount(document.querySelector('[data-dc-root]'), Component);
+window.DatePicker && DatePicker.init();
+window.PaxPicker && PaxPicker.init();
+I18N.init();
+
+</script>
+</body>
+</html>

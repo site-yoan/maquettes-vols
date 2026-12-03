@@ -1,17 +1,21 @@
-# Maquettes · billets d'avion océan Indien
+# Maquettes · Billets d'avion océan Indien
 
-Site statique (HTML, CSS, JavaScript simple, sans build). Données fictives.
+Maquettes statiques (données fictives) du parcours de réservation de vols, en français et en anglais (bouton FR / EN en haut à droite).
 
-Ouvrir `index.html` pour la liste des écrans, ou `opener.html` pour démarrer le parcours.
+## Publier sur GitHub Pages
+1. Créez un dépôt GitHub et déposez le contenu de ce dossier à la racine (le fichier `.nojekyll` doit y être).
+2. Settings → Pages → Source : « Deploy from a branch », branche `main`, dossier `/ (root)`.
+3. Le site s'ouvre sur `index.html` (écran d'ouverture, puis accueil).
 
-## Publier avec GitHub Pages
-1. Créer un dépôt GitHub et y déposer le contenu de ce dossier (à la racine du dépôt).
-2. Dépôt > Settings > Pages > Source : "Deploy from a branch", branche `main`, dossier `/ (root)`.
-3. L'adresse apparaît en haut de la page Pages, de la forme `https://<compte>.github.io/<dépôt>/`.
+## Pages
+- **Parcours** : `home` → `loading` → `results` (ou `results-empty`) → `checkout` (passagers) → `recap` (assurance, conditions) → `payment` → `billet`
+- **Comptes** : `login` (connexion, création de compte, mot de passe oublié), `admin-login` (espace équipe, code à 6 chiffres)
+- **Admin** : `admin` (marges et frais)
+- **Mobile** : `m-opener`, `m-home`, `m-results`, `m-checkout` (puis `recap`, adapté aux petits écrans)
 
-## Langues
-Chaque page a un bouton FR / EN (en haut à droite). Le choix est mémorisé d'une page à l'autre.
-Pour partager directement la version anglaise : `index.html?lang=en`.
-Les traductions sont dans `i18n.js` (dictionnaire FR vers EN, à compléter quand un texte change).
+## Ce qui est interactif
+- Calendrier pour choisir les dates ; sélecteur voyageurs et cabine (adultes, enfants, bébés, classe) : les prix, le nombre de formulaires passagers et le récapitulatif suivent.
+- Récapitulatif : assurance voyage au choix (y compris « Sans assurance ») et acceptation des conditions obligatoires avant le paiement.
+- Toutes les données sont fictives ; les textes entre crochets (`[MARQUE]`, `[CGV À FOURNIR]`…) sont à remplacer.
 
-Les pages utilisent `dc-lite.js` (petit moteur de gabarits), `i18n.js` (traduction) et des polices Google Fonts.
+Les choix sont conservés d'une page à l'autre dans le navigateur (localStorage).

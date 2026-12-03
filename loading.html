@@ -50,20 +50,22 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 <button type="button" class="ghost" style="min-height:44px;padding:0 12px;border:1px solid #D5DEE8;background:#fff;border-radius:8px;font:inherit;color:#0F1F33">EUR €</button>
 <button type="button" class="ghost" style="min-height:44px;padding:0 12px;border:1px solid #D5DEE8;background:#fff;border-radius:8px;font:inherit;color:#0F1F33">FR · EN</button>
 <a href="billet.html" style="color:#0F1F33;text-decoration:none;padding:12px 4px">Mes billets</a>
-<a href="#" class="nb" style="color:#fff;background:#0B3C75;text-decoration:none;padding:12px 18px;border-radius:8px">Se connecter</a>
+<a href="login.html" class="nb" style="color:#fff;background:#0B3C75;text-decoration:none;padding:12px 18px;border-radius:8px">Se connecter</a>
 </div></div></header><div style="background:#0B3C75;color:#fff"><div style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between"><div style="font-size:16px;font-weight:600">{{ routeBar }}</div><a href="home.html" class="btn2" style="min-height:44px;box-sizing:border-box;display:flex;align-items:center;padding:0 18px;border-radius:8px;background:#fff;color:#0B3C75;text-decoration:none;font-weight:600">Modifier la recherche</a></div></div>
 <div style="max-width:1200px;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:24px">
-<section role="status" aria-live="polite" aria-busy="true" style="background:#fff;border:1px solid #D5DEE8;border-radius:14px;padding:20px 28px 24px;display:flex;flex-direction:column;gap:10px">
+<section role="status" aria-live="polite" aria-busy="true" style="padding:8px 0 4px;display:flex;flex-direction:column;gap:10px">
 <svg viewBox="0 0 1000 150" width="100%" aria-hidden="true" style="display:block;overflow:visible"><path id="route" d="M20 110 Q500 -10 980 110" fill="none" stroke="#9FB0C2" stroke-width="3" stroke-dasharray="4 10" stroke-linecap="round"/><circle cx="20" cy="110" r="9" fill="#9FB0C2"/><circle cx="980" cy="110" r="9" fill="#F28C28"/><circle cx="980" cy="110" r="9" fill="none" stroke="#F28C28" stroke-width="3" opacity="0"><animate attributeName="r" values="9;9;9;28" keyTimes="0;0.82;0.83;1" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;0.9;0" keyTimes="0;0.82;0.83;1" dur="2.8s" repeatCount="indefinite"/></circle><text x="20" y="144" text-anchor="middle" font-size="22" font-weight="700" fill="#0F1F33" font-family="Inter,sans-serif">{{ fromCode }}</text><text x="980" y="144" text-anchor="middle" font-size="22" font-weight="700" fill="#0F1F33" font-family="Inter,sans-serif">{{ toCode }}</text>
 <g opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.82;0.9;1" dur="2.8s" repeatCount="indefinite"/><path transform="scale(.85)" d="M22 0C22 -2 19 -3 16 -3L-16 -3C-19 -3 -21 -2 -22 0C-21 2 -19 3 -16 3L16 3C19 3 22 2 22 0ZM6 -3L-6 -20L-11 -20L-5 -3ZM6 3L-6 20L-11 20L-5 3ZM-14 -3L-19 -9L-22 -9L-19 -3ZM-14 3L-19 9L-22 9L-19 3Z" fill="#0B3C75"/><animateMotion dur="2.8s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyPoints="0.02;0.972;0.972" keyTimes="0;0.82;1" keySplines=".4 0 .6 1;0 0 1 1"><mpath href="#route"/></animateMotion></g></svg>
 <div><h1 style="margin:0 0 6px;font:700 24px 'Space Grotesk',sans-serif">Nous cherchons vos vols</h1><p style="margin:0;color:#4A5D73;line-height:1.5">Comparaison des compagnies pour {{ routeShort }}. Les premiers résultats arrivent dans quelques secondes.</p></div></section>
-<div class="layout"><aside aria-hidden="true" style="background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:16px"><div class="sk" style="height:22px;width:90px"></div><div class="sk" style="height:14px;width:70%"></div><div class="sk" style="height:14px;width:55%"></div><div class="sk" style="height:14px;width:62%"></div><div class="sk" style="height:22px;width:120px;margin-top:12px"></div><div class="sk" style="height:14px;width:60%"></div><div class="sk" style="height:14px;width:48%"></div><div class="sk" style="height:14px;width:66%"></div></aside>
+<div class="layout"><aside aria-hidden="true" style="display:flex;flex-direction:column;gap:16px"><div class="sk" style="height:22px;width:90px"></div><div class="sk" style="height:14px;width:70%"></div><div class="sk" style="height:14px;width:55%"></div><div class="sk" style="height:14px;width:62%"></div><div class="sk" style="height:22px;width:120px;margin-top:12px"></div><div class="sk" style="height:14px;width:60%"></div><div class="sk" style="height:14px;width:48%"></div><div class="sk" style="height:14px;width:66%"></div></aside>
 <div aria-hidden="true" style="display:flex;flex-direction:column;gap:16px"><div style="background:#fff;border:1px solid #D5DEE8;border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:16px"><div style="flex:1 1 420px;display:flex;flex-direction:column;gap:16px"><div class="sk" style="height:16px;width:140px"></div><div style="display:flex;gap:14px;align-items:center"><div class="sk" style="height:34px;width:64px"></div><div class="sk" style="height:10px;flex:1"></div><div class="sk" style="height:34px;width:64px"></div></div><div style="display:flex;gap:14px;align-items:center"><div class="sk" style="height:34px;width:64px"></div><div class="sk" style="height:10px;flex:1"></div><div class="sk" style="height:34px;width:64px"></div></div></div><div style="flex:0 0 170px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:10px"><div class="sk" style="height:32px;width:110px"></div><div class="sk" style="height:46px;width:150px;border-radius:8px"></div></div></div><div style="background:#fff;border:1px solid #D5DEE8;border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:16px"><div style="flex:1 1 420px;display:flex;flex-direction:column;gap:16px"><div class="sk" style="height:16px;width:140px"></div><div style="display:flex;gap:14px;align-items:center"><div class="sk" style="height:34px;width:64px"></div><div class="sk" style="height:10px;flex:1"></div><div class="sk" style="height:34px;width:64px"></div></div><div style="display:flex;gap:14px;align-items:center"><div class="sk" style="height:34px;width:64px"></div><div class="sk" style="height:10px;flex:1"></div><div class="sk" style="height:34px;width:64px"></div></div></div><div style="flex:0 0 170px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:10px"><div class="sk" style="height:32px;width:110px"></div><div class="sk" style="height:46px;width:150px;border-radius:8px"></div></div></div><div style="background:#fff;border:1px solid #D5DEE8;border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:16px"><div style="flex:1 1 420px;display:flex;flex-direction:column;gap:16px"><div class="sk" style="height:16px;width:140px"></div><div style="display:flex;gap:14px;align-items:center"><div class="sk" style="height:34px;width:64px"></div><div class="sk" style="height:10px;flex:1"></div><div class="sk" style="height:34px;width:64px"></div></div><div style="display:flex;gap:14px;align-items:center"><div class="sk" style="height:34px;width:64px"></div><div class="sk" style="height:10px;flex:1"></div><div class="sk" style="height:34px;width:64px"></div></div></div><div style="flex:0 0 170px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:10px"><div class="sk" style="height:32px;width:110px"></div><div class="sk" style="height:46px;width:150px;border-radius:8px"></div></div></div></div></div>
-<p style="margin:0;font-size:13px;color:#4A5D73">Maquette : cet écran passe seul aux résultats. <a href="results.html">Aperçu des résultats</a></p></div></div>
+</div></div>
 
 </div>
 <script src="dc-lite.js"></script>
 <script src="i18n.js"></script>
+<script src="datepicker.js"></script>
+<script src="paxpicker.js"></script>
 <script>
 
 class Component extends DCLogic {
@@ -78,17 +80,78 @@ componentDidMount() {
     const a = window.localStorage.getItem('fromIdx'), b = window.localStorage.getItem('toIdx'), o = {};
     if (a !== null && +a >= 0 && +a <= 5) o.fi = +a;
     if (b !== null && +b >= 0 && +b <= 5) o.ti = +b;
-    if (Object.keys(o).length) this.setState(o);
+    this.setState(o);
   } catch (e) {} };
   this._r();
   try { window.addEventListener('storage', this._r); } catch (e) {}
 }
 componentWillUnmount() { try { window.removeEventListener('storage', this._r); } catch (e) {} }
 setRoute(f, t) { try { window.localStorage.setItem('fromIdx', String(f)); window.localStorage.setItem('toIdx', String(t)); } catch (e) {} this.setState({ fi: f, ti: t }); }
+dates() {
+  const M = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'], W = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+  let a = '2027-03-13', b = '2027-03-27';
+  try {
+    const x = window.localStorage.getItem('depDate'), y = window.localStorage.getItem('retDate');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(x || '')) a = x;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(y || '')) b = y;
+  } catch (e) {}
+  const P = (s) => { const p = s.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); };
+  const sh = (d) => d.getUTCDate() + ' ' + M[d.getUTCMonth()];
+  const lg = (d) => W[d.getUTCDay()] + ' ' + sh(d);
+  const da = P(a), db = P(b < a ? a : b), ya = da.getUTCFullYear(), yb = db.getUTCFullYear();
+  let range, rangeY;
+  if (ya === yb) {
+    range = da.getUTCMonth() === db.getUTCMonth() ? da.getUTCDate() + ' → ' + sh(db) : sh(da) + ' → ' + sh(db);
+    rangeY = range + ' ' + ya;
+  } else { range = sh(da) + ' ' + ya + ' → ' + sh(db) + ' ' + yb; rangeY = range; }
+  const o = { depShort: sh(da), nextShort: sh(new Date(da.getTime() + 86400000)), depLong: lg(da), retLong: lg(db), depLongY: lg(da) + ' ' + ya, retLongY: lg(db) + ' ' + yb, range: range, rangeY: rangeY };
+  for (let k = 0; k < 5; k++) o['c' + k] = sh(new Date(da.getTime() + (k - 2) * 86400000));
+  return o;
+}
+pax() {
+  const g = (n, d) => { try { const v = window.localStorage.getItem(n); return v !== null && /^\d+$/.test(v) ? +v : d; } catch (e) { return d; } };
+  const a = Math.min(Math.max(g('adults', 2), 1), 9), c = Math.min(g('children', 0), 9 - a), i = Math.min(g('infants', 0), a), k = Math.min(g('cabin', 0), 3);
+  const CAB = ['Économique', 'Premium économique', 'Affaires', 'Première'];
+  const parts = [a + (a > 1 ? ' adultes' : ' adulte')];
+  if (c) parts.push(c + (c > 1 ? ' enfants' : ' enfant'));
+  if (i) parts.push(i + (i > 1 ? ' bébés' : ' bébé'));
+  return { a: a, c: c, i: i, k: k, n: a + c + i, label: parts.join(', '), cabin: CAB[k], line: parts.join(', ') + ' · ' + CAB[k] };
+}
+fmt(x) { return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+money(x) { return this.fmt(x) + ' €'; }
+fares() {
+  const p = this.pax();
+  const tk = p.a * 504 + p.c * 378 + p.i * 50, tx = p.a * 96 + p.c * 96 + p.i * 20, fe = (p.a + p.c) * 12;
+  let ins = 'none';
+  try { const v = window.localStorage.getItem('ins'); if (v === 'ess' || v === 'plus') ins = v; } catch (e) {}
+  const per = ins === 'ess' ? 18 : ins === 'plus' ? 39 : 0, it = per * p.n, sub = tk + tx + fe;
+  return { p: p, tk: tk, tx: tx, fe: fe, sub: sub, ins: ins, per: per, it: it, grand: sub + it };
+}
+paxOut() {
+  const f = this.fares(), p = f.p, o = {};
+  const pr = (x) => p.a * x + p.c * Math.round(x * 0.75) + p.i * Math.round(x * 0.1);
+  let name = '';
+  try { name = window.localStorage.getItem('p1name') || ''; } catch (e) {}
+  Object.assign(o, { paxLabel: p.label, paxLine: p.line, cabinLabel: p.cabin, tkStr: this.money(f.tk), txStr: this.money(f.tx), feStr: this.money(f.fe), subStr: this.money(f.sub),
+    insStr: this.money(f.it), grandStr: this.money(f.grand), grandDec: this.fmt(f.grand) + ',00', hasIns: f.ins !== 'none', noIns: f.ins === 'none',
+    insName: f.ins === 'plus' ? 'Complète' : f.ins === 'ess' ? 'Essentielle' : '', travelers: p.n, payLabelStatic: 'Payer ' + this.money(f.grand),
+    tot0: this.money(pr(612)), tot1: this.money(pr(489)), tot2: this.money(pr(698)), tot3: this.money(pr(534)) });
+  const kinds = [];
+  for (let x = 0; x < p.a; x++) kinds.push('Adulte');
+  for (let x = 0; x < p.c; x++) kinds.push('Enfant');
+  for (let x = 0; x < p.i; x++) kinds.push('Bébé');
+  for (let k = 1; k <= 9; k++) {
+    o['pRow' + k] = k <= p.n;
+    o['pLabel' + k] = 'Passager ' + k + ' · ' + (kinds[k - 1] || 'Adulte');
+    o['pBtn' + k] = 'Ajouter le passager ' + k;
+    o['pName' + k] = k === 1 && name ? name : '[PRÉNOM NOM]';
+  }
+  return o;
+}
 destOut() {
-  const r = this.getRoute(), F = r.F, T = r.T;
-  return { fromCity: F.c, fromCode: F.k, toCity: T.c, toCode: T.k, routeShort: F.c + ' → ' + T.c, routeRound: F.c + ' ⇄ ' + T.c,
-    routeBar: F.c + ' (' + F.k + ') → ' + T.c + ' (' + T.k + ') · 13 → 27 mars 2027 · 2 adultes · Économique' };
+  const r = this.getRoute(), F = r.F, T = r.T, d = this.dates();
+  return Object.assign({}, d, this.paxOut(), { fromCity: F.c, fromCode: F.k, toCity: T.c, toCode: T.k, routeShort: F.c + ' → ' + T.c, routeRound: F.c + ' ⇄ ' + T.c,
+    routeBar: F.c + ' (' + F.k + ') → ' + T.c + ' (' + T.k + ') · ' + d.rangeY + ' · ' + this.pax().line });
 }
 renderVals() {
 return this.destOut();
@@ -98,8 +161,10 @@ return this.destOut();
 </script>
 <script>
 DCLite.mount(document.querySelector('[data-dc-root]'), Component);
+window.DatePicker && DatePicker.init();
+window.PaxPicker && PaxPicker.init();
 I18N.init();
-
+setTimeout(function(){location.href='results.html'},4200);
 </script>
 </body>
 </html>

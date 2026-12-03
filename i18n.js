@@ -83,7 +83,7 @@
     "Une équipe qui connaît la région": "A team that knows the region",
     "Un conseiller répond si votre trajet est compliqué. [CANAL ET HORAIRES À DÉFINIR]": "An advisor can help if your trip is complicated. [CANAL ET HORAIRES À DÉFINIR]",
     "© [MARQUE] · agence de voyages enregistrée à Madagascar [MENTIONS LÉGALES À FOURNIR]": "© [MARQUE] · travel agency registered in Madagascar [MENTIONS LÉGALES À FOURNIR]",
-    "Conditions · Confidentialité · Aide": "Terms · Privacy · Help",
+    "Conditions · Confidentialité · Aide": "Terms · Privacy · Help", "Conditions · Confidentialité · Aide ·": "Terms · Privacy · Help ·",
     "Type de voyage": "Trip type", "Inverser départ et arrivée": "Swap departure and arrival",
     "✕ Choisissez deux villes différentes": "✕ Choose two different cities",
     "Vos billets pour l'océan Indien, sans surprise.": "Your tickets for the Indian Ocean, no surprises.",
@@ -128,12 +128,92 @@
     "Liste en cascade": "Cascading list", "États de validation": "Validation states",
     "Admin · Marges et frais": "Admin · Margins and fees", "Réglages, exceptions par compagnie, aperçu du prix": "Settings, exceptions by airline, price preview",
     "Astuce : choisissez une destination sur l'accueil, elle se retrouve sur le chargement, les résultats, le paiement et le billet.": "Tip: pick a destination on the home page; it carries over to loading, results, payment and the ticket.",
-    "Menu": "Menu"
+    "Menu": "Menu",
+    "Choisir les dates": "Choose dates", "Valider les dates": "Confirm dates", "Effacer": "Clear",
+    "Mois précédent": "Previous month", "Mois suivant": "Next month",
+    "Choisissez votre date de départ": "Choose your departure date", "Choisissez votre date de retour": "Choose your return date",
+    "lun": "Mon", "mar": "Tue", "mer": "Wed", "jeu": "Thu", "ven": "Fri", "sam": "Sat", "dim": "Sun"
   };
 
+
+  Object.assign(D, {
+    // login
+    "Connexion": "Sign in", "Bon retour parmi nous": "Welcome back", "Adresse e-mail": "Email address", "Mot de passe": "Password",
+    "Mot de passe oublié ?": "Forgot password?", "Mot de passe oublié": "Forgot password", "Rester connecté sur cet appareil": "Stay signed in on this device",
+    "Créer un compte": "Create an account", "Créez votre compte": "Create your account", "Créer mon compte": "Create my account",
+    "Prénom": "First name", "Nom": "Last name", "Revenir à la connexion": "Back to sign in", "← Retour au site": "← Back to site", "Retour au site": "Back to site",
+    "Retrouvez vos billets, où que vous soyez.": "Find your tickets, wherever you are.",
+    "Toutes vos réservations au même endroit": "All your bookings in one place",
+    "Passagers enregistrés, plus besoin de tout ressaisir": "Saved passengers, no need to retype everything",
+    "Alertes prix sur vos trajets favoris": "Price alerts on your favorite routes",
+    "Un compte pour réserver plus vite et suivre vos voyages dans l'océan Indien.": "An account to book faster and follow your Indian Ocean trips.",
+    "Votre e-mail servira d'identifiant": "Your email is your username",
+    "8 caractères minimum, avec au moins un chiffre": "At least 8 characters, with at least one digit",
+    "J'accepte les conditions d'utilisation et la politique de confidentialité [CGV À FOURNIR].": "I accept the terms of use and the privacy policy [TERMS OF SALE TO BE PROVIDED].",
+    "Je souhaite recevoir les offres par e-mail (facultatif)": "I'd like to receive offers by email (optional)",
+    "Indiquez votre adresse e-mail, nous vous envoyons un lien pour choisir un nouveau mot de passe.": "Enter your email address and we'll send you a link to choose a new password.",
+    "Envoyer le lien": "Send the link", "Lien envoyé.": "Link sent.", "Compte créé.": "Account created.",
+    "Continuer vers l'accueil": "Continue to home", "Création du compte…": "Creating your account…", "Connexion…": "Signing in…",
+    "Adresse e-mail ou mot de passe incorrect.": "Incorrect email address or password.",
+    "Indiquez une adresse e-mail valide.": "Enter a valid email address.",
+    "Ajoutez au moins un chiffre": "Add at least one digit", "Ajoutez au moins une lettre": "Add at least one letter",
+    "✕ Acceptez les conditions pour créer votre compte": "✕ Accept the terms to create your account",
+    "pour créer votre compte.": "to create your account.", "pour vous connecter.": "to sign in.", "pour continuer.": "to continue.",
+    ", un e-mail avec un lien de réinitialisation vient d'être envoyé.": ", an email with a reset link has just been sent.",
+    "Si un compte existe pour": "If an account exists for",
+    "Un e-mail de confirmation vient d'être envoyé à": "A confirmation email has just been sent to",
+    ". Un e-mail de confirmation vient d'être envoyé.": ". A confirmation email has just been sent.",
+    // admin login
+    "Espace équipe": "Team area", "Connexion équipe": "Team sign-in", "Connexion équipe · Mockup": "Team sign-in · Mockup",
+    "Adresse e-mail professionnelle": "Work email address",
+    "Accès réservé aux équipes de [MARQUE]. Les connexions sont enregistrées.": "Access restricted to [BRAND] teams. Sign-ins are logged.",
+    "Code de vérification": "Verification code", "Code à 6 chiffres": "6-digit code", "Valider le code": "Verify code",
+    "Saisissez le code à 6 chiffres de votre application d'authentification. [MÉTHODE DE VÉRIFICATION À DÉFINIR]": "Enter the 6-digit code from your authenticator app. [VERIFICATION METHOD TBD]",
+    "Saisissez les 6 chiffres du code.": "Enter the 6 digits of the code.", "Chiffres uniquement": "Digits only",
+    "Le code change toutes les 30 secondes": "The code changes every 30 seconds", "Vérification…": "Verifying…",
+    "[MARQUE] Admin": "[BRAND] Admin", "Se déconnecter": "Sign out",
+    "Compagnies, horaires et prix fictifs (maquette).": "Fictional airlines, times and prices (mockup).",
+    "Afficher": "Show", "Masquer": "Hide",
+    // steps
+    "1 · Vol": "1 · Flight", "2 · Passagers": "2 · Passengers", "3 · Récapitulatif": "3 · Review", "4 · Paiement": "4 · Payment",
+    "Récapitulatif": "Review", "Vérifiez votre réservation": "Review your booking", "Vérifier ma commande": "Review my order",
+    "Pour vous envoyer vos billets et vous prévenir en cas de changement.": "To send you your tickets and notify you of any change.",
+    // recap
+    "Modifier le vol": "Change flight", "Modifier les passagers": "Edit passengers", "← Modifier les passagers": "← Edit passengers",
+    "Assurance voyage": "Travel insurance", "Sans assurance": "No insurance", "Essentielle": "Essential", "Complète": "Comprehensive",
+    "Je voyage sans couverture supplémentaire.": "I'm traveling without extra coverage.",
+    "Annulation avant le départ, bagages perdus ou retardés.": "Cancellation before departure, lost or delayed baggage.",
+    "L'Essentielle, plus assistance médicale, rapatriement et retard de vol.": "Everything in Essential, plus medical assistance, repatriation and flight delay.",
+    "Facultative. Choisissez une option pour continuer, y compris « Sans assurance ». Proposée par [ASSUREUR À CHOISIR].": "Optional. Choose an option to continue, including “No insurance”. Offered by [INSURER TBD].",
+    "Document d'information [DOCUMENT D'INFORMATION À FOURNIR]": "Information document [INFORMATION DOCUMENT TO BE PROVIDED]",
+    "Conditions": "Terms", "Vous ne payez qu'à l'étape suivante.": "You only pay at the next step.",
+    "J'ai lu et j'accepte les conditions générales de vente [CGV À FOURNIR] et les conditions du tarif choisi.": "I have read and accept the general terms of sale [TERMS OF SALE TO BE PROVIDED] and the conditions of the selected fare.",
+    "J'ai pris connaissance du document d'information de l'assurance [DOCUMENT D'INFORMATION À FOURNIR].": "I have read the insurance information document [INFORMATION DOCUMENT TO BE PROVIDED].",
+    "Modification : [CONDITIONS DU TARIF]. Annulation : [CONDITIONS DU TARIF]. Bagages : 1 bagage cabine + 1 bagage en soute 23 kg par adulte.": "Changes: [FARE CONDITIONS]. Cancellation: [FARE CONDITIONS]. Baggage: 1 cabin bag + 1 checked bag 23 kg per adult.",
+    "Passer au paiement": "Continue to payment", "Ouverture du paiement…": "Opening payment…",
+    "✕ Acceptez les conditions pour continuer": "✕ Accept the terms to continue",
+    "✕ Choisissez une option, y compris « Sans assurance »": "✕ Choose an option, including “No insurance”",
+    "✕ Confirmez avoir lu le document d'information": "✕ Confirm you have read the information document",
+    // payment
+    "Retourner au récapitulatif": "Back to review", "← Revenir au récapitulatif": "← Back to review",
+    "✕ Les conditions n'ont pas encore été acceptées.": "✕ The terms have not been accepted yet.",
+    "Paiement en cours…": "Processing payment…",
+    // booking
+    "Assurance voyage · Essentielle": "Travel insurance · Essential", "Assurance voyage · Complète": "Travel insurance · Comprehensive",
+    "Contrat n° [N° DE CONTRAT]. Document d'information et conditions : [DOCUMENT D'INFORMATION À FOURNIR].": "Policy no. [POLICY NUMBER]. Information document and terms: [INFORMATION DOCUMENT TO BE PROVIDED]."
+  });
+
   /* ---------- phrases with variable parts: [regex, replacement | fn] ---------- */
+  var FULL = { janvier: 'January', 'février': 'February', mars: 'March', avril: 'April', mai: 'May', juin: 'June', juillet: 'July', 'août': 'August', septembre: 'September', octobre: 'October', novembre: 'November', 'décembre': 'December' };
   var plural = function (n, one, many) { return +n === 1 ? one : many; };
   var R = [
+    [/^Si un compte existe pour (.*), un e-mail avec un lien de réinitialisation vient d'être envoyé\.$/, 'If an account exists for $1, an email with a reset link has just been sent.'],
+    [/^Un e-mail de confirmation vient d'être envoyé à (.*)\.$/, 'A confirmation email has just been sent to $1.'],
+    [/^soit (.+) pour (\d+) voyageurs?$/, function (m, p, n) { return 'that is ' + p + ' for ' + n + ' ' + plural(n, 'traveler', 'travelers'); }],
+    [/^(.+) par voyageur$/, '$1 per traveler'],
+    [/^Ajouter le passager (\d+)$/, 'Add passenger $1'],
+    [/^Assurance voyage · (.+)$/, function (m, a) { return 'Travel insurance · ' + T(a); }],
+    [/^Payer (.+)$/, 'Pay $1'],
     [/^ALLER · (.+)$/, 'OUTBOUND · $1'],
     [/^RETOUR · (.+)$/, 'RETURN · $1'],
     [/^· (.+)$/, function (m, a) { return '· ' + T(a); }],
@@ -154,11 +234,13 @@
     [/^(\d+) vols avec une escale sont disponibles ce jour-là, dès (.+) par adulte\.$/, '$1 flights with one stop are available that day, from $2 per adult.'],
     [/^Nous vous écrivons dès qu'un vol direct (.+) apparaît à cette date ou à une date voisine\.$/, 'We email you as soon as a nonstop flight $1 appears on this date or a nearby one.'],
     [/^(\d+) escales? · (.+)$/, function (m, n, rest) { return n + ' ' + plural(n, 'stop', 'stops') + ' · ' + rest; }],
+    [/^(.+) · Séjour : (\d+) nuits?$/, function (m, r, n) { return r + ' · Stay: ' + n + ' ' + plural(n, 'night', 'nights'); }],
+    [/^(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) (\d{4})$/, function (m, mo, y) { return FULL[mo] + ' ' + y; }],
     [/^dès (.+)$/, 'from $1']
   ];
 
   /* ---------- tokens applied to every string ---------- */
-  var PH = { '[MARQUE]': '[BRAND]', '[PRIX]': '[PRICE]', '[RÉFÉRENCE]': '[REFERENCE]', '[PRÉNOM NOM]': '[FIRST LAST NAME]', '[N° BILLET]': '[TICKET NO.]', '[CONDITIONS DU TARIF]': '[FARE CONDITIONS]', '[DATE DU PAIEMENT]': '[PAYMENT DATE]', '[CANAL ET HORAIRES À DÉFINIR]': '[CHANNEL AND HOURS TBD]', '[PRESTATAIRE DE PAIEMENT À CHOISIR]': '[PAYMENT PROVIDER TBD]', '[CGV À FOURNIR]': '[TERMS OF SALE TO BE PROVIDED]', '[MENTIONS LÉGALES À FOURNIR]': '[LEGAL NOTICE TO BE PROVIDED]' };
+  var PH = { '[MARQUE]': '[BRAND]', '[PRIX]': '[PRICE]', '[RÉFÉRENCE]': '[REFERENCE]', '[PRÉNOM NOM]': '[FIRST LAST NAME]', '[N° BILLET]': '[TICKET NO.]', '[CONDITIONS DU TARIF]': '[FARE CONDITIONS]', '[DATE DU PAIEMENT]': '[PAYMENT DATE]', '[CANAL ET HORAIRES À DÉFINIR]': '[CHANNEL AND HOURS TBD]', '[PRESTATAIRE DE PAIEMENT À CHOISIR]': '[PAYMENT PROVIDER TBD]', '[CGV À FOURNIR]': '[TERMS OF SALE TO BE PROVIDED]', '[MENTIONS LÉGALES À FOURNIR]': '[LEGAL NOTICE TO BE PROVIDED]', '[ASSUREUR À CHOISIR]': '[INSURER TBD]', '[DOCUMENT D\'INFORMATION À FOURNIR]': '[INFORMATION DOCUMENT TO BE PROVIDED]', '[N° DE CONTRAT]': '[POLICY NUMBER]', '[MÉTHODE DE VÉRIFICATION À DÉFINIR]': '[VERIFICATION METHOD TBD]' };
   var MON = { janvier: 'Jan', janv: 'Jan', 'février': 'Feb', 'févr': 'Feb', mars: 'Mar', avril: 'Apr', avr: 'Apr', mai: 'May', juin: 'Jun', juillet: 'Jul', juil: 'Jul', 'août': 'Aug', septembre: 'Sep', sept: 'Sep', octobre: 'Oct', oct: 'Oct', novembre: 'Nov', nov: 'Nov', 'décembre': 'Dec', 'déc': 'Dec' };
   var WD = { lun: 'Mon', mar: 'Tue', mer: 'Wed', jeu: 'Thu', ven: 'Fri', sam: 'Sat', dim: 'Sun' };
   var MR = '(janvier|janv|février|févr|mars|avril|avr|mai|juin|juillet|juil|août|septembre|sept|octobre|oct|novembre|nov|décembre|déc)\\.?(?![A-Za-zÀ-ÿ])';
@@ -342,6 +424,7 @@
     setTitle();
     trTree(document.body);
     paint();
+    try { window.dispatchEvent(new Event('i18nchange')); } catch (e) {}
   }
 
   function initial() {
@@ -357,5 +440,5 @@
     set(initial());
   }
 
-  window.I18N = { init: init, set: set, T: T, get lang() { return lang; } };
+  window.I18N = { init: init, set: set, T: T, refresh: function () { trTree(document.body); }, get lang() { return lang; } };
 })();

@@ -43,21 +43,23 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 
 <div style="font-family:Inter,sans-serif;color:#0F1F33;background:#F5F8FB;display:flex;flex-wrap:wrap;min-height:960px">
 <aside style="flex:0 0 240px;background:#0F1F33;padding:20px 12px;display:flex;flex-direction:column;gap:4px"><div style="display:flex;align-items:center;gap:10px;padding:0 8px 16px;color:#fff;font:700 18px 'Space Grotesk',sans-serif"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0B3C75"/><path d="M7 8l14 6-14 6 2.5-6z" fill="#fff"/></svg>[MARQUE] Admin</div><a href="#" class="side" style="color:#BFD6EE;text-decoration:none;padding:12px;border-radius:8px">Tableau de bord</a><a href="#" class="side" style="color:#BFD6EE;text-decoration:none;padding:12px;border-radius:8px">Réservations</a><a href="#" class="side" style="color:#BFD6EE;text-decoration:none;padding:12px;border-radius:8px">Compagnies et sources</a><a href="#" class="side" style="color:#BFD6EE;text-decoration:none;padding:12px;border-radius:8px">Utilisateurs</a><a href="#" class="side" style="color:#fff;background:#0B3C75;font-weight:600;text-decoration:none;padding:12px;border-radius:8px">Marges et frais</a></aside>
-<div style="flex:1 1 640px;min-width:0;display:flex;flex-direction:column"><header style="background:#fff;border-bottom:1px solid #D5DEE8;padding:12px 24px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between"><h1 style="margin:0;font:700 24px 'Space Grotesk',sans-serif">Marges et frais de service</h1><span style="font-size:14px;font-weight:500">Admin agence</span></header>
-<div style="padding:24px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start"><div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
-<section style="background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:24px"><h2 style="margin:0 0 4px;font:700 18px 'Space Grotesk',sans-serif">Réglages par défaut</h2><p style="margin:0 0 14px;font-size:14px;color:#4A5D73">Valeurs provisoires pour les tests : les taux définitifs seront fixés par la direction.</p><div style="display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end"><div style="flex:0 0 190px;display:flex;flex-direction:column;gap:6px"><label for="m1" style="font-size:13px;font-weight:600;color:#4A5D73">Marge sur le tarif aérien (%)</label><input id="m1" type="text" value="5" style="min-height:48px;box-sizing:border-box;width:100%;border:1px solid #9FB0C2;border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"></div><div style="flex:0 0 190px;display:flex;flex-direction:column;gap:6px"><label for="m2" style="font-size:13px;font-weight:600;color:#4A5D73">Frais de service par billet (EUR)</label><input id="m2" type="text" value="12" style="min-height:48px;box-sizing:border-box;width:100%;border:1px solid #9FB0C2;border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"></div><button type="button" class="nb" style="min-height:48px;padding:0 22px;border:0;border-radius:8px;background:#0B3C75;color:#fff;font:600 16px Inter,sans-serif">Enregistrer les réglages</button></div></section>
-<section style="background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:24px"><h2 style="margin:0 0 4px;font:700 18px 'Space Grotesk',sans-serif">Exceptions par compagnie</h2><p style="margin:0 0 14px;font-size:14px;color:#4A5D73">Une règle spécifique remplace le réglage par défaut.</p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;min-width:520px;font-size:14px"><thead><tr style="background:#F5F8FB"><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left">Compagnie</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left">Marge</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left">Frais de service</th></tr></thead><tbody><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;font-weight:600">Air Lagon</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">Par défaut (5 %)</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">Par défaut (12 €)</td></tr><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;font-weight:600">Alizé Air</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">Exception : 3 %</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">Par défaut (12 €)</td></tr><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;font-weight:600">Baobab Airlines</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">Par défaut (5 %)</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">Exception : 15 €</td></tr></tbody></table></div></section>
-<section style="background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:24px"><h2 style="margin:0 0 4px;font:700 18px 'Space Grotesk',sans-serif">Taux de change</h2><p style="margin:0 0 14px;font-size:14px;color:#4A5D73">Valeurs d'exemple. Saisie manuelle au départ, flux automatique plus tard.</p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;min-width:420px;font-size:14px"><thead><tr style="background:#F5F8FB"><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left">Devise d'affichage</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left">Pour 1 EUR</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left">Mis à jour</th></tr></thead><tbody><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;">USD $</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">1,08</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">[DATE]</td></tr><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;">GBP £</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">0,86</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">[DATE]</td></tr></tbody></table></div></section>
+<div style="flex:1 1 640px;min-width:0;display:flex;flex-direction:column"><header style="background:#fff;border-bottom:1px solid #D5DEE8;padding:12px 24px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between"><h1 style="margin:0;font:700 24px 'Space Grotesk',sans-serif">Marges et frais de service</h1><span style="display:flex;align-items:center;gap:16px;font-size:14px;font-weight:500">Admin agence <a href="admin-login.html" style="padding:12px 4px">Se déconnecter</a></span></header>
+<div style="padding:24px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start"><div style="flex:1 1 560px;min-width:0;background:#fff;border:1px solid #D5DEE8;border-radius:12px;overflow:hidden">
+<section style="padding:24px 28px;"><h2 style="margin:0 0 4px;font:700 18px 'Space Grotesk',sans-serif">Réglages par défaut</h2><p style="margin:0 0 14px;font-size:14px;color:#4A5D73">Valeurs provisoires pour les tests : les taux définitifs seront fixés par la direction.</p><div style="display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end"><div style="flex:0 0 190px;display:flex;flex-direction:column;gap:6px"><label for="m1" style="font-size:13px;font-weight:600;color:#4A5D73">Marge sur le tarif aérien (%)</label><input id="m1" type="text" value="5" style="min-height:48px;box-sizing:border-box;width:100%;border:1px solid #9FB0C2;border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"></div><div style="flex:0 0 190px;display:flex;flex-direction:column;gap:6px"><label for="m2" style="font-size:13px;font-weight:600;color:#4A5D73">Frais de service par billet (EUR)</label><input id="m2" type="text" value="12" style="min-height:48px;box-sizing:border-box;width:100%;border:1px solid #9FB0C2;border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"></div><button type="button" class="nb" style="min-height:48px;padding:0 22px;border:0;border-radius:8px;background:#0B3C75;color:#fff;font:600 16px Inter,sans-serif">Enregistrer les réglages</button></div></section>
+<section style="padding:24px 28px;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 4px;font:700 18px 'Space Grotesk',sans-serif">Exceptions par compagnie</h2><p style="margin:0 0 14px;font-size:14px;color:#4A5D73">Une règle spécifique remplace le réglage par défaut.</p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;min-width:520px;font-size:14px"><thead><tr style="background:#F5F8FB"><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left">Compagnie</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left">Marge</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left">Frais de service</th></tr></thead><tbody><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;font-weight:600">Air Lagon</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">Par défaut (5 %)</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">Par défaut (12 €)</td></tr><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;font-weight:600">Alizé Air</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">Exception : 3 %</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">Par défaut (12 €)</td></tr><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;font-weight:600">Baobab Airlines</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">Par défaut (5 %)</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">Exception : 15 €</td></tr></tbody></table></div></section>
+<section style="padding:24px 28px;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 4px;font:700 18px 'Space Grotesk',sans-serif">Taux de change</h2><p style="margin:0 0 14px;font-size:14px;color:#4A5D73">Valeurs d'exemple. Saisie manuelle au départ, flux automatique plus tard.</p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;min-width:420px;font-size:14px"><thead><tr style="background:#F5F8FB"><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left">Devise d'affichage</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left">Pour 1 EUR</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left">Mis à jour</th></tr></thead><tbody><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;">USD $</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">1,08</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">[DATE]</td></tr><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;">GBP £</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">0,86</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">[DATE]</td></tr></tbody></table></div></section>
 </div>
 <aside aria-label="Aperçu du prix" style="flex:0 0 340px;background:#fff;border:2px solid #0B3C75;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font:700 18px 'Space Grotesk',sans-serif">Aperçu du prix · 1 adulte</h2><div style="font-size:13px;color:#4A5D73">Air Lagon · {{ routeRound }}</div>
-<div style="display:flex;justify-content:space-between;font-size:15px;"><span>Tarif de la compagnie</span><span>480 €</span></div><div style="display:flex;justify-content:space-between;font-size:15px;"><span>Marge 5 %</span><span>+ 24 €</span></div><div style="display:flex;justify-content:space-between;font-size:15px;"><span>Taxes et surcharges</span><span>96 €</span></div><div style="display:flex;justify-content:space-between;font-size:15px;"><span>Frais de service</span><span>+ 12 €</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>Tarif de la compagnie</span><span>480 €</span></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>Marge 5 %</span><span>+ 24 €</span></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>Taxes et surcharges</span><span>96 €</span></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>Frais de service</span><span>+ 12 €</span></div>
 <hr style="border:0;border-top:1px solid #D5DEE8;width:100%;margin:2px 0"><div style="display:flex;justify-content:space-between;align-items:baseline"><strong>Prix public (débité)</strong><span style="font:700 22px 'Space Grotesk',sans-serif;color:#B85C00">612 €</span></div>
-<div style="font-size:13px;color:#4A5D73;margin-top:6px">Affiché en devise d'affichage (indicatif)</div><div style="display:flex;justify-content:space-between;font-size:15px;"><span>USD</span><span>≈ 661 $</span></div><div style="display:flex;justify-content:space-between;font-size:15px;"><span>GBP</span><span>≈ 526 £</span></div>
+<div style="font-size:13px;color:#4A5D73;margin-top:6px">Affiché en devise d'affichage (indicatif)</div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>USD</span><span>≈ 661 $</span></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>GBP</span><span>≈ 526 £</span></div>
 <div style="font-size:12px;line-height:1.5;color:#4A5D73;margin-top:6px">La marge ne s'applique pas aux taxes. Montants stockés en unités mineures de la devise ; marge et frais sont des réglages, pas des valeurs codées.</div></aside></div></div></div>
 
 </div>
 <script src="dc-lite.js"></script>
 <script src="i18n.js"></script>
+<script src="datepicker.js"></script>
+<script src="paxpicker.js"></script>
 <script>
 
 class Component extends DCLogic {
@@ -72,17 +74,78 @@ componentDidMount() {
     const a = window.localStorage.getItem('fromIdx'), b = window.localStorage.getItem('toIdx'), o = {};
     if (a !== null && +a >= 0 && +a <= 5) o.fi = +a;
     if (b !== null && +b >= 0 && +b <= 5) o.ti = +b;
-    if (Object.keys(o).length) this.setState(o);
+    this.setState(o);
   } catch (e) {} };
   this._r();
   try { window.addEventListener('storage', this._r); } catch (e) {}
 }
 componentWillUnmount() { try { window.removeEventListener('storage', this._r); } catch (e) {} }
 setRoute(f, t) { try { window.localStorage.setItem('fromIdx', String(f)); window.localStorage.setItem('toIdx', String(t)); } catch (e) {} this.setState({ fi: f, ti: t }); }
+dates() {
+  const M = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'], W = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+  let a = '2027-03-13', b = '2027-03-27';
+  try {
+    const x = window.localStorage.getItem('depDate'), y = window.localStorage.getItem('retDate');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(x || '')) a = x;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(y || '')) b = y;
+  } catch (e) {}
+  const P = (s) => { const p = s.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); };
+  const sh = (d) => d.getUTCDate() + ' ' + M[d.getUTCMonth()];
+  const lg = (d) => W[d.getUTCDay()] + ' ' + sh(d);
+  const da = P(a), db = P(b < a ? a : b), ya = da.getUTCFullYear(), yb = db.getUTCFullYear();
+  let range, rangeY;
+  if (ya === yb) {
+    range = da.getUTCMonth() === db.getUTCMonth() ? da.getUTCDate() + ' → ' + sh(db) : sh(da) + ' → ' + sh(db);
+    rangeY = range + ' ' + ya;
+  } else { range = sh(da) + ' ' + ya + ' → ' + sh(db) + ' ' + yb; rangeY = range; }
+  const o = { depShort: sh(da), nextShort: sh(new Date(da.getTime() + 86400000)), depLong: lg(da), retLong: lg(db), depLongY: lg(da) + ' ' + ya, retLongY: lg(db) + ' ' + yb, range: range, rangeY: rangeY };
+  for (let k = 0; k < 5; k++) o['c' + k] = sh(new Date(da.getTime() + (k - 2) * 86400000));
+  return o;
+}
+pax() {
+  const g = (n, d) => { try { const v = window.localStorage.getItem(n); return v !== null && /^\d+$/.test(v) ? +v : d; } catch (e) { return d; } };
+  const a = Math.min(Math.max(g('adults', 2), 1), 9), c = Math.min(g('children', 0), 9 - a), i = Math.min(g('infants', 0), a), k = Math.min(g('cabin', 0), 3);
+  const CAB = ['Économique', 'Premium économique', 'Affaires', 'Première'];
+  const parts = [a + (a > 1 ? ' adultes' : ' adulte')];
+  if (c) parts.push(c + (c > 1 ? ' enfants' : ' enfant'));
+  if (i) parts.push(i + (i > 1 ? ' bébés' : ' bébé'));
+  return { a: a, c: c, i: i, k: k, n: a + c + i, label: parts.join(', '), cabin: CAB[k], line: parts.join(', ') + ' · ' + CAB[k] };
+}
+fmt(x) { return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+money(x) { return this.fmt(x) + ' €'; }
+fares() {
+  const p = this.pax();
+  const tk = p.a * 504 + p.c * 378 + p.i * 50, tx = p.a * 96 + p.c * 96 + p.i * 20, fe = (p.a + p.c) * 12;
+  let ins = 'none';
+  try { const v = window.localStorage.getItem('ins'); if (v === 'ess' || v === 'plus') ins = v; } catch (e) {}
+  const per = ins === 'ess' ? 18 : ins === 'plus' ? 39 : 0, it = per * p.n, sub = tk + tx + fe;
+  return { p: p, tk: tk, tx: tx, fe: fe, sub: sub, ins: ins, per: per, it: it, grand: sub + it };
+}
+paxOut() {
+  const f = this.fares(), p = f.p, o = {};
+  const pr = (x) => p.a * x + p.c * Math.round(x * 0.75) + p.i * Math.round(x * 0.1);
+  let name = '';
+  try { name = window.localStorage.getItem('p1name') || ''; } catch (e) {}
+  Object.assign(o, { paxLabel: p.label, paxLine: p.line, cabinLabel: p.cabin, tkStr: this.money(f.tk), txStr: this.money(f.tx), feStr: this.money(f.fe), subStr: this.money(f.sub),
+    insStr: this.money(f.it), grandStr: this.money(f.grand), grandDec: this.fmt(f.grand) + ',00', hasIns: f.ins !== 'none', noIns: f.ins === 'none',
+    insName: f.ins === 'plus' ? 'Complète' : f.ins === 'ess' ? 'Essentielle' : '', travelers: p.n, payLabelStatic: 'Payer ' + this.money(f.grand),
+    tot0: this.money(pr(612)), tot1: this.money(pr(489)), tot2: this.money(pr(698)), tot3: this.money(pr(534)) });
+  const kinds = [];
+  for (let x = 0; x < p.a; x++) kinds.push('Adulte');
+  for (let x = 0; x < p.c; x++) kinds.push('Enfant');
+  for (let x = 0; x < p.i; x++) kinds.push('Bébé');
+  for (let k = 1; k <= 9; k++) {
+    o['pRow' + k] = k <= p.n;
+    o['pLabel' + k] = 'Passager ' + k + ' · ' + (kinds[k - 1] || 'Adulte');
+    o['pBtn' + k] = 'Ajouter le passager ' + k;
+    o['pName' + k] = k === 1 && name ? name : '[PRÉNOM NOM]';
+  }
+  return o;
+}
 destOut() {
-  const r = this.getRoute(), F = r.F, T = r.T;
-  return { fromCity: F.c, fromCode: F.k, toCity: T.c, toCode: T.k, routeShort: F.c + ' → ' + T.c, routeRound: F.c + ' ⇄ ' + T.c,
-    routeBar: F.c + ' (' + F.k + ') → ' + T.c + ' (' + T.k + ') · 13 → 27 mars 2027 · 2 adultes · Économique' };
+  const r = this.getRoute(), F = r.F, T = r.T, d = this.dates();
+  return Object.assign({}, d, this.paxOut(), { fromCity: F.c, fromCode: F.k, toCity: T.c, toCode: T.k, routeShort: F.c + ' → ' + T.c, routeRound: F.c + ' ⇄ ' + T.c,
+    routeBar: F.c + ' (' + F.k + ') → ' + T.c + ' (' + T.k + ') · ' + d.rangeY + ' · ' + this.pax().line });
 }
 renderVals() {
 return this.destOut();
@@ -92,6 +155,8 @@ return this.destOut();
 </script>
 <script>
 DCLite.mount(document.querySelector('[data-dc-root]'), Component);
+window.DatePicker && DatePicker.init();
+window.PaxPicker && PaxPicker.init();
 I18N.init();
 
 </script>

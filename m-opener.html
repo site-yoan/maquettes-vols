@@ -50,11 +50,13 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 <div class="rise" style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center"><svg width="56" height="56" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#fff"/><path d="M7 8l14 6-14 6 2.5-6z" fill="#0B3C75"/></svg><div style="font:700 36px 'Space Grotesk',sans-serif;letter-spacing:.01em">[MARQUE]</div><div style="font-size:16px;color:#DCE9F7">Votre billet pour l'océan Indien</div></div>
 <div style="position:relative;width:320px;height:120px;max-width:100%" aria-hidden="true"><svg width="320" height="120" viewBox="0 0 320 120"><path id="route" d="M0 80 Q 160 -30 320 80" fill="none" stroke="#7FA3CC" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round"/><circle class="pop" cx="32" cy="60" r="6" fill="#fff" style="animation-delay:0.3s"/><text class="pop" x="32" y="88" text-anchor="middle" font-size="12" font-weight="600" fill="#DCE9F7" font-family="Inter,sans-serif" style="animation-delay:0.3s">Madagascar</text><circle class="pop" cx="96" cy="34" r="6" fill="#fff" style="animation-delay:0.8999999999999999s"/><text class="pop" x="96" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#DCE9F7" font-family="Inter,sans-serif" style="animation-delay:0.8999999999999999s">Seychelles</text><circle class="pop" cx="160" cy="25" r="6" fill="#fff" style="animation-delay:1.5s"/><text class="pop" x="160" y="53" text-anchor="middle" font-size="12" font-weight="600" fill="#DCE9F7" font-family="Inter,sans-serif" style="animation-delay:1.5s">La Réunion</text><circle class="pop" cx="224" cy="34" r="6" fill="#fff" style="animation-delay:2.0999999999999996s"/><text class="pop" x="224" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#DCE9F7" font-family="Inter,sans-serif" style="animation-delay:2.0999999999999996s">Maurice</text><circle class="pop" cx="288" cy="60" r="6" fill="#fff" style="animation-delay:2.6999999999999997s"/><text class="pop" x="288" y="88" text-anchor="middle" font-size="12" font-weight="600" fill="#DCE9F7" font-family="Inter,sans-serif" style="animation-delay:2.6999999999999997s">Maldives</text><g><path transform="scale(0.65)" d="M22 0C22 -2 19 -3 16 -3L-16 -3C-19 -3 -21 -2 -22 0C-21 2 -19 3 -16 3L16 3C19 3 22 2 22 0ZM6 -3L-6 -20L-11 -20L-5 -3ZM6 3L-6 20L-11 20L-5 3ZM-14 -3L-19 -9L-22 -9L-19 -3ZM-14 3L-19 9L-22 9L-19 3Z" fill="#F28C28"/><animateMotion dur="3.2s" rotate="auto" fill="freeze" calcMode="spline" keyPoints="0.01;0.97" keyTimes="0;1" keySplines=".45 0 .55 1"><mpath href="#route"/></animateMotion></g></svg></div>
 <div role="status" aria-live="polite" style="display:flex;flex-direction:column;align-items:center;gap:10px;width:320px"><div style="width:100%;height:4px;border-radius:2px;background:rgba(255,255,255,.25)"><div class="fill"></div></div><div style="font-size:14px;color:#DCE9F7">Préparation de votre voyage…</div></div>
-<a href="home.html" class="rise btn" style="animation-delay:3.4s;min-height:44px;box-sizing:border-box;display:flex;align-items:center;padding:0 22px;border-radius:8px;background:#F28C28;color:#0F1F33;text-decoration:none;font-weight:700">Entrer sur le site</a></div>
+<a href="m-home.html" class="rise btn" style="animation-delay:3.4s;min-height:44px;box-sizing:border-box;display:flex;align-items:center;padding:0 22px;border-radius:8px;background:#F28C28;color:#0F1F33;text-decoration:none;font-weight:700">Entrer sur le site</a></div>
 
 </div>
 <script src="dc-lite.js"></script>
 <script src="i18n.js"></script>
+<script src="datepicker.js"></script>
+<script src="paxpicker.js"></script>
 <script>
 
 class Component extends DCLogic {
@@ -64,6 +66,8 @@ renderVals() { return {}; }
 </script>
 <script>
 DCLite.mount(document.querySelector('[data-dc-root]'), Component);
+window.DatePicker && DatePicker.init();
+window.PaxPicker && PaxPicker.init();
 I18N.init();
 setTimeout(function(){location.href='m-home.html'},4800);
 </script>
