@@ -30,6 +30,29 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 @keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
 .bar{position:absolute;inset:0;overflow:hidden}.bar i{position:absolute;top:0;bottom:0;width:40%;background:rgba(15,31,51,.18);animation:slide 1s infinite linear}
 @keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media (max-width:640px){
+.hdr-nav,.hdr-eur,.hdr-bill{display:none!important}
+.hdr-in{padding:8px 16px!important;flex-wrap:nowrap!important;justify-content:space-between;gap:8px!important}
+.hdr-r{flex-wrap:nowrap!important;gap:8px!important}
+.hdr-r .nb{padding:10px 12px!important;white-space:nowrap;font-size:14px}
+.hdr-in>a:first-child{font-size:17px!important;gap:6px!important}
+.hdr-r button{padding:0 4px!important;min-height:40px!important}
+.hero-h1{font-size:34px!important}
+.hero-sec{padding:36px 16px 104px!important}
+.pg{padding-left:16px!important;padding-right:16px!important}
+.co-in{padding:8px 16px!important}
+.co-steps{gap:4px 14px!important;font-size:13px!important;width:100%}
+.adm-side{scrollbar-width:none;box-sizing:border-box;flex:0 0 100%!important;flex-direction:row!important;overflow-x:auto;padding:8px 8px!important;gap:4px!important}
+.adm-side a{white-space:nowrap;padding:10px 12px!important;flex:0 0 auto}
+.adm-side .adm-logo{display:none!important}
+.adm-head{padding:10px 16px!important}
+.adm-main{padding:16px!important}
+.lg-side{padding:24px 20px!important}
+.lg-form{padding:24px 20px!important}
+.pp-pop,.dp-pop,.db-pop{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;max-width:none!important;box-sizing:border-box;border-radius:16px 16px 0 0!important;max-height:88vh;overflow:auto;box-shadow:0 -12px 40px rgba(15,31,51,.3)!important;padding-bottom:max(18px,env(safe-area-inset-bottom))!important}
+.dp-months{flex-direction:column;gap:12px!important}
+.dp-m{min-width:0!important}
+}
 .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}.plane{animation:none}}
@@ -42,13 +65,13 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 
 
 <div style="font-family:Inter,sans-serif;color:#0F1F33;background:#F5F8FB"><header style="background:#fff;border-bottom:1px solid #D5DEE8">
-<div style="max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px">
+<div class="hdr-in" style="max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px">
 <a href="home.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F1F33;font:700 20px 'Space Grotesk',sans-serif;min-height:44px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0B3C75"/><path d="M7 8l14 6-14 6 2.5-6z" fill="#fff"/></svg>[MARQUE]</a>
-<nav aria-label="Navigation" style="display:flex;flex-wrap:wrap;gap:0 8px;flex:1;font-size:15px"><a class="nav" href="home.html" style="color:#0F1F33;text-decoration:none;padding:12px 10px;font-weight:500">Vols</a><a class="nav" href="#" style="color:#0F1F33;text-decoration:none;padding:12px 10px;font-weight:500">Destinations</a><a class="nav" href="#" style="color:#0F1F33;text-decoration:none;padding:12px 10px;font-weight:500">Aide</a></nav>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:14px;font-weight:500">
-<button type="button" class="ghost" style="min-height:44px;padding:0 12px;border:1px solid #D5DEE8;background:#fff;border-radius:8px;font:inherit;color:#0F1F33">EUR €</button>
+<nav class="hdr-nav" aria-label="Navigation" style="display:flex;flex-wrap:wrap;gap:0 8px;flex:1;font-size:15px"><a class="nav" href="home.html" style="color:#0F1F33;text-decoration:none;padding:12px 10px;font-weight:500">Vols</a><a class="nav" href="#" style="color:#0F1F33;text-decoration:none;padding:12px 10px;font-weight:500">Destinations</a><a class="nav" href="#" style="color:#0F1F33;text-decoration:none;padding:12px 10px;font-weight:500">Aide</a></nav>
+<div class="hdr-r" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:14px;font-weight:500">
+<button type="button" class="ghost hdr-eur" style="min-height:44px;padding:0 12px;border:1px solid #D5DEE8;background:#fff;border-radius:8px;font:inherit;color:#0F1F33">EUR €</button>
 <button type="button" class="ghost" style="min-height:44px;padding:0 12px;border:1px solid #D5DEE8;background:#fff;border-radius:8px;font:inherit;color:#0F1F33">FR · EN</button>
-<a href="billet.html" style="color:#0F1F33;text-decoration:none;padding:12px 4px">Mes billets</a>
+<a href="billet.html" class="hdr-bill" style="color:#0F1F33;text-decoration:none;padding:12px 4px">Mes billets</a>
 <a href="login.html" class="nb" style="color:#fff;background:#0B3C75;text-decoration:none;padding:12px 18px;border-radius:8px">Se connecter</a>
 </div></div></header>
 <div style="max-width:1200px;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:20px">
@@ -66,7 +89,7 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 <sc-if value="{{ hasIns }}" hint-placeholder-val="{{ false }}"><section style="padding:24px 28px;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 4px;font:700 20px 'Space Grotesk',sans-serif">Assurance voyage · {{ insName }}</h2><p style="margin:0;line-height:1.6;color:#2B4A6B">Contrat n° [N° DE CONTRAT]. Document d'information et conditions : [DOCUMENT D'INFORMATION À FOURNIR].</p></section></sc-if>
 <section style="padding:24px 28px;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 4px;font:700 20px 'Space Grotesk',sans-serif">Conditions de votre tarif</h2><p style="margin:0 0 16px;line-height:1.6;color:#2B4A6B">Modification : [CONDITIONS DU TARIF]. Annulation : [CONDITIONS DU TARIF]. Ces règles sont celles affichées au moment de votre achat.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">Modifier mon vol</a><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">Demander une annulation</a><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">Ajouter au calendrier</a></div></section></main>
-<aside aria-label="Paiement" style="flex:0 0 340px;background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px"><h2 style="margin:0;font:700 20px 'Space Grotesk',sans-serif">Paiement</h2>
+<aside aria-label="Paiement" style="flex:0 1 340px;min-width:0;max-width:100%;background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px"><h2 style="margin:0;font:700 20px 'Space Grotesk',sans-serif">Paiement</h2>
 <div style="display:flex;justify-content:space-between;font-size:15px"><span>Montant débité</span><strong>{{ grandDec }} EUR</strong></div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Statut</span><strong style="color:#0B3C75">Payé</strong></div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Date</span><span>[DATE DU PAIEMENT]</span></div>
 <hr style="border:0;border-top:1px solid #D5DEE8;width:100%;margin:2px 0"><div style="font-size:13px;color:#4A5D73;line-height:1.5">Besoin d'aide ? Un conseiller répond à vos questions. [CANAL ET HORAIRES À DÉFINIR]</div><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;margin-top:4px" class="btn2">Contacter un conseiller</a></aside></div></div></div>
 

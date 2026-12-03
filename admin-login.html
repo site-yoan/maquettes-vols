@@ -30,6 +30,29 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 @keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
 .bar{position:absolute;inset:0;overflow:hidden}.bar i{position:absolute;top:0;bottom:0;width:40%;background:rgba(15,31,51,.18);animation:slide 1s infinite linear}
 @keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media (max-width:640px){
+.hdr-nav,.hdr-eur,.hdr-bill{display:none!important}
+.hdr-in{padding:8px 16px!important;flex-wrap:nowrap!important;justify-content:space-between;gap:8px!important}
+.hdr-r{flex-wrap:nowrap!important;gap:8px!important}
+.hdr-r .nb{padding:10px 12px!important;white-space:nowrap;font-size:14px}
+.hdr-in>a:first-child{font-size:17px!important;gap:6px!important}
+.hdr-r button{padding:0 4px!important;min-height:40px!important}
+.hero-h1{font-size:34px!important}
+.hero-sec{padding:36px 16px 104px!important}
+.pg{padding-left:16px!important;padding-right:16px!important}
+.co-in{padding:8px 16px!important}
+.co-steps{gap:4px 14px!important;font-size:13px!important;width:100%}
+.adm-side{scrollbar-width:none;box-sizing:border-box;flex:0 0 100%!important;flex-direction:row!important;overflow-x:auto;padding:8px 8px!important;gap:4px!important}
+.adm-side a{white-space:nowrap;padding:10px 12px!important;flex:0 0 auto}
+.adm-side .adm-logo{display:none!important}
+.adm-head{padding:10px 16px!important}
+.adm-main{padding:16px!important}
+.lg-side{padding:24px 20px!important}
+.lg-form{padding:24px 20px!important}
+.pp-pop,.dp-pop,.db-pop{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;max-width:none!important;box-sizing:border-box;border-radius:16px 16px 0 0!important;max-height:88vh;overflow:auto;box-shadow:0 -12px 40px rgba(15,31,51,.3)!important;padding-bottom:max(18px,env(safe-area-inset-bottom))!important}
+.dp-months{flex-direction:column;gap:12px!important}
+.dp-m{min-width:0!important}
+}
 .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}.plane{animation:none}}

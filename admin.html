@@ -30,6 +30,29 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 @keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
 .bar{position:absolute;inset:0;overflow:hidden}.bar i{position:absolute;top:0;bottom:0;width:40%;background:rgba(15,31,51,.18);animation:slide 1s infinite linear}
 @keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media (max-width:640px){
+.hdr-nav,.hdr-eur,.hdr-bill{display:none!important}
+.hdr-in{padding:8px 16px!important;flex-wrap:nowrap!important;justify-content:space-between;gap:8px!important}
+.hdr-r{flex-wrap:nowrap!important;gap:8px!important}
+.hdr-r .nb{padding:10px 12px!important;white-space:nowrap;font-size:14px}
+.hdr-in>a:first-child{font-size:17px!important;gap:6px!important}
+.hdr-r button{padding:0 4px!important;min-height:40px!important}
+.hero-h1{font-size:34px!important}
+.hero-sec{padding:36px 16px 104px!important}
+.pg{padding-left:16px!important;padding-right:16px!important}
+.co-in{padding:8px 16px!important}
+.co-steps{gap:4px 14px!important;font-size:13px!important;width:100%}
+.adm-side{scrollbar-width:none;box-sizing:border-box;flex:0 0 100%!important;flex-direction:row!important;overflow-x:auto;padding:8px 8px!important;gap:4px!important}
+.adm-side a{white-space:nowrap;padding:10px 12px!important;flex:0 0 auto}
+.adm-side .adm-logo{display:none!important}
+.adm-head{padding:10px 16px!important}
+.adm-main{padding:16px!important}
+.lg-side{padding:24px 20px!important}
+.lg-form{padding:24px 20px!important}
+.pp-pop,.dp-pop,.db-pop{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;max-width:none!important;box-sizing:border-box;border-radius:16px 16px 0 0!important;max-height:88vh;overflow:auto;box-shadow:0 -12px 40px rgba(15,31,51,.3)!important;padding-bottom:max(18px,env(safe-area-inset-bottom))!important}
+.dp-months{flex-direction:column;gap:12px!important}
+.dp-m{min-width:0!important}
+}
 .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}.plane{animation:none}}
@@ -49,7 +72,7 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 <section style="padding:24px 28px;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 4px;font:700 18px 'Space Grotesk',sans-serif">Exceptions par compagnie</h2><p style="margin:0 0 14px;font-size:14px;color:#4A5D73">Une règle spécifique remplace le réglage par défaut.</p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;min-width:520px;font-size:14px"><thead><tr style="background:#F5F8FB"><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left">Compagnie</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left">Marge</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left">Frais de service</th></tr></thead><tbody><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;font-weight:600">Air Lagon</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">Par défaut (5 %)</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">Par défaut (12 €)</td></tr><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;font-weight:600">Alizé Air</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">Exception : 3 %</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">Par défaut (12 €)</td></tr><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;font-weight:600">Baobab Airlines</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">Par défaut (5 %)</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">Exception : 15 €</td></tr></tbody></table></div></section>
 <section style="padding:24px 28px;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 4px;font:700 18px 'Space Grotesk',sans-serif">Taux de change</h2><p style="margin:0 0 14px;font-size:14px;color:#4A5D73">Valeurs d'exemple. Saisie manuelle au départ, flux automatique plus tard.</p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;min-width:420px;font-size:14px"><thead><tr style="background:#F5F8FB"><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left">Devise d'affichage</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left">Pour 1 EUR</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left">Mis à jour</th></tr></thead><tbody><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;">USD $</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">1,08</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">[DATE]</td></tr><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;">GBP £</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">0,86</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;">[DATE]</td></tr></tbody></table></div></section>
 </div>
-<aside aria-label="Aperçu du prix" style="flex:0 0 340px;background:#fff;border:2px solid #0B3C75;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font:700 18px 'Space Grotesk',sans-serif">Aperçu du prix · 1 adulte</h2><div style="font-size:13px;color:#4A5D73">Air Lagon · {{ routeRound }}</div>
+<aside aria-label="Aperçu du prix" style="flex:0 1 340px;min-width:0;max-width:100%;background:#fff;border:2px solid #0B3C75;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font:700 18px 'Space Grotesk',sans-serif">Aperçu du prix · 1 adulte</h2><div style="font-size:13px;color:#4A5D73">Air Lagon · {{ routeRound }}</div>
 <div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>Tarif de la compagnie</span><span>480 €</span></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>Marge 5 %</span><span>+ 24 €</span></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>Taxes et surcharges</span><span>96 €</span></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>Frais de service</span><span>+ 12 €</span></div>
 <hr style="border:0;border-top:1px solid #D5DEE8;width:100%;margin:2px 0"><div style="display:flex;justify-content:space-between;align-items:baseline"><strong>Prix public (débité)</strong><span style="font:700 22px 'Space Grotesk',sans-serif;color:#B85C00">612 €</span></div>
 <div style="font-size:13px;color:#4A5D73;margin-top:6px">Affiché en devise d'affichage (indicatif)</div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>USD</span><span>≈ 661 $</span></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>GBP</span><span>≈ 526 £</span></div>

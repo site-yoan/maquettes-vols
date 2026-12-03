@@ -30,6 +30,29 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 @keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
 .bar{position:absolute;inset:0;overflow:hidden}.bar i{position:absolute;top:0;bottom:0;width:40%;background:rgba(15,31,51,.18);animation:slide 1s infinite linear}
 @keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media (max-width:640px){
+.hdr-nav,.hdr-eur,.hdr-bill{display:none!important}
+.hdr-in{padding:8px 16px!important;flex-wrap:nowrap!important;justify-content:space-between;gap:8px!important}
+.hdr-r{flex-wrap:nowrap!important;gap:8px!important}
+.hdr-r .nb{padding:10px 12px!important;white-space:nowrap;font-size:14px}
+.hdr-in>a:first-child{font-size:17px!important;gap:6px!important}
+.hdr-r button{padding:0 4px!important;min-height:40px!important}
+.hero-h1{font-size:34px!important}
+.hero-sec{padding:36px 16px 104px!important}
+.pg{padding-left:16px!important;padding-right:16px!important}
+.co-in{padding:8px 16px!important}
+.co-steps{gap:4px 14px!important;font-size:13px!important;width:100%}
+.adm-side{scrollbar-width:none;box-sizing:border-box;flex:0 0 100%!important;flex-direction:row!important;overflow-x:auto;padding:8px 8px!important;gap:4px!important}
+.adm-side a{white-space:nowrap;padding:10px 12px!important;flex:0 0 auto}
+.adm-side .adm-logo{display:none!important}
+.adm-head{padding:10px 16px!important}
+.adm-main{padding:16px!important}
+.lg-side{padding:24px 20px!important}
+.lg-form{padding:24px 20px!important}
+.pp-pop,.dp-pop,.db-pop{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;max-width:none!important;box-sizing:border-box;border-radius:16px 16px 0 0!important;max-height:88vh;overflow:auto;box-shadow:0 -12px 40px rgba(15,31,51,.3)!important;padding-bottom:max(18px,env(safe-area-inset-bottom))!important}
+.dp-months{flex-direction:column;gap:12px!important}
+.dp-m{min-width:0!important}
+}
 .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}.plane{animation:none}}
@@ -45,11 +68,11 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 <div data-dc-root>
 
 
-<div style="font-family:Inter,sans-serif;color:#0F1F33;background:#F5F8FB;min-height:100vh"><header style="background:#fff;border-bottom:1px solid #D5DEE8"><div style="max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px"><a href="home.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F1F33;font:700 20px 'Space Grotesk',sans-serif;min-height:44px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0B3C75"/><path d="M7 8l14 6-14 6 2.5-6z" fill="#fff"/></svg>[MARQUE]</a><a href="home.html" style="font-size:14px;padding:12px 4px">← Retour au site</a></div></header>
+<div style="font-family:Inter,sans-serif;color:#0F1F33;background:#F5F8FB;min-height:100vh"><header style="background:#fff;border-bottom:1px solid #D5DEE8"><div style="max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px"><a href="home.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F1F33;font:700 20px 'Space Grotesk',sans-serif;min-height:44px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0B3C75"/><path d="M7 8l14 6-14 6 2.5-6z" fill="#fff"/></svg>[MARQUE]</a><span style="display:flex;align-items:center;gap:12px"><button type="button" class="ghost" style="min-height:36px;padding:0 10px;border:1px solid #D5DEE8;background:#fff;border-radius:8px;font:inherit;font-size:14px;color:#0F1F33">FR · EN</button><a href="home.html" style="font-size:14px;padding:12px 4px">← Retour au site</a></span></div></header>
 <div style="max-width:1000px;margin:32px auto;padding:0 24px"><div class="lg" style="background:#fff;border:1px solid #D5DEE8;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(15,31,51,.08)">
 <div class="lg-side" style="background:#0B3C75;color:#fff;padding:40px 36px;display:flex;flex-direction:column;justify-content:center;gap:40px"><div><h2 style="margin:0 0 16px;font:700 30px/1.15 'Space Grotesk',sans-serif">Retrouvez vos billets, où que vous soyez.</h2><p style="margin:0;color:#DCE9F7;line-height:1.6">Un compte pour réserver plus vite et suivre vos voyages dans l'océan Indien.</p></div>
 <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;color:#DCE9F7"><li style="padding-left:14px;border-left:3px solid #F28C28">Toutes vos réservations au même endroit</li><li style="padding-left:14px;border-left:3px solid #F28C28">Passagers enregistrés, plus besoin de tout ressaisir</li><li style="padding-left:14px;border-left:3px solid #F28C28">Alertes prix sur vos trajets favoris</li></ul></div>
-<div style="padding:32px 36px;display:flex;flex-direction:column;gap:16px">
+<div class="lg-form" style="padding:32px 36px;display:flex;flex-direction:column;gap:16px">
 <div role="tablist" aria-label="Compte" style="display:flex;border-bottom:1px solid #D5DEE8"><button type="button" role="tab" class="tabb" aria-selected="{{ sel_login }}" onClick="{{ goLogin }}" style="flex:1;min-height:48px;border:0;border-bottom:3px solid {{ bd_login }};background:transparent;font:600 16px Inter,sans-serif;color:#0F1F33;cursor:pointer">Se connecter</button><button type="button" role="tab" class="tabb" aria-selected="{{ sel_signup }}" onClick="{{ goSignup }}" style="flex:1;min-height:48px;border:0;border-bottom:3px solid {{ bd_signup }};background:transparent;font:600 16px Inter,sans-serif;color:#0F1F33;cursor:pointer">Créer un compte</button></div>
 <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}"><form style="display:flex;flex-direction:column;gap:4px" onSubmit="{{ onLogin }}"><h1 style="margin:8px 0 12px;font:700 26px 'Space Grotesk',sans-serif">Bon retour parmi nous</h1>
 <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><label for="lEmail" style="font-size:13px;font-weight:600;color:{{ lEmailLab }}">Adresse e-mail</label></div><input id="lEmail" type="text" value="{{ lEmailValue }}" onChange="{{ onLEmail }}" aria-describedby="lEmailm" aria-invalid="{{ lEmailInvalid }}" autocomplete="email" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ lEmailBorder }};background:{{ lEmailBg }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="lEmailm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ lEmailColor }}">{{ lEmailMsg }}</p></div><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><label for="lPass" style="font-size:13px;font-weight:600;color:{{ lPassLab }}">Mot de passe</label><button type="button" class="lnk" onClick="{{ toggle_lPass }}" style="padding:0;min-height:24px;font-size:13px" aria-controls="lPass">{{ toggleLabel_lPass }}</button></div><input id="lPass" type="{{ lPassType }}" value="{{ lPassValue }}" onChange="{{ onLPass }}" aria-describedby="lPassm" aria-invalid="{{ lPassInvalid }}" autocomplete="current-password" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ lPassBorder }};background:{{ lPassBg }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="lPassm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ lPassColor }}">{{ lPassMsg }}</p></div>
