@@ -60,11 +60,11 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 <label style="display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:10px;border:2px solid {{ border_none }};background:{{ bg_none }};cursor:pointer;min-height:44px"><input type="radio" name="ins" value="none" checked="{{ chk_none }}" onChange="{{ pick_none }}" style="margin-top:4px"><span style="flex:1"><strong style="font-size:16px">Sans assurance</strong><span style="display:block;font-size:14px;color:#4A5D73;line-height:1.5">Je voyage sans couverture supplémentaire.</span></span><span style="text-align:right;font-size:14px;white-space:nowrap"><strong style="display:block;font-size:16px">0 €</strong><span style="color:#4A5D73"></span></span></label>
 <label style="display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:10px;border:2px solid {{ border_ess }};background:{{ bg_ess }};cursor:pointer;min-height:44px"><input type="radio" name="ins" value="ess" checked="{{ chk_ess }}" onChange="{{ pick_ess }}" style="margin-top:4px"><span style="flex:1"><strong style="font-size:16px">Essentielle</strong><span style="display:block;font-size:14px;color:#4A5D73;line-height:1.5">Annulation avant le départ, bagages perdus ou retardés.</span></span><span style="text-align:right;font-size:14px;white-space:nowrap"><strong style="display:block;font-size:16px">{{ essPer }}</strong><span style="color:#4A5D73">{{ essTot }}</span></span></label>
 <label style="display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:10px;border:2px solid {{ border_plus }};background:{{ bg_plus }};cursor:pointer;min-height:44px"><input type="radio" name="ins" value="plus" checked="{{ chk_plus }}" onChange="{{ pick_plus }}" style="margin-top:4px"><span style="flex:1"><strong style="font-size:16px">Complète</strong><span style="display:block;font-size:14px;color:#4A5D73;line-height:1.5">L'Essentielle, plus assistance médicale, rapatriement et retard de vol.</span></span><span style="text-align:right;font-size:14px;white-space:nowrap"><strong style="display:block;font-size:16px">{{ plusPer }}</strong><span style="color:#4A5D73">{{ plusTot }}</span></span></label></div>
-<p id="insm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;font-weight:600;color:#B8430E">{{ insMsg }}</p></section>
+<p id="insm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;font-weight:600;color:#C62828">{{ insMsg }}</p></section>
 <section style="padding:24px 28px;border-top:1px solid #D5DEE8;display:flex;flex-direction:column;gap:6px"><h2 style="margin:0 0 4px;font:700 20px 'Space Grotesk',sans-serif">Conditions</h2><p style="margin:0 0 6px;font-size:14px;color:#4A5D73;line-height:1.5">Modification : [CONDITIONS DU TARIF]. Annulation : [CONDITIONS DU TARIF]. Bagages : 1 bagage cabine + 1 bagage en soute 23 kg par adulte.</p>
-<div><label style="display:flex;gap:10px;align-items:flex-start;min-height:44px;font-size:15px;line-height:1.5"><input type="checkbox" id="acc1" onChange="{{ on_acc1 }}" aria-describedby="acc1m" aria-invalid="{{ inv_acc1 }}" style="margin-top:4px"><span>J'ai lu et j'accepte les conditions générales de vente [CGV À FOURNIR] et les conditions du tarif choisi.</span></label><p id="acc1m" aria-live="polite" style="margin:0 0 0 28px;min-height:18px;font-size:13px;font-weight:600;color:#B8430E">{{ msg_acc1 }}</p></div>
-<sc-if value="{{ showAcc2 }}" hint-placeholder-val="{{ false }}"><div><label style="display:flex;gap:10px;align-items:flex-start;min-height:44px;font-size:15px;line-height:1.5"><input type="checkbox" id="acc2" onChange="{{ on_acc2 }}" aria-describedby="acc2m" aria-invalid="{{ inv_acc2 }}" style="margin-top:4px"><span>J'ai pris connaissance du document d'information de l'assurance [DOCUMENT D'INFORMATION À FOURNIR].</span></label><p id="acc2m" aria-live="polite" style="margin:0 0 0 28px;min-height:18px;font-size:13px;font-weight:600;color:#B8430E">{{ msg_acc2 }}</p></div></sc-if></section>
-<section style="padding:24px 28px;border-top:1px solid #D5DEE8;display:flex;flex-direction:column;gap:10px"><p aria-live="polite" style="margin:0;min-height:20px;font-size:14px;font-weight:600;color:#B8430E">{{ summaryMsg }}</p><button type="button" class="btn" onClick="{{ onNext }}" disabled="{{ busy }}" aria-busy="{{ busyStr }}" style="position:relative;overflow:hidden;min-height:56px;width:100%;border:0;border-radius:10px;background:#F28C28;color:#0F1F33;font:700 17px Inter,sans-serif;cursor:pointer;"><sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><span class="bar" aria-hidden="true"><i></i></span></sc-if><span style="position:relative">{{ nextLabel }}</span></button><div style="font-size:13px;color:#4A5D73;text-align:center">Vous ne payez qu'à l'étape suivante.</div></section>
+<div><label style="display:flex;gap:10px;align-items:flex-start;min-height:44px;font-size:15px;line-height:1.5;padding:8px 10px;border-radius:8px;border:2px solid {{ be_acc1 }};background:{{ bb_acc1 }}"><input type="checkbox" id="acc1" onChange="{{ on_acc1 }}" aria-describedby="acc1m" aria-invalid="{{ inv_acc1 }}" style="margin-top:4px;width:18px;height:18px;flex:none"><span>J'ai lu et j'accepte les conditions générales de vente [CGV À FOURNIR] et les conditions du tarif choisi.</span></label><p id="acc1m" aria-live="polite" style="margin:2px 0 0 10px;min-height:18px;font-size:13px;font-weight:600;color:#C62828">{{ msg_acc1 }}</p></div>
+<sc-if value="{{ showAcc2 }}" hint-placeholder-val="{{ false }}"><div><label style="display:flex;gap:10px;align-items:flex-start;min-height:44px;font-size:15px;line-height:1.5;padding:8px 10px;border-radius:8px;border:2px solid {{ be_acc2 }};background:{{ bb_acc2 }}"><input type="checkbox" id="acc2" onChange="{{ on_acc2 }}" aria-describedby="acc2m" aria-invalid="{{ inv_acc2 }}" style="margin-top:4px;width:18px;height:18px;flex:none"><span>J'ai pris connaissance du document d'information de l'assurance [DOCUMENT D'INFORMATION À FOURNIR].</span></label><p id="acc2m" aria-live="polite" style="margin:2px 0 0 10px;min-height:18px;font-size:13px;font-weight:600;color:#C62828">{{ msg_acc2 }}</p></div></sc-if></section>
+<section style="padding:24px 28px;border-top:1px solid #D5DEE8;display:flex;flex-direction:column;gap:10px"><p aria-live="polite" style="margin:0;min-height:20px;font-size:14px;font-weight:600;color:#C62828">{{ summaryMsg }}</p><button type="button" class="btn" onClick="{{ onNext }}" disabled="{{ busy }}" aria-busy="{{ busyStr }}" style="position:relative;overflow:hidden;min-height:56px;width:100%;border:0;border-radius:10px;background:#F28C28;color:#0F1F33;font:700 17px Inter,sans-serif;cursor:pointer;"><sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><span class="bar" aria-hidden="true"><i></i></span></sc-if><span style="position:relative">{{ nextLabel }}</span></button><div style="font-size:13px;color:#4A5D73;text-align:center">Vous ne payez qu'à l'étape suivante.</div></section>
 </div></main>
 <aside aria-label="Récapitulatif" style="flex:0 0 360px;background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;position:sticky;top:16px">
 <div style="font:700 20px 'Space Grotesk',sans-serif">{{ routeShort }}</div>
@@ -80,6 +80,7 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 <script src="i18n.js"></script>
 <script src="datepicker.js"></script>
 <script src="paxpicker.js"></script>
+<script src="forms.js"></script>
 <script>
 
 class Component extends DCLogic {
@@ -178,8 +179,8 @@ renderVals() {
   ['none', 'ess', 'plus'].forEach((k) => {
     const on = ch === k;
     out['chk_' + k] = on ? 'true' : false;
-    out['border_' + k] = on ? '#0B3C75' : '#D5DEE8';
-    out['bg_' + k] = on ? '#E3EEF9' : '#fff';
+    out['border_' + k] = on ? '#0B3C75' : (att && ch === '' ? '#C62828' : '#D5DEE8');
+    out['bg_' + k] = on ? '#E3EEF9' : (att && ch === '' ? '#FDECEA' : '#fff');
     out['pick_' + k] = () => { try { window.localStorage.setItem('ins', k); } catch (e) {} this.setState({ chosen: k }); };
   });
   out.essPer = '18 € par voyageur'; out.plusPer = '39 € par voyageur';
@@ -192,6 +193,8 @@ renderVals() {
   out.msg_acc1 = att && !a1 ? '✕ Acceptez les conditions pour continuer' : '';
   out.msg_acc2 = att && needDoc && !a2 ? '✕ Confirmez avoir lu le document d\'information' : '';
   out.inv_acc1 = att && !a1 ? 'true' : 'false'; out.inv_acc2 = att && needDoc && !a2 ? 'true' : 'false';
+  out.be_acc1 = out.inv_acc1 === 'true' ? '#C62828' : 'transparent'; out.bb_acc1 = out.inv_acc1 === 'true' ? '#FDECEA' : 'transparent';
+  out.be_acc2 = out.inv_acc2 === 'true' ? '#C62828' : 'transparent'; out.bb_acc2 = out.inv_acc2 === 'true' ? '#FDECEA' : 'transparent';
   out.on_acc1 = (e) => this.setState({ acc1: !!e.target.checked });
   out.on_acc2 = (e) => this.setState({ acc2: !!e.target.checked });
   const missing = (insOk ? 0 : 1) + (a1 ? 0 : 1) + (a2ok ? 0 : 1);
@@ -215,7 +218,7 @@ renderVals() {
 <script>
 DCLite.mount(document.querySelector('[data-dc-root]'), Component);
 window.DatePicker && DatePicker.init();
-window.PaxPicker && PaxPicker.init();
+window.PaxPicker && PaxPicker.init(); window.FormHelpers && FormHelpers.init();
 I18N.init();
 
 </script>

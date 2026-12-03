@@ -50,7 +50,7 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 <div style="background:#E3EEF9;border:2px solid #0B3C75;border-radius:10px;padding:16px"><div style="font-weight:700;margin-bottom:6px">Montant débité : {{ grandDec }} EUR</div><div style="font-size:15px;line-height:1.5;color:#2B4A6B">Vous serez débité de <strong>{{ grandDec }} €</strong>, la devise de l'offre. Votre banque peut appliquer ses propres frais.</div></div></section>
 <section style="padding:24px 28px;border-top:1px solid #D5DEE8;display:flex;flex-direction:column;gap:10px"><div style="font-size:14px;font-weight:600;color:#4A5D73">Champs de carte hébergés par [PRESTATAIRE DE PAIEMENT À CHOISIR]</div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;font-weight:600;color:#4A5D73">Numéro de carte</div><div style="height:48px;border:1px solid #9FB0C2;border-radius:8px;background:#F5F8FB"></div></div><div style="display:flex;gap:12px"><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;font-weight:600;color:#4A5D73">Expiration</div><div style="height:48px;border:1px solid #9FB0C2;border-radius:8px;background:#F5F8FB"></div></div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;font-weight:600;color:#4A5D73">Code de sécurité</div><div style="height:48px;border:1px solid #9FB0C2;border-radius:8px;background:#F5F8FB"></div></div></div></section>
 <section style="padding:24px 28px;border-top:1px solid #D5DEE8;display:flex;flex-direction:column;gap:12px">
-<sc-if value="{{ needAccept }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;font-weight:600;color:#B8430E">✕ Les conditions n'ont pas encore été acceptées. <a href="recap.html" style="color:#B8430E">Retourner au récapitulatif</a></div></sc-if>
+<sc-if value="{{ needAccept }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;font-weight:600;color:#C62828">✕ Les conditions n'ont pas encore été acceptées. <a href="recap.html" style="color:#C62828">Retourner au récapitulatif</a></div></sc-if>
 <sc-if value="{{ paid }}" hint-placeholder-val="{{ false }}"><div style="background:#E3EEF9;border:2px solid #0B3C75;border-radius:10px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div><strong>Paiement reçu.</strong><div style="font-size:14px;color:#2B4A6B">Nous émettons vos billets, vous les recevrez par e-mail.</div></div><a href="billet.html" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#F28C28;color:#0F1F33;text-decoration:none;font-weight:700;font-size:16px;" class="btn">Voir mon billet</a></div></sc-if>
 <sc-if value="{{ notPaid }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{ onPay }}" disabled="{{ blocked }}" aria-busy="{{ blockedStr }}" style="position:relative;overflow:hidden;min-height:56px;width:100%;border:0;border-radius:10px;background:#F28C28;color:#0F1F33;font:700 17px Inter,sans-serif;cursor:pointer;"><sc-if value="{{ paying }}" hint-placeholder-val="{{ false }}"><span class="bar" aria-hidden="true"><i></i></span></sc-if><span style="position:relative">{{ payLabel }}</span></button></sc-if></section>
 </div></main>
@@ -68,6 +68,7 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 <script src="i18n.js"></script>
 <script src="datepicker.js"></script>
 <script src="paxpicker.js"></script>
+<script src="forms.js"></script>
 <script>
 
 class Component extends DCLogic {
@@ -176,7 +177,7 @@ renderVals() {
 <script>
 DCLite.mount(document.querySelector('[data-dc-root]'), Component);
 window.DatePicker && DatePicker.init();
-window.PaxPicker && PaxPicker.init();
+window.PaxPicker && PaxPicker.init(); window.FormHelpers && FormHelpers.init();
 I18N.init();
 
 </script>

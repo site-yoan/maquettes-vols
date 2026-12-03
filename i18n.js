@@ -174,6 +174,9 @@
     "[MARQUE] Admin": "[BRAND] Admin", "Se déconnecter": "Sign out",
     "Compagnies, horaires et prix fictifs (maquette).": "Fictional airlines, times and prices (mockup).",
     "Afficher": "Show", "Masquer": "Hide",
+    "Choisir la date de naissance": "Choose date of birth", "Ouvrir le calendrier": "Open calendar", "Années précédentes": "Earlier years", "Années suivantes": "Later years",
+    "Année de naissance": "Year of birth", "Mois de naissance": "Month of birth", "Changer d'année": "Change year", "Changer de mois": "Change month",
+    "janv.": "Jan", "févr.": "Feb", "mars": "Mar", "avr.": "Apr", "mai": "May", "juin": "Jun", "juil.": "Jul", "août": "Aug", "sept.": "Sep", "oct.": "Oct", "nov.": "Nov", "déc.": "Dec",
     // steps
     "1 · Vol": "1 · Flight", "2 · Passagers": "2 · Passengers", "3 · Récapitulatif": "3 · Review", "4 · Paiement": "4 · Payment",
     "Récapitulatif": "Review", "Vérifiez votre réservation": "Review your booking", "Vérifier ma commande": "Review my order",
@@ -207,6 +210,7 @@
   var FULL = { janvier: 'January', 'février': 'February', mars: 'March', avril: 'April', mai: 'May', juin: 'June', juillet: 'July', 'août': 'August', septembre: 'September', octobre: 'October', novembre: 'November', 'décembre': 'December' };
   var plural = function (n, one, many) { return +n === 1 ? one : many; };
   var R = [
+    [/^Billets · (.+)$/, function (m, r) { return 'Tickets · ' + T(r); }],
     [/^Si un compte existe pour (.*), un e-mail avec un lien de réinitialisation vient d'être envoyé\.$/, 'If an account exists for $1, an email with a reset link has just been sent.'],
     [/^Un e-mail de confirmation vient d'être envoyé à (.*)\.$/, 'A confirmation email has just been sent to $1.'],
     [/^soit (.+) pour (\d+) voyageurs?$/, function (m, p, n) { return 'that is ' + p + ' for ' + n + ' ' + plural(n, 'traveler', 'travelers'); }],
