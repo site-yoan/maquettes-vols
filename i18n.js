@@ -70,6 +70,7 @@
     "Air Lagon · 2 adultes · Économique · 1 bagage en soute 23 kg inclus": "Air Lagon · 2 adults · Economy · 1 checked bag (23 kg) included",
     // home
     "Vos billets d'avion pour l'océan Indien, clairs et sans surprise.": "Your flight tickets for the Indian Ocean, clear and with no surprises.",
+    "Vos vols pour l'océan Indien, sans surprise.": "Your flights for the Indian Ocean, no surprises.",
     "Comparez les vols depuis l'Europe et entre les îles. Bagages, taxes et conditions affichés avant de choisir.": "Compare flights from Europe and between the islands. Baggage, taxes and conditions shown before you choose.",
     "Aller-retour": "Round trip", "Aller simple": "One way", "Plusieurs étapes": "Multi-city",
     "Départ de": "Departing from", "Arrivée à": "Arriving at", "Voyageurs et cabine": "Travelers and cabin",
