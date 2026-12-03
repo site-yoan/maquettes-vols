@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin · Compagnies et sources · Maquette</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F8FB}
+a{color:#0B3C75}a:hover{color:#0F1F33}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #B8430E;outline-offset:2px}
+.rise{animation:rise .5s ease-out backwards}
+a,button,input,select,.vol,.lift{transition:background .18s,transform .18s,box-shadow .18s,border-color .18s}
+.btn:hover{background:#FFA245!important;transform:translateY(-2px);box-shadow:0 8px 16px rgba(242,140,40,.35)}
+.btn:active{background:#E07B18!important;transform:none;box-shadow:none}
+.btn2:hover,.ghost:hover,.chipd:hover,.pill:hover{background:#E3EEF9!important;transform:translateY(-1px)}
+.nb:hover{background:#0F5AAE!important;transform:translateY(-1px)}
+.vol:hover,.lift:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,31,51,.14);border-color:#0B3C75!important}
+.vol:active,.lift:active{transform:none}
+.nav:hover{box-shadow:inset 0 -3px 0 #F28C28}.side:hover{background:rgba(255,255,255,.1)!important}
+input:not([aria-invalid]):hover,select:hover{border-color:#0B3C75!important}input:focus,select:focus{box-shadow:0 0 0 4px rgba(11,60,117,.18)}
+button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!important;cursor:progress}
+@media (prefers-reduced-motion:reduce){.btn:hover,.btn2:hover,.ghost:hover,.chipd:hover,.pill:hover,.nb:hover,.vol:hover,.lift:hover{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sk{background:linear-gradient(90deg,#E1E9F1 25%,#F1F5F9 50%,#E1E9F1 75%);background-size:800px 100%;animation:shimmer 1.4s infinite linear;border-radius:6px}
+@keyframes shimmer{from{background-position:-400px 0}to{background-position:400px 0}}
+.plane{position:absolute;left:0;top:0;offset-path:path('M0 70 Q 260 -30 520 70');offset-rotate:auto;animation:fly 3.2s ease-in-out infinite}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+.bar{position:absolute;inset:0;overflow:hidden}.bar i{position:absolute;top:0;bottom:0;width:40%;background:rgba(15,31,51,.18);animation:slide 1s infinite linear}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}.plane{animation:none}}
+</style>
+
+<style>[data-dc-root]{visibility:hidden}</style>
+</head>
+<body>
+<div data-dc-root>
+
+
+<div style="font-family:Inter,sans-serif;color:#0F1F33;background:#F5F8FB;display:flex;flex-wrap:wrap;min-height:960px">
+<aside aria-label="Navigation admin" style="flex:0 0 240px;background:#0F1F33;padding:20px 12px;display:flex;flex-direction:column;gap:4px"><div style="display:flex;align-items:center;gap:10px;padding:0 8px 16px;color:#fff;font:700 18px 'Space Grotesk',sans-serif"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0B3C75"/><path d="M7 8l14 6-14 6 2.5-6z" fill="#fff"/></svg>[MARQUE] Admin</div><a href="admin-dashboard.html" class="side" style="color:#BFD6EE;text-decoration:none;padding:12px;border-radius:8px">Tableau de bord</a><a href="admin-bookings.html" class="side" style="color:#BFD6EE;text-decoration:none;padding:12px;border-radius:8px">Réservations</a><a href="admin-flights.html" class="side" style="color:#BFD6EE;text-decoration:none;padding:12px;border-radius:8px">Ajouter des vols</a><a href="admin-airlines.html" class="side" aria-current="page" style="color:#fff;background:#0B3C75;font-weight:600;text-decoration:none;padding:12px;border-radius:8px">Compagnies et sources</a><a href="admin-users.html" class="side" style="color:#BFD6EE;text-decoration:none;padding:12px;border-radius:8px">Utilisateurs</a><a href="admin.html" class="side" style="color:#BFD6EE;text-decoration:none;padding:12px;border-radius:8px">Marges et frais</a></aside>
+<div style="flex:1 1 640px;min-width:0;display:flex;flex-direction:column"><header style="background:#fff;border-bottom:1px solid #D5DEE8;padding:12px 24px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between"><h1 style="margin:0;font:700 24px 'Space Grotesk',sans-serif">Compagnies et sources</h1><span style="display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500"><button type="button" class="ghost" style="min-height:36px;padding:0 10px;border:1px solid #D5DEE8;background:#fff;border-radius:8px;font:inherit;color:#0F1F33">FR · EN</button><span>Admin agence</span> <a href="admin-login.html" style="padding:12px 4px">Se déconnecter</a></span></header>
+<main style="padding:24px;display:flex;flex-direction:column;gap:20px;min-width:0"><section style="background:#fff;border:1px solid #D5DEE8;border-radius:12px;overflow:hidden;min-width:0;"><div style="padding:22px 24px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0;font:700 18px 'Space Grotesk',sans-serif">Compagnies et sources de vols</h2></div><p style="margin:0;font-size:14px;color:#4A5D73;line-height:1.5">Activez ou coupez une source. Une source désactivée n'apparaît plus dans les résultats.</p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;min-width:900px;font-size:14px"><thead><tr style="background:#F5F8FB"><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left;font-size:13px;color:#4A5D73;font-weight:600;white-space:nowrap;">Compagnie</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left;font-size:13px;color:#4A5D73;font-weight:600;white-space:nowrap;">Source</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left;font-size:13px;color:#4A5D73;font-weight:600;white-space:nowrap;">Vols</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left;font-size:13px;color:#4A5D73;font-weight:600;white-space:nowrap;">Statut</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left;font-size:13px;color:#4A5D73;font-weight:600;white-space:nowrap;">Dernier message</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left;font-size:13px;color:#4A5D73;font-weight:600;white-space:nowrap;">Dernière synchro</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left;font-size:13px;color:#4A5D73;font-weight:600;white-space:nowrap;">Active</th><th style="padding:10px 12px;border-bottom:1px solid #D5DEE8;text-align:left;font-size:13px;color:#4A5D73;font-weight:600;white-space:nowrap;"></th></tr></thead><tbody><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;font-weight:600;">Air Lagon</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;">API directe</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;">142</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;color:{{ as0c }};background:{{ as0b }}">{{ as0t }}</span></td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><span style="color:{{ msgc0 }}">{{ msg0 }}</span></td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;">{{ ls0 }}</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><button type="button" role="switch" aria-checked="{{ sw0 }}" aria-label="Activer Air Lagon" onClick="{{ tg0 }}" style="width:52px;height:30px;border-radius:15px;border:0;padding:3px;background:{{ swbg0 }};display:flex;align-items:center;justify-content:{{ swj0 }}"><span style="width:24px;height:24px;border-radius:50%;background:#fff;display:block"></span></button></td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><button type="button" class="ghost" onClick="{{ sy0 }}" style="min-height:44px;box-sizing:border-box;padding:0 16px;border:1px solid #9FB0C2;border-radius:8px;background:#fff;color:#0F1F33;font:600 14px Inter,sans-serif;min-height:40px" disabled="{{ syd0 }}">{{ syl0 }}</button></td></tr><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;font-weight:600;">Alizé Air</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;">API directe</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;">98</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;color:{{ as1c }};background:{{ as1b }}">{{ as1t }}</span></td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><span style="color:{{ msgc1 }}">{{ msg1 }}</span></td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;">{{ ls1 }}</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><button type="button" role="switch" aria-checked="{{ sw1 }}" aria-label="Activer Alizé Air" onClick="{{ tg1 }}" style="width:52px;height:30px;border-radius:15px;border:0;padding:3px;background:{{ swbg1 }};display:flex;align-items:center;justify-content:{{ swj1 }}"><span style="width:24px;height:24px;border-radius:50%;background:#fff;display:block"></span></button></td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><button type="button" class="ghost" onClick="{{ sy1 }}" style="min-height:44px;box-sizing:border-box;padding:0 16px;border:1px solid #9FB0C2;border-radius:8px;background:#fff;color:#0F1F33;font:600 14px Inter,sans-serif;min-height:40px" disabled="{{ syd1 }}">{{ syl1 }}</button></td></tr><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;font-weight:600;">Baobab Airlines</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;">Fichier CSV</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;">61</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;color:{{ as2c }};background:{{ as2b }}">{{ as2t }}</span></td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><span style="color:{{ msgc2 }}">{{ msg2 }}</span></td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;">{{ ls2 }}</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><button type="button" role="switch" aria-checked="{{ sw2 }}" aria-label="Activer Baobab Airlines" onClick="{{ tg2 }}" style="width:52px;height:30px;border-radius:15px;border:0;padding:3px;background:{{ swbg2 }};display:flex;align-items:center;justify-content:{{ swj2 }}"><span style="width:24px;height:24px;border-radius:50%;background:#fff;display:block"></span></button></td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><button type="button" class="ghost" onClick="{{ sy2 }}" style="min-height:44px;box-sizing:border-box;padding:0 16px;border:1px solid #9FB0C2;border-radius:8px;background:#fff;color:#0F1F33;font:600 14px Inter,sans-serif;min-height:40px" disabled="{{ syd2 }}">{{ syl2 }}</button></td></tr><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;font-weight:600;">Corail Jet</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;">Agrégateur</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;">0</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;color:{{ as3c }};background:{{ as3b }}">{{ as3t }}</span></td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><span style="color:{{ msgc3 }}">{{ msg3 }}</span></td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;">{{ ls3 }}</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><button type="button" role="switch" aria-checked="{{ sw3 }}" aria-label="Activer Corail Jet" onClick="{{ tg3 }}" style="width:52px;height:30px;border-radius:15px;border:0;padding:3px;background:{{ swbg3 }};display:flex;align-items:center;justify-content:{{ swj3 }}"><span style="width:24px;height:24px;border-radius:50%;background:#fff;display:block"></span></button></td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><button type="button" class="ghost" onClick="{{ sy3 }}" style="min-height:44px;box-sizing:border-box;padding:0 16px;border:1px solid #9FB0C2;border-radius:8px;background:#fff;color:#0F1F33;font:600 14px Inter,sans-serif;min-height:40px" disabled="{{ syd3 }}">{{ syl3 }}</button></td></tr><tr><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;font-weight:600;">Lagune Express</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;">Saisie manuelle</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;">12</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;color:{{ as4c }};background:{{ as4b }}">{{ as4t }}</span></td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><span style="color:{{ msgc4 }}">{{ msg4 }}</span></td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;">{{ ls4 }}</td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><button type="button" role="switch" aria-checked="{{ sw4 }}" aria-label="Activer Lagune Express" onClick="{{ tg4 }}" style="width:52px;height:30px;border-radius:15px;border:0;padding:3px;background:{{ swbg4 }};display:flex;align-items:center;justify-content:{{ swj4 }}"><span style="width:24px;height:24px;border-radius:50%;background:#fff;display:block"></span></button></td><td style="padding:12px;border-bottom:1px solid #D5DEE8;vertical-align:middle;"><button type="button" class="ghost" onClick="{{ sy4 }}" style="min-height:44px;box-sizing:border-box;padding:0 16px;border:1px solid #9FB0C2;border-radius:8px;background:#fff;color:#0F1F33;font:600 14px Inter,sans-serif;min-height:40px" disabled="{{ syd4 }}">{{ syl4 }}</button></td></tr></tbody></table></div></div><div style="padding:22px 24px;border-top:1px solid #D5DEE8;display:flex;flex-direction:column;gap:12px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0;font:700 18px 'Space Grotesk',sans-serif">Sécurité</h2></div><div style="font-size:14px;color:#4A5D73;line-height:1.6">Les identifiants d'accès aux sources sont conservés côté serveur, jamais dans le navigateur. [MÉTHODE DE STOCKAGE DES CLÉS À DÉFINIR]</div></div></section></main></div></div>
+
+</div>
+<script src="dc-lite.js"></script>
+<script src="i18n.js"></script>
+<script src="datepicker.js"></script>
+<script src="paxpicker.js"></script>
+<script src="forms.js"></script>
+<script>
+
+class Component extends DCLogic {
+get A() { return [["Air Lagon", "API directe", 142, "Actif", "OK", "il y a 4 min"], ["Alizé Air", "API directe", 98, "Actif", "OK", "il y a 9 min"], ["Baobab Airlines", "Fichier CSV", 61, "Actif", "OK", "il y a 2 h"], ["Corail Jet", "Agrégateur", 0, "Erreur", "Délai dépassé (HTTP 504)", "il y a 38 min"], ["Lagune Express", "Saisie manuelle", 12, "Désactivé", "Source désactivée", "il y a 6 jours"]]; }
+renderVals() {
+  const s = this.state || {}, out = {};
+  const COL = { 'Actif': ['#17703F', '#E1F3E8'], 'Erreur': ['#C62828', '#FDECEA'], 'Désactivé': ['#4A5D73', '#EAEFF4'] };
+  this.A.forEach((a, i) => {
+    const on = (s.on || {})[i] != null ? s.on[i] : a[3] !== 'Désactivé';
+    const fixed = (s.fixed || {})[i];
+    const st = !on ? 'Désactivé' : (a[3] === 'Erreur' && !fixed ? 'Erreur' : 'Actif');
+    const busy = !!(s.busy || {})[i];
+    out['as' + i + 't'] = st; out['as' + i + 'c'] = COL[st][0]; out['as' + i + 'b'] = COL[st][1];
+    out['sw' + i] = on ? 'true' : 'false'; out['swbg' + i] = on ? '#0B3C75' : '#9FB0C2'; out['swj' + i] = on ? 'flex-end' : 'flex-start';
+    out['msg' + i] = st === 'Désactivé' ? 'Source désactivée' : (st === 'Erreur' ? a[4] : 'OK');
+    out['msgc' + i] = st === 'Erreur' ? '#C62828' : '#0F1F33';
+    out['ls' + i] = (s.last || {})[i] || a[5];
+    out['syl' + i] = busy ? 'Synchronisation…' : 'Synchroniser'; out['syd' + i] = busy || !on;
+    out['tg' + i] = () => this.setState({ on: Object.assign({}, s.on || {}, { [i]: !on }) });
+    out['sy' + i] = () => {
+      this.setState({ busy: Object.assign({}, s.busy || {}, { [i]: true }) });
+      setTimeout(() => { const t = this.state || {}; this.setState({ busy: Object.assign({}, t.busy || {}, { [i]: false }), fixed: Object.assign({}, t.fixed || {}, { [i]: true }), last: Object.assign({}, t.last || {}, { [i]: 'à l\'instant' }) }); }, 1400);
+    };
+  });
+  return out;
+}
+}
+
+</script>
+<script>
+DCLite.mount(document.querySelector('[data-dc-root]'), Component);
+window.DatePicker && DatePicker.init();
+window.PaxPicker && PaxPicker.init(); window.FormHelpers && FormHelpers.init();
+I18N.init();
+
+</script>
+</body>
+</html>

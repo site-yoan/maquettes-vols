@@ -10,7 +10,7 @@ Maquettes statiques (données fictives) du parcours de réservation de vols, en 
 ## Pages
 - **Parcours** : `home` → `loading` → `results` (ou `results-empty`) → `checkout` (passagers) → `recap` (assurance, conditions) → `payment` → `billet`
 - **Comptes** : `login` (connexion, création de compte, mot de passe oublié), `admin-login` (espace équipe, code à 6 chiffres)
-- **Admin** : `admin` (marges et frais)
+- **Admin** (connexion de démonstration : `admin@demo.test` / `Admin-2027` / code `123456`) : `admin-dashboard` (tableau de bord), `admin-bookings` (réservations), `admin-flights` (ajouter des vols), `admin-airlines` (compagnies et sources), `admin-users` (utilisateurs), `admin` (marges et frais)
 - **Mobile** : `m-opener`, `m-home`, `m-results`, `m-checkout` (puis `recap`, adapté aux petits écrans)
 
 ## Ce qui est interactif

@@ -215,7 +215,7 @@ renderVals() {
     if (out.r_vcode !== 'ok') { this.setState({ att: 2 }); return; }
     if (this.v('vcode').replace(/\D/g, '') !== DEMO.code) { this.setState({ att: 2, bad: 'code' }); return; }
     this.setState({ att: 2, busy: true });
-    setTimeout(() => { window.location.href = 'admin.html'; }, 1200);
+    setTimeout(() => { window.location.href = 'admin-dashboard.html'; }, 1200);
   };
   return out;
 }
