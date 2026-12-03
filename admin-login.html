@@ -53,8 +53,10 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><label for="lEmail" style="font-size:13px;font-weight:600;color:{{ lEmailLab }}">Adresse e-mail professionnelle</label></div><input id="lEmail" type="text" value="{{ lEmailValue }}" onChange="{{ onLEmail }}" aria-describedby="lEmailm" aria-invalid="{{ lEmailInvalid }}" autocomplete="username" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ lEmailBorder }};background:{{ lEmailBg }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="lEmailm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ lEmailColor }}">{{ lEmailMsg }}</p></div><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><label for="lPass" style="font-size:13px;font-weight:600;color:{{ lPassLab }}">Mot de passe</label><button type="button" class="lnk" onClick="{{ toggle_lPass }}" style="padding:0;min-height:24px;font-size:13px" aria-controls="lPass">{{ toggleLabel_lPass }}</button></div><input id="lPass" type="{{ lPassType }}" value="{{ lPassValue }}" onChange="{{ onLPass }}" aria-describedby="lPassm" aria-invalid="{{ lPassInvalid }}" autocomplete="current-password" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ lPassBorder }};background:{{ lPassBg }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="lPassm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ lPassColor }}">{{ lPassMsg }}</p></div>
 <p aria-live="polite" style="margin:0;min-height:20px;font-size:14px;font-weight:600;color:#C62828">{{ loginMsg }}</p><button type="submit" class="btn" disabled="{{ busy }}" aria-busy="{{ busyStr }}" style="position:relative;overflow:hidden;min-height:52px;width:100%;border:0;border-radius:10px;background:#F28C28;color:#0F1F33;font:700 17px Inter,sans-serif;cursor:pointer"><sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><span class="bar" aria-hidden="true"><i></i></span></sc-if><span style="position:relative">{{ loginLabel }}</span></button></form></sc-if>
 <sc-if value="{{ step2 }}" hint-placeholder-val="{{ false }}"><form style="display:flex;flex-direction:column;gap:4px" onSubmit="{{ onCode }}"><h1 style="margin:0 0 4px;font:700 24px 'Space Grotesk',sans-serif">Code de vérification</h1><p style="margin:0 0 14px;font-size:14px;color:#4A5D73;line-height:1.5">Saisissez le code à 6 chiffres de votre application d'authentification. [MÉTHODE DE VÉRIFICATION À DÉFINIR]</p>
-<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><label for="code" style="font-size:13px;font-weight:600;color:{{ codeLab }}">Code à 6 chiffres</label></div><input id="code" type="text" value="{{ codeValue }}" onChange="{{ onCode }}" aria-describedby="codem" aria-invalid="{{ codeInvalid }}" autocomplete="one-time-code" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ codeBorder }};background:{{ codeBg }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="codem" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ codeColor }}">{{ codeMsg }}</p></div><p aria-live="polite" style="margin:0;min-height:20px;font-size:14px;font-weight:600;color:#C62828">{{ codeMsg }}</p><button type="submit" class="btn" disabled="{{ busy }}" aria-busy="{{ busyStr }}" style="position:relative;overflow:hidden;min-height:52px;width:100%;border:0;border-radius:10px;background:#F28C28;color:#0F1F33;font:700 17px Inter,sans-serif;cursor:pointer"><sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><span class="bar" aria-hidden="true"><i></i></span></sc-if><span style="position:relative">{{ codeLabel }}</span></button><button type="button" class="lnk" onClick="{{ back }}" style="align-self:center">Revenir à la connexion</button></form></sc-if>
-</div><a href="home.html" style="color:#BFD6EE;text-align:center;font-size:14px;padding:12px">← Retour au site</a></div></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><label for="vcode" style="font-size:13px;font-weight:600;color:{{ vcodeLab }}">Code à 6 chiffres</label></div><input id="vcode" type="text" value="{{ vcodeValue }}" onChange="{{ onVcode }}" aria-describedby="vcodem" aria-invalid="{{ vcodeInvalid }}" autocomplete="one-time-code" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ vcodeBorder }};background:{{ vcodeBg }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><p id="vcodem" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;color:{{ vcodeColor }}">{{ vcodeMsg }}</p></div><p aria-live="polite" style="margin:0;min-height:20px;font-size:14px;font-weight:600;color:#C62828">{{ codeMsg }}</p><button type="submit" class="btn" disabled="{{ busy }}" aria-busy="{{ busyStr }}" style="position:relative;overflow:hidden;min-height:52px;width:100%;border:0;border-radius:10px;background:#F28C28;color:#0F1F33;font:700 17px Inter,sans-serif;cursor:pointer"><sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><span class="bar" aria-hidden="true"><i></i></span></sc-if><span style="position:relative">{{ codeLabel }}</span></button><button type="button" class="lnk" onClick="{{ back }}" style="align-self:center">Revenir à la connexion</button></form></sc-if>
+</div>
+<sc-if value="{{ step1 }}" hint-placeholder-val="{{ true }}"><div style="background:rgba(255,255,255,.08);border:1px dashed #6C8FB5;border-radius:12px;padding:14px 16px;color:#DCE9F7;font-size:14px;line-height:1.6;display:flex;flex-direction:column;gap:8px"><strong style="color:#fff">Accès de démonstration</strong><span>E-mail : <code style="color:#fff;font-weight:700">admin@demo.test</code><br>Mot de passe : <code style="color:#fff;font-weight:700">Admin-2027</code></span><button type="button" class="lnk" onClick="{{ fillLogin }}" style="align-self:flex-start;color:#BFD6EE">Remplir les champs pour moi</button></div></sc-if><sc-if value="{{ step2 }}" hint-placeholder-val="{{ false }}"><div style="background:rgba(255,255,255,.08);border:1px dashed #6C8FB5;border-radius:12px;padding:14px 16px;color:#DCE9F7;font-size:14px;line-height:1.6;display:flex;flex-direction:column;gap:8px"><strong style="color:#fff">Accès de démonstration</strong><span>Code à 6 chiffres : <code style="color:#fff;font-weight:700">123456</code></span><button type="button" class="lnk" onClick="{{ fillCode }}" style="align-self:flex-start;color:#BFD6EE">Remplir le code pour moi</button></div></sc-if>
+<a href="home.html" style="color:#BFD6EE;text-align:center;font-size:14px;padding:12px">← Retour au site</a></div></div></div>
 
 </div>
 <script src="dc-lite.js"></script>
@@ -170,9 +172,9 @@ check(k, val, att) {
 v(k) { return ((this.state && this.state.v) || {})[k] || ''; }
 renderVals() {
   const s = this.state || {}, out = this.destOut(), step = s.step || 1;
-  ['lEmail', 'lPass', 'code'].forEach((k) => {
-    const r = this.check(k, this.v(k), s.att === (k === 'code' ? 2 : 1));
-    const sx = s.att === (k === 'code' ? 2 : 1) && r.st === 'prog' ? 'err' : r.st;
+  ['lEmail', 'lPass', 'vcode'].forEach((k) => {
+    const r = this.check(k, this.v(k), s.att === (k === 'vcode' ? 2 : 1));
+    const sx = s.att === (k === 'vcode' ? 2 : 1) && r.st === 'prog' ? 'err' : r.st;
     const K = k[0].toUpperCase() + k.slice(1);
     const icon = { ok: '✓ ', err: '✕ ', prog: '… ', idle: '' }[sx];
     out[k + 'Value'] = this.v(k); out[k + 'Msg'] = r.msg ? icon + r.msg : '';
@@ -180,7 +182,7 @@ renderVals() {
     out[k + 'Color'] = { ok: '#0B3C75', err: '#C62828', prog: '#4A5D73', idle: '#4A5D73' }[sx];
     out[k + 'Bg'] = sx === 'err' ? '#FDECEA' : '#fff'; out[k + 'Lab'] = sx === 'err' ? '#C62828' : '#4A5D73';
     out[k + 'Invalid'] = sx === 'err' ? 'true' : 'false';
-    out['on' + K] = (e) => { const nv = Object.assign({}, (this.state && this.state.v) || {}); nv[k] = e.target.value; this.setState({ v: nv }); };
+    out['on' + K] = (e) => { const nv = Object.assign({}, (this.state && this.state.v) || {}); nv[k] = e.target.value; this.setState({ v: nv, bad: false }); };
     if (k === 'lPass') {
       const shown = !!s.show;
       out.lPassType = shown ? 'text' : 'password'; out.toggleLabel_lPass = shown ? 'Masquer' : 'Afficher';
@@ -193,20 +195,25 @@ renderVals() {
   const busy = !!s.busy; out.busy = busy; out.busyStr = busy ? 'true' : 'false';
   out.loginLabel = busy ? 'Connexion…' : 'Se connecter'; out.codeLabel = busy ? 'Vérification…' : 'Valider le code';
   const miss = (out.r_lEmail === 'ok' ? 0 : 1) + (this.v('lPass') ? 0 : 1);
-  out.loginMsg = s.att === 1 && miss > 0 ? 'Complétez ' + miss + ' champ' + (miss > 1 ? 's' : '') + ' pour continuer.' : '';
-  out.codeMsg = s.att === 2 && out.r_code !== 'ok' ? 'Saisissez les 6 chiffres du code.' : '';
+  out.loginMsg = s.bad === 'login' ? 'Identifiants incorrects. En démo, utilisez ceux de l\'encadré ci-dessous.' : (s.att === 1 && miss > 0 ? 'Complétez ' + miss + ' champ' + (miss > 1 ? 's' : '') + ' pour continuer.' : '');
+  const DEMO = { email: 'admin@demo.test', pass: 'Admin-2027', code: '123456' };
+  out.fillLogin = () => this.setState({ v: Object.assign({}, (this.state && this.state.v) || {}, { lEmail: DEMO.email, lPass: DEMO.pass }), bad: false, att: null });
+  out.fillCode = () => this.setState({ v: Object.assign({}, (this.state && this.state.v) || {}, { vcode: DEMO.code }), bad: false, att: null });
+  out.codeMsg = s.bad === 'code' ? 'Code incorrect. En démo : 123456.' : (s.att === 2 && out.r_vcode !== 'ok' ? 'Saisissez les 6 chiffres du code.' : '');
   out.back = () => this.setState({ step: 1, att: null, busy: false });
   out.onLogin = (e) => {
     if (e && e.preventDefault) e.preventDefault();
     if (s.busy) return;
     if (miss > 0) { this.setState({ att: 1 }); return; }
+    if (this.v('lEmail').trim().toLowerCase() !== DEMO.email || this.v('lPass') !== DEMO.pass) { this.setState({ att: 1, bad: 'login' }); return; }
     this.setState({ att: 1, busy: true });
     setTimeout(() => this.setState({ busy: false, step: 2, att: null }), 1100);
   };
   out.onCode = (e) => {
     if (e && e.preventDefault) e.preventDefault();
     if (s.busy) return;
-    if (out.r_code !== 'ok') { this.setState({ att: 2 }); return; }
+    if (out.r_vcode !== 'ok') { this.setState({ att: 2 }); return; }
+    if (this.v('vcode').replace(/\D/g, '') !== DEMO.code) { this.setState({ att: 2, bad: 'code' }); return; }
     this.setState({ att: 2, busy: true });
     setTimeout(() => { window.location.href = 'admin.html'; }, 1200);
   };
