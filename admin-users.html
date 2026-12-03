@@ -76,7 +76,9 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 
 </div>
 <script src="dc-lite.js"></script>
+<script src="i18n-extra.js"></script>
 <script src="i18n.js"></script>
+<script src="currency.js"></script>
 <script src="datepicker.js"></script>
 <script src="paxpicker.js"></script>
 <script src="forms.js"></script>
@@ -139,7 +141,7 @@ renderVals() {
 <script>
 DCLite.mount(document.querySelector('[data-dc-root]'), Component);
 window.DatePicker && DatePicker.init();
-window.PaxPicker && PaxPicker.init(); window.FormHelpers && FormHelpers.init();
+window.PaxPicker && PaxPicker.init(); window.FormHelpers && FormHelpers.init(); window.Currency && Currency.init();
 I18N.init();
 
 </script>

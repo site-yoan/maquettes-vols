@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conditions générales de vente · Maquette</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F8FB}
+a{color:#0B3C75}a:hover{color:#0F1F33}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #B8430E;outline-offset:2px}
+.rise{animation:rise .5s ease-out backwards}
+a,button,input,select,.vol,.lift{transition:background .18s,transform .18s,box-shadow .18s,border-color .18s}
+.btn:hover{background:#FFA245!important;transform:translateY(-2px);box-shadow:0 8px 16px rgba(242,140,40,.35)}
+.btn:active{background:#E07B18!important;transform:none;box-shadow:none}
+.btn2:hover,.ghost:hover,.chipd:hover,.pill:hover{background:#E3EEF9!important;transform:translateY(-1px)}
+.nb:hover{background:#0F5AAE!important;transform:translateY(-1px)}
+.vol:hover,.lift:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,31,51,.14);border-color:#0B3C75!important}
+.vol:active,.lift:active{transform:none}
+.nav:hover{box-shadow:inset 0 -3px 0 #F28C28}.side:hover{background:rgba(255,255,255,.1)!important}
+input:not([aria-invalid]):hover,select:hover{border-color:#0B3C75!important}input:focus,select:focus{box-shadow:0 0 0 4px rgba(11,60,117,.18)}
+button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!important;cursor:progress}
+@media (prefers-reduced-motion:reduce){.btn:hover,.btn2:hover,.ghost:hover,.chipd:hover,.pill:hover,.nb:hover,.vol:hover,.lift:hover{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sk{background:linear-gradient(90deg,#E1E9F1 25%,#F1F5F9 50%,#E1E9F1 75%);background-size:800px 100%;animation:shimmer 1.4s infinite linear;border-radius:6px}
+@keyframes shimmer{from{background-position:-400px 0}to{background-position:400px 0}}
+.plane{position:absolute;left:0;top:0;offset-path:path('M0 70 Q 260 -30 520 70');offset-rotate:auto;animation:fly 3.2s ease-in-out infinite}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+.bar{position:absolute;inset:0;overflow:hidden}.bar i{position:absolute;top:0;bottom:0;width:40%;background:rgba(15,31,51,.18);animation:slide 1s infinite linear}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media (max-width:640px){
+.hdr-nav,.hdr-eur,.hdr-bill{display:none!important}
+.hdr-in{padding:8px 16px!important;flex-wrap:nowrap!important;justify-content:space-between;gap:8px!important}
+.hdr-r{flex-wrap:nowrap!important;gap:8px!important}
+.hdr-r .nb{padding:10px 12px!important;white-space:nowrap;font-size:14px}
+.hdr-in>a:first-child{font-size:17px!important;gap:6px!important}
+.hdr-r button{padding:0 4px!important;min-height:40px!important}
+.hero-h1{font-size:34px!important}
+.hero-sec{padding:28px 16px 84px!important}
+.pg{padding-left:16px!important;padding-right:16px!important}
+.co-in{padding:8px 16px!important}
+.co-steps{gap:4px 14px!important;font-size:13px!important;width:100%}
+.adm-side{scrollbar-width:none;box-sizing:border-box;flex:0 0 100%!important;flex-direction:row!important;overflow-x:auto;padding:8px 8px!important;gap:4px!important}
+.adm-side a{white-space:nowrap;padding:10px 12px!important;flex:0 0 auto}
+.adm-side .adm-logo{display:none!important}
+.adm-head{padding:10px 16px!important}
+.adm-main{padding:16px!important}
+.lg-side{padding:24px 20px!important}
+.lg-form{padding:24px 20px!important}
+.pp-pop,.dp-pop,.db-pop{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;max-width:none!important;box-sizing:border-box;border-radius:16px 16px 0 0!important;max-height:88vh;overflow:auto;box-shadow:0 -12px 40px rgba(15,31,51,.3)!important;padding-bottom:max(18px,env(safe-area-inset-bottom))!important}
+.dp-months{flex-direction:column;gap:12px!important}
+.dp-m{min-width:0!important}
+}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}.plane{animation:none}}
+</style>
+
+<style>[data-dc-root]{visibility:hidden}</style>
+</head>
+<body>
+<div data-dc-root>
+
+
+<div style="font-family:Inter,sans-serif;color:#0F1F33;background:#F5F8FB"><header style="background:#fff;border-bottom:1px solid #D5DEE8">
+<div class="hdr-in" style="max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px">
+<a href="home.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F1F33;font:700 20px 'Space Grotesk',sans-serif;min-height:44px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0B3C75"/><path d="M7 8l14 6-14 6 2.5-6z" fill="#fff"/></svg>[MARQUE]</a>
+<nav class="hdr-nav" aria-label="Navigation" style="display:flex;flex-wrap:wrap;gap:0 8px;flex:1;font-size:15px"><a class="nav" href="home.html" style="color:#0F1F33;text-decoration:none;padding:12px 10px;font-weight:500">Vols</a><a class="nav" href="#" style="color:#0F1F33;text-decoration:none;padding:12px 10px;font-weight:500">Destinations</a><a class="nav" href="#" style="color:#0F1F33;text-decoration:none;padding:12px 10px;font-weight:500">Aide</a></nav>
+<div class="hdr-r" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:14px;font-weight:500">
+<button type="button" class="ghost hdr-eur" style="min-height:44px;padding:0 12px;border:1px solid #D5DEE8;background:#fff;border-radius:8px;font:inherit;color:#0F1F33">EUR €</button>
+<button type="button" class="ghost" style="min-height:44px;padding:0 12px;border:1px solid #D5DEE8;background:#fff;border-radius:8px;font:inherit;color:#0F1F33">FR · EN</button>
+<a href="billet.html" class="hdr-bill" style="color:#0F1F33;text-decoration:none;padding:12px 4px">Mes billets</a>
+<a href="login.html" class="nb" style="color:#fff;background:#0B3C75;text-decoration:none;padding:12px 18px;border-radius:8px">Se connecter</a>
+</div></div></header>
+<main style="max-width:860px;margin:0 auto;padding:32px 24px 48px"><div style="background:#fff;border:1px solid #D5DEE8;border-radius:14px;padding:28px 32px">
+<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between"><h1 style="margin:0;font:700 30px 'Space Grotesk',sans-serif">Conditions générales de vente</h1><span style="display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#0B3C75;background:#E3EEF9">Version 1.0</span></div>
+<p style="margin:8px 0 4px;font-size:14px;color:#4A5D73">En vigueur depuis le [DATE D'ENTRÉE EN VIGUEUR]</p>
+<div style="margin:12px 0;padding:10px 14px;border-radius:8px;background:#FDEBD3;border:1px solid #8A5300;font-size:14px;line-height:1.5"><strong>Brouillon de maquette.</strong> Ce texte doit être rédigé et validé par un juriste avant la mise en ligne.</div>
+<p style="margin:12px 0 16px;line-height:1.7;color:#2B4A6B">Ces conditions régissent la vente de billets d'avion sur [MARQUE]. Texte de maquette : il décrit la structure attendue, pas des engagements définitifs.</p>
+<nav aria-label="Sommaire" style="background:#F5F8FB;border-radius:10px;padding:12px 18px"><div style="font-size:13px;font-weight:700;color:#4A5D73;margin-bottom:6px">Sommaire</div><ul style="margin:0;padding-left:18px;line-height:1.9;font-size:15px"><li><a href="#s0">1. Qui vend quoi</a></li><li><a href="#s1">2. Prix</a></li><li><a href="#s2">3. Paiement</a></li><li><a href="#s3">4. Émission des billets</a></li><li><a href="#s4">5. Modification et annulation</a></li><li><a href="#s5">6. Remboursement</a></li><li><a href="#s6">7. Assurance voyage</a></li><li><a href="#s7">8. Responsabilité et réclamations</a></li><li><a href="#s8">9. Droit applicable</a></li></ul></nav>
+<section id="s0" style="padding:20px 0;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 8px;font:700 20px 'Space Grotesk',sans-serif">1. Qui vend quoi</h2><p style="margin:0;line-height:1.7;color:#2B4A6B">[MARQUE] vend des billets d'avion émis par des compagnies aériennes. Le contrat de transport est conclu avec la compagnie qui effectue le vol. [RÔLE EXACT DE [MARQUE] : AGENT, INTERMÉDIAIRE OU VENDEUR]. [À COMPLÉTER ET FAIRE VALIDER PAR UN JURISTE]</p></section><section id="s1" style="padding:20px 0;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 8px;font:700 20px 'Space Grotesk',sans-serif">2. Prix</h2><p style="margin:0;line-height:1.7;color:#2B4A6B">Le prix affiché comprend le tarif de la compagnie, les taxes et surcharges, et les frais de service de [MARQUE], détaillés avant le paiement. Le prix est débité dans la devise de l'offre, indiquée avant le paiement.</p></section><section id="s2" style="padding:20px 0;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 8px;font:700 20px 'Space Grotesk',sans-serif">3. Paiement</h2><p style="margin:0;line-height:1.7;color:#2B4A6B">Le paiement s'effectue par carte bancaire via un prestataire de paiement sécurisé. Une authentification de votre banque (3-D Secure) peut être demandée. Si la compagnie ne confirme pas votre billet, le paiement est annulé et remboursé automatiquement.</p></section><section id="s3" style="padding:20px 0;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 8px;font:700 20px 'Space Grotesk',sans-serif">4. Émission des billets</h2><p style="margin:0;line-height:1.7;color:#2B4A6B">Les billets sont émis après confirmation de la compagnie. Vous les recevez par e-mail avec une référence de réservation. [À COMPLÉTER ET FAIRE VALIDER PAR UN JURISTE]</p></section><section id="s4" style="padding:20px 0;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 8px;font:700 20px 'Space Grotesk',sans-serif">5. Modification et annulation</h2><p style="margin:0;line-height:1.7;color:#2B4A6B">Les règles de modification et d'annulation sont celles du tarif choisi, affichées avant l'achat. Une demande d'annulation se fait depuis votre billet ; elle est examinée sous 48 heures ouvrées. [DÉLAIS DE RÉTRACTATION ET EXCEPTIONS DU TRANSPORT AÉRIEN]. [À COMPLÉTER ET FAIRE VALIDER PAR UN JURISTE]</p></section><section id="s5" style="padding:20px 0;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 8px;font:700 20px 'Space Grotesk',sans-serif">6. Remboursement</h2><p style="margin:0;line-height:1.7;color:#2B4A6B">Le remboursement est versé sur la carte utilisée au paiement, dans un délai bancaire de 5 à 10 jours ouvrés après acceptation. Les frais de service et les pénalités de la compagnie peuvent rester dus selon le tarif. [À COMPLÉTER ET FAIRE VALIDER PAR UN JURISTE]</p></section><section id="s6" style="padding:20px 0;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 8px;font:700 20px 'Space Grotesk',sans-serif">7. Assurance voyage</h2><p style="margin:0;line-height:1.7;color:#2B4A6B">L'assurance est facultative, proposée par [ASSUREUR À CHOISIR] et soumise à son propre document d'information. [À COMPLÉTER ET FAIRE VALIDER PAR UN JURISTE]</p></section><section id="s7" style="padding:20px 0;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 8px;font:700 20px 'Space Grotesk',sans-serif">8. Responsabilité et réclamations</h2><p style="margin:0;line-height:1.7;color:#2B4A6B">[LIMITES DE RESPONSABILITÉ, FORCE MAJEURE]. Pour toute réclamation, écrivez à [E-MAIL DE CONTACT]. À défaut de solution, vous pouvez saisir [MÉDIATEUR DE LA CONSOMMATION À DÉSIGNER]. [À COMPLÉTER ET FAIRE VALIDER PAR UN JURISTE]</p></section><section id="s8" style="padding:20px 0;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 8px;font:700 20px 'Space Grotesk',sans-serif">9. Droit applicable</h2><p style="margin:0;line-height:1.7;color:#2B4A6B">[DROIT APPLICABLE ET TRIBUNAUX COMPÉTENTS]. [À COMPLÉTER ET FAIRE VALIDER PAR UN JURISTE]</p></section>
+<section style="padding:20px 0;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 10px;font:700 20px 'Space Grotesk',sans-serif">Historique des versions</h2><table style="border-collapse:collapse;width:100%;font-size:14px"><thead><tr style="background:#F5F8FB"><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #D5DEE8">Version</th><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #D5DEE8">En vigueur depuis</th><th style="padding:10px 12px;text-align:left;border-bottom:1px solid #D5DEE8">Changements</th></tr></thead><tbody><tr><td style="padding:10px 12px;border-bottom:1px solid #D5DEE8"><strong>1.0</strong> (actuelle)</td><td style="padding:10px 12px;border-bottom:1px solid #D5DEE8">[DATE D'ENTRÉE EN VIGUEUR]</td><td style="padding:10px 12px;border-bottom:1px solid #D5DEE8">Première version.</td></tr></tbody></table><p style="margin:12px 0 0;font-size:14px;color:#4A5D73">Chaque nouvelle version est datée et conservée. À chaque changement important, les clients sont informés et leur acceptation est redemandée.</p></section>
+<div style="padding-top:12px;font-size:14px">À lire aussi : <a href="privacy.html">Politique de confidentialité</a> · <a href="legal.html">Mentions légales</a></div>
+</div></main></div>
+<footer style="background:#0F1F33;color:#BFD6EE;font:14px Inter,sans-serif"><div style="max-width:1200px;margin:0 auto;padding:20px 24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center"><span>© [MARQUE]</span><nav aria-label="Informations légales" style="display:flex;flex-wrap:wrap;gap:0 20px"><a href="terms.html" style="color:#fff;padding:12px 0">Conditions générales de vente</a><a href="privacy.html" style="color:#fff;padding:12px 0">Politique de confidentialité</a><a href="legal.html" style="color:#fff;padding:12px 0">Mentions légales</a></nav></div></footer>
+</div>
+<script src="dc-lite.js"></script>
+<script src="i18n-extra.js"></script>
+<script src="i18n.js"></script>
+<script src="currency.js"></script>
+<script src="datepicker.js"></script>
+<script src="paxpicker.js"></script>
+<script src="forms.js"></script>
+<script>
+
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+
+</script>
+<script>
+DCLite.mount(document.querySelector('[data-dc-root]'), Component);
+window.DatePicker && DatePicker.init();
+window.PaxPicker && PaxPicker.init(); window.FormHelpers && FormHelpers.init(); window.Currency && Currency.init();
+I18N.init();
+
+</script>
+</body>
+</html>

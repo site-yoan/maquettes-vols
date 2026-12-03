@@ -65,17 +65,40 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 
 
 <div style="font-family:Inter,sans-serif;color:#0F1F33;background:#F5F8FB"><header style="background:#fff;border-bottom:1px solid #D5DEE8"><div class="co-in" style="max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px"><a href="home.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F1F33;font:700 20px 'Space Grotesk',sans-serif;min-height:44px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0B3C75"/><path d="M7 8l14 6-14 6 2.5-6z" fill="#fff"/></svg>[MARQUE]</a><button type="button" class="ghost" style="order:2;min-height:36px;padding:0 10px;border:1px solid #D5DEE8;background:#fff;border-radius:8px;font:inherit;color:#0F1F33">FR · EN</button><ol class="co-steps" style="order:3;display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding:0;list-style:none;font-size:14px;font-weight:500;color:#4A5D73"><li style="">1 · Vol</li><li style="">2 · Passagers</li><li style="">3 · Récapitulatif</li><li style="color:#0B3C75;font-weight:700" aria-current="step">4 · Paiement</li></ol></div></header>
-<div class="pg" style="max-width:1200px;margin:0 auto;padding:16px 24px 0"><a href="recap.html" style="font-size:14px;padding:6px 0">← Revenir au récapitulatif</a></div>
+<div class="pg" style="max-width:1200px;margin:0 auto;padding:16px 24px 0"><sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}"><a href="recap.html" style="font-size:14px;padding:6px 0">← Revenir au récapitulatif</a></sc-if></div>
 <div class="pg" style="max-width:1200px;margin:0 auto;padding:12px 24px 24px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
 <main style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:12px">
 <div style="background:#fff;border:1px solid #D5DEE8;border-radius:12px;overflow:hidden">
-<section style="padding:24px 28px;display:flex;flex-direction:column;gap:14px"><h1 style="margin:0;font:700 24px 'Space Grotesk',sans-serif">Paiement</h1>
-<div style="background:#E3EEF9;border:2px solid #0B3C75;border-radius:10px;padding:16px"><div style="font-weight:700;margin-bottom:6px">Montant débité : {{ grandDec }} EUR</div><div style="font-size:15px;line-height:1.5;color:#2B4A6B">Vous serez débité de <strong>{{ grandDec }} €</strong>, la devise de l'offre. Votre banque peut appliquer ses propres frais.</div></div></section>
-<section style="padding:24px 28px;border-top:1px solid #D5DEE8;display:flex;flex-direction:column;gap:10px"><div style="font-size:14px;font-weight:600;color:#4A5D73">Champs de carte hébergés par [PRESTATAIRE DE PAIEMENT À CHOISIR]</div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;font-weight:600;color:#4A5D73">Numéro de carte</div><div style="height:48px;border:1px solid #9FB0C2;border-radius:8px;background:#F5F8FB"></div></div><div style="display:flex;gap:12px"><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;font-weight:600;color:#4A5D73">Expiration</div><div style="height:48px;border:1px solid #9FB0C2;border-radius:8px;background:#F5F8FB"></div></div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;font-weight:600;color:#4A5D73">Code de sécurité</div><div style="height:48px;border:1px solid #9FB0C2;border-radius:8px;background:#F5F8FB"></div></div></div></section>
+
+<sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}"><div>
+<section style="padding:24px 28px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px"><h1 style="margin:0;font:700 24px 'Space Grotesk',sans-serif">Paiement</h1>
+<span role="timer" style="font-size:14px;font-weight:600;color:{{ timerColor }}">{{ timerStr }}</span></div>
+<sc-if value="{{ showDeclined }}" hint-placeholder-val="{{ false }}"><div role="status" style="background:#FDECEA;border:2px solid #C62828;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px"><strong style="color:#C62828;font-size:16px">{{ declTitle }}</strong><div style="font-size:15px;line-height:1.55;color:#0F1F33">{{ declBody }}<br><span style="color:#4A5D73;font-size:14px">{{ attemptStr }}</span></div></div></sc-if>
+<div style="background:#E3EEF9;border:2px solid #0B3C75;border-radius:10px;padding:16px"><div style="font-weight:700;margin-bottom:6px">Montant débité : {{ grandDec }} EUR</div><div style="font-size:15px;line-height:1.5;color:#2B4A6B">Vous serez débité de <strong>{{ grandDec }} €</strong>, la devise de l'offre. Votre banque peut appliquer ses propres frais ou vous demander une confirmation (3-D Secure).</div></div></section>
+<section style="padding:24px 28px;border-top:1px solid #D5DEE8;display:flex;flex-direction:column;gap:10px"><div style="font-size:14px;font-weight:600;color:#4A5D73">Champs de carte hébergés par [PRESTATAIRE DE PAIEMENT À CHOISIR]</div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;font-weight:600;color:#4A5D73">Numéro de carte</div><div style="height:48px;border:1px solid #9FB0C2;border-radius:8px;background:#F5F8FB"></div></div><div style="display:flex;gap:12px"><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;font-weight:600;color:#4A5D73">Expiration</div><div style="height:48px;border:1px solid #9FB0C2;border-radius:8px;background:#F5F8FB"></div></div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;font-weight:600;color:#4A5D73">Code de sécurité</div><div style="height:48px;border:1px solid #9FB0C2;border-radius:8px;background:#F5F8FB"></div></div></div>
+<div style="font-size:13px;color:#4A5D73;line-height:1.5">Vos données de carte sont saisies dans un cadre sécurisé du prestataire. [MARQUE] ne les voit ni ne les enregistre.</div></section>
 <section style="padding:24px 28px;border-top:1px solid #D5DEE8;display:flex;flex-direction:column;gap:12px">
 <sc-if value="{{ needAccept }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;font-weight:600;color:#C62828">✕ Les conditions n'ont pas encore été acceptées. <a href="recap.html" style="color:#C62828">Retourner au récapitulatif</a></div></sc-if>
-<sc-if value="{{ paid }}" hint-placeholder-val="{{ false }}"><div style="background:#E3EEF9;border:2px solid #0B3C75;border-radius:10px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><div><strong>Paiement reçu.</strong><div style="font-size:14px;color:#2B4A6B">Nous émettons vos billets, vous les recevrez par e-mail.</div></div><a href="billet.html" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#F28C28;color:#0F1F33;text-decoration:none;font-weight:700;font-size:16px;" class="btn">Voir mon billet</a></div></sc-if>
-<sc-if value="{{ notPaid }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{ onPay }}" disabled="{{ blocked }}" aria-busy="{{ blockedStr }}" style="position:relative;overflow:hidden;min-height:56px;width:100%;border:0;border-radius:10px;background:#F28C28;color:#0F1F33;font:700 17px Inter,sans-serif;cursor:pointer;"><sc-if value="{{ paying }}" hint-placeholder-val="{{ false }}"><span class="bar" aria-hidden="true"><i></i></span></sc-if><span style="position:relative">{{ payLabel }}</span></button></sc-if></section>
+<button type="button" class="btn" onClick="{{ onPay }}" disabled="{{ blocked }}" aria-busy="{{ blockedStr }}" style="position:relative;overflow:hidden;min-height:56px;width:100%;border:0;border-radius:10px;background:#F28C28;color:#0F1F33;font:700 17px Inter,sans-serif;cursor:pointer;"><sc-if value="{{ paying }}" hint-placeholder-val="{{ false }}"><span class="bar" aria-hidden="true"><i></i></span></sc-if><span style="position:relative">{{ payLabel }}</span></button>
+<div style="font-size:13px;color:#4A5D73;text-align:center">Paiement sécurisé. Si la compagnie ne confirme pas votre billet, vous êtes remboursé automatiquement.</div></section>
+<section style="padding:16px 28px;border-top:1px dashed #9FB0C2;background:#FAFCFE;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center"><div style="flex:1 1 260px"><div style="font-size:13px;font-weight:700;color:#4A5D73">MAQUETTE · choisir le scénario à tester</div><div style="font-size:12px;color:#4A5D73;line-height:1.5">Ce bloc n'existe pas dans le produit final.</div></div>
+<select aria-label="Scénario de test" value="{{ scn }}" onChange="{{ onScn }}" style="flex:1 1 280px;min-height:44px;box-sizing:border-box;border:1px solid #9FB0C2;border-radius:8px;padding:0 12px;font:500 15px Inter,sans-serif;color:#0F1F33;background:#fff"><option value="ok">Paiement accepté</option><option value="3ds">Vérification 3-D Secure demandée</option><option value="decline">Carte refusée par la banque</option><option value="supplier">Paiement pris, puis échec de la compagnie</option><option value="expire">Session expirée</option></select></section>
+</div></sc-if>
+
+<sc-if value="{{ showConfirm }}" hint-placeholder-val="{{ false }}"><section style="padding:40px 28px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center"><div class="sk" style="width:56px;height:56px;border-radius:50%"></div><h1 style="margin:0;font:700 24px 'Space Grotesk',sans-serif">Paiement accepté</h1><p role="status" aria-live="polite" style="margin:0;max-width:440px;line-height:1.6;color:#2B4A6B">Nous demandons la confirmation de votre billet à la compagnie. Ne fermez pas cette page, cela prend quelques secondes.</p></section></sc-if>
+
+<sc-if value="{{ showPaid }}" hint-placeholder-val="{{ false }}"><section style="padding:28px;display:flex;flex-direction:column;gap:14px"><h1 style="margin:0;font:700 24px 'Space Grotesk',sans-serif">Paiement reçu, billets confirmés</h1>
+<div role="status" style="background:#E1F3E8;border:2px solid #17703F;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px"><strong style="color:#17703F;font-size:16px">Votre réservation est confirmée.</strong><div style="font-size:15px;line-height:1.55;color:#0F1F33">Référence : <strong>MR-4K7Q2D</strong>. Nous émettons vos billets, vous les recevrez par e-mail. Gardez cette référence : elle sert, avec votre nom, à retrouver votre billet.</div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px"><a href="billet.html" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#F28C28;color:#0F1F33;text-decoration:none;font-weight:700;font-size:16px;" class="btn">Voir mon billet</a></div></div></section></sc-if>
+
+<sc-if value="{{ showSupplier }}" hint-placeholder-val="{{ false }}"><section style="padding:28px;display:flex;flex-direction:column;gap:14px"><h1 style="margin:0;font:700 24px 'Space Grotesk',sans-serif">Nous n'avons pas pu émettre votre billet</h1>
+<div role="status" style="background:#FDECEA;border:2px solid #C62828;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px"><strong style="color:#C62828;font-size:16px">La compagnie n'a pas confirmé votre réservation.</strong><div style="font-size:15px;line-height:1.55;color:#0F1F33">Vous n'avez pas de billet et vous ne serez pas facturé : votre paiement de <strong>{{ grandDec }} €</strong> a été annulé et remboursé automatiquement. Selon votre banque, le montant réapparaît sous 5 à 10 jours ouvrés. Référence du dossier : <strong>MR-4K7Q2D-X</strong>.</div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px"><a href="home.html" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#F28C28;color:#0F1F33;text-decoration:none;font-weight:700;font-size:16px;" class="btn">Rechercher un autre vol</a><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">Contacter un conseiller</a></div></div></section></sc-if>
+
+<sc-if value="{{ showExpired }}" hint-placeholder-val="{{ false }}"><section style="padding:28px;display:flex;flex-direction:column;gap:14px"><h1 style="margin:0;font:700 24px 'Space Grotesk',sans-serif">Votre session de paiement a expiré</h1>
+<div role="status" style="background:#FDEBD3;border:2px solid #8A5300;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px"><strong style="color:#8A5300;font-size:16px">Aucun montant n'a été débité.</strong><div style="font-size:15px;line-height:1.55;color:#0F1F33">Pour votre sécurité, une session de paiement dure 15 minutes. Le prix et les places doivent être revérifiés auprès de la compagnie avant de continuer. Vos informations de passagers sont conservées.</div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px"><button type="button" class="btn" onClick="{{ onRestart }}" style="min-height:48px;box-sizing:border-box;padding:0 22px;border:0;border-radius:8px;background:#F28C28;color:#0F1F33;font:700 15px Inter,sans-serif;">Relancer la recherche</button><a href="recap.html" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">Revoir le récapitulatif</a></div></div></section></sc-if>
+
+<sc-if value="{{ showLocked }}" hint-placeholder-val="{{ false }}"><section style="padding:28px;display:flex;flex-direction:column;gap:14px"><h1 style="margin:0;font:700 24px 'Space Grotesk',sans-serif">Paiement suspendu</h1>
+<div role="status" style="background:#FDECEA;border:2px solid #C62828;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px"><strong style="color:#C62828;font-size:16px">Trop de tentatives de paiement.</strong><div style="font-size:15px;line-height:1.55;color:#0F1F33">Pour protéger votre carte, nous suspendons le paiement pendant 15 minutes. Aucun montant n'a été débité. Vous pouvez essayer avec une autre carte plus tard, ou nous contacter.</div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px"><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#F28C28;color:#0F1F33;text-decoration:none;font-weight:700;font-size:16px;" class="btn">Contacter un conseiller</a><a href="recap.html" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">Revoir le récapitulatif</a></div></div></section></sc-if>
+
 </div></main>
 <aside aria-label="Récapitulatif" style="flex:0 1 360px;min-width:0;max-width:100%;background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;position:sticky;top:16px">
 <div style="font:700 20px 'Space Grotesk',sans-serif">{{ routeShort }}</div>
@@ -84,11 +107,23 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 <hr style="border:0;border-top:1px solid #D5DEE8;width:100%;margin:2px 0"><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>Billets · {{ paxLabel }}</span><span>{{ tkStr }}</span></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>Taxes et surcharges</span><span>{{ txStr }}</span></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>Frais de service</span><span>{{ feStr }}</span></div>
 <sc-if value="{{ hasIns }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>Assurance voyage · {{ insName }}</span><span>{{ insStr }}</span></div></sc-if>
 <hr style="border:0;border-top:1px solid #D5DEE8;width:100%;margin:2px 0"><div style="display:flex;justify-content:space-between;align-items:baseline"><strong>Total à régler</strong><span style="font:700 26px 'Space Grotesk',sans-serif;color:#B85C00">{{ grandStr }}</span></div></aside>
-</div></div>
+</div>
 
+<sc-if value="{{ show3ds }}" hint-placeholder-val="{{ false }}"><div style="position:fixed;inset:0;z-index:60;background:rgba(15,31,51,.62);display:flex;align-items:center;justify-content:center;padding:16px">
+<div role="dialog" aria-modal="true" aria-labelledby="tdsT" style="width:100%;max-width:420px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)">
+<div style="background:#1F2F44;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center"><strong>Banque de démonstration</strong><span style="font-size:12px;color:#BFD6EE">Paiement sécurisé 3-D Secure</span></div>
+<div style="padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px"><h2 id="tdsT" style="margin:0;font:700 20px 'Space Grotesk',sans-serif">Confirmez ce paiement</h2>
+<div style="font-size:15px;line-height:1.6">Marchand : [MARQUE]<br>Montant : <strong>{{ grandDec }} EUR</strong><br>Carte : •••• 4242</div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="tdsCode" style="font-size:13px;font-weight:600;color:{{ tdsLab }}">Code reçu par SMS au ••• •• 12 34</label><input id="tdsCode" type="text" inputmode="numeric" autocomplete="one-time-code" value="{{ tdsValue }}" onChange="{{ onTds }}" aria-describedby="tdsM" aria-invalid="{{ tdsInvalid }}" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ tdsBorder }};background:{{ tdsBg }};border-radius:8px;padding:0 12px;font:500 18px Inter,sans-serif;letter-spacing:.2em"><div id="tdsM" aria-live="polite" style="min-height:18px;font-size:13px;font-weight:600;color:{{ tdsColor }}">{{ tdsMsg }}</div></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="nb" onClick="{{ onTdsOk }}" disabled="{{ tdsBusy }}" style="flex:1 1 140px;min-height:48px;border:0;border-radius:8px;background:#0B3C75;color:#fff;font:600 16px Inter,sans-serif">{{ tdsLabel }}</button><button type="button" class="ghost" onClick="{{ onTdsCancel }}" style="flex:1 1 140px;min-height:48px;border:1px solid #9FB0C2;border-radius:8px;background:#fff;color:#0F1F33;font:600 16px Inter,sans-serif">Annuler</button></div>
+<div style="font-size:12px;color:#4A5D73;border-top:1px dashed #9FB0C2;padding-top:10px">MAQUETTE · code de test : <code style="font-weight:700">123456</code></div></div></div></div></sc-if>
+</div>
+<footer style="background:#0F1F33;color:#BFD6EE;font:14px Inter,sans-serif"><div style="max-width:1200px;margin:0 auto;padding:20px 24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center"><span>© [MARQUE]</span><nav aria-label="Informations légales" style="display:flex;flex-wrap:wrap;gap:0 20px"><a href="terms.html" style="color:#fff;padding:12px 0">Conditions générales de vente</a><a href="privacy.html" style="color:#fff;padding:12px 0">Politique de confidentialité</a><a href="legal.html" style="color:#fff;padding:12px 0">Mentions légales</a></nav></div></footer>
 </div>
 <script src="dc-lite.js"></script>
+<script src="i18n-extra.js"></script>
 <script src="i18n.js"></script>
+<script src="currency.js"></script>
 <script src="datepicker.js"></script>
 <script src="paxpicker.js"></script>
 <script src="forms.js"></script>
@@ -156,8 +191,8 @@ fares() {
 paxOut() {
   const f = this.fares(), p = f.p, o = {};
   const pr = (x) => p.a * x + p.c * Math.round(x * 0.75) + p.i * Math.round(x * 0.1);
-  let name = '';
-  try { name = window.localStorage.getItem('p1name') || ''; } catch (e) {}
+  let name = '', names = {};
+  try { name = window.localStorage.getItem('p1name') || ''; names = JSON.parse(window.localStorage.getItem('pnames') || '{}') || {}; } catch (e) {}
   Object.assign(o, { paxLabel: p.label, paxLine: p.line, cabinLabel: p.cabin, tkStr: this.money(f.tk), txStr: this.money(f.tx), feStr: this.money(f.fe), subStr: this.money(f.sub),
     insStr: this.money(f.it), grandStr: this.money(f.grand), grandDec: this.fmt(f.grand) + ',00', hasIns: f.ins !== 'none', noIns: f.ins === 'none',
     insName: f.ins === 'plus' ? 'Complète' : f.ins === 'ess' ? 'Essentielle' : '', travelers: p.n, payLabelStatic: 'Payer ' + this.money(f.grand),
@@ -170,7 +205,7 @@ paxOut() {
     o['pRow' + k] = k <= p.n;
     o['pLabel' + k] = 'Passager ' + k + ' · ' + (kinds[k - 1] || 'Adulte');
     o['pBtn' + k] = 'Ajouter le passager ' + k;
-    o['pName' + k] = k === 1 && name ? name : '[PRÉNOM NOM]';
+    o['pName' + k] = k === 1 && name ? name : (names[k] || '[PRÉNOM NOM]');
   }
   return o;
 }
@@ -181,17 +216,72 @@ destOut() {
 }
 
 accepted() { try { return window.localStorage.getItem('accepted') === '1'; } catch (e) { return false; } }
+left() {
+  let t0 = this._t0;
+  if (!t0) { try { t0 = +window.sessionStorage.getItem('payStart') || 0; } catch (e) {} if (!t0) { t0 = Date.now(); try { window.sessionStorage.setItem('payStart', String(t0)); } catch (e) {} } this._t0 = t0; }
+  return Math.max(0, 900 - Math.floor((Date.now() - t0) / 1000));
+}
+tick() {
+  const s = this.state || {}, ph = s.phase || 'form', l = this.left();
+  if (l <= 0 && (ph === 'form' || ph === 'declined')) { this.setState({ phase: 'expired', left: 0 }); return; }
+  if (l !== s.left) this.setState({ left: l });
+}
+capture() {
+  this.setState({ phase: 'confirming', paying: false });
+  setTimeout(() => {
+    if ((this.state || {}).scn === 'supplier') { try { window.localStorage.setItem('refunded', '1'); } catch (e) {} this.setState({ phase: 'supplier' }); return; }
+    try { window.localStorage.setItem('paid', '1'); window.localStorage.setItem('bookingRef', 'MR-4K7Q2D'); window.sessionStorage.setItem('ticketOK', '1'); } catch (e) {}
+    this.setState({ phase: 'paid' });
+  }, 2600);
+}
 renderVals() {
   const s = this.state || {}, out = this.destOut(), acc = this.accepted();
-  const paying = !!s.paying, paid = !!s.paid;
-  out.paying = paying; out.needAccept = !acc && !paid; out.paid = paid; out.notPaid = !paid;
-  out.blocked = paying || !acc; out.blockedStr = paying ? 'true' : 'false';
-  out.payLabel = paying ? 'Paiement en cours…' : 'Payer ' + out.grandStr;
+  if (!this._tm) { this._tm = setInterval(() => this.tick(), 1000); }
+  const ph = s.phase || 'form', paying = !!s.paying, scn = s.scn || 'ok', att = s.attempts || 0, left = this.left();
+  out.showForm = ph === 'form' || ph === 'declined'; out.showDeclined = ph === 'declined';
+  out.show3ds = ph === '3ds'; out.showConfirm = ph === 'confirming'; out.showPaid = ph === 'paid';
+  out.showSupplier = ph === 'supplier'; out.showExpired = ph === 'expired'; out.showLocked = ph === 'locked';
+  const mm = Math.floor(left / 60), ss = left % 60;
+  out.timerStr = 'Prix garanti encore ' + mm + ':' + (ss < 10 ? '0' : '') + ss;
+  out.timerColor = left < 120 ? '#C62828' : '#4A5D73';
+  const R = { bank: ['Votre banque a refusé le paiement.', "Aucun montant n'a été débité. Vérifiez les informations de la carte et votre plafond de paiement, ou utilisez une autre carte."],
+    auth: ["L'authentification de votre banque a échoué.", "Aucun montant n'a été débité. Réessayez ou utilisez une autre carte."],
+    cancel: ["Vous avez annulé l'authentification.", "Aucun montant n'a été débité. Vous pouvez réessayer quand vous voulez."] }[s.reason || 'bank'];
+  out.declTitle = R[0]; out.declBody = R[1];
+  out.attemptStr = 'Tentative ' + Math.min(att, 3) + ' sur 3. Au-delà, le paiement est suspendu 15 minutes pour protéger votre carte.';
+  out.paying = paying; out.needAccept = !acc && ph !== 'paid';
+  out.blocked = paying || !acc; out.blockedStr = out.blocked ? 'true' : 'false';
+  out.payLabel = paying ? 'Paiement en cours…' : (ph === 'declined' ? 'Réessayer le paiement de ' : 'Payer ') + out.grandStr;
+  out.scn = scn;
+  out.onScn = (e) => this.setState({ scn: e.target.value });
   out.onPay = () => {
-    if ((this.state && this.state.paying) || !this.accepted()) return;
+    const st = this.state || {};
+    if (st.paying || !this.accepted()) return;
+    if ((st.scn || 'ok') === 'expire' || this.left() <= 0) { this.setState({ phase: 'expired' }); return; }
     this.setState({ paying: true });
-    setTimeout(() => { try { window.localStorage.setItem('paid', '1'); } catch (e) {} this.setState({ paying: false, paid: true }); }, 2200);
+    setTimeout(() => {
+      const sc = (this.state || {}).scn || 'ok', a = ((this.state || {}).attempts || 0) + 1;
+      if (sc === 'decline') { this.setState({ paying: false, attempts: a, reason: 'bank', phase: a >= 3 ? 'locked' : 'declined' }); return; }
+      if (sc === '3ds') { this.setState({ paying: false, phase: '3ds', code: '', tries: 0, cerr: '' }); return; }
+      this.capture();
+    }, 1500);
   };
+  // 3-D Secure
+  const tries = s.tries || 0, code = s.code || '', cerr = !!s.cerr;
+  out.tdsValue = code; out.tdsBusy = !!s.tdsBusy; out.tdsLabel = s.tdsBusy ? 'Vérification…' : 'Valider';
+  out.tdsInvalid = cerr ? 'true' : 'false'; out.tdsBorder = cerr ? '#C62828' : '#9FB0C2'; out.tdsBg = cerr ? '#FDECEA' : '#fff';
+  out.tdsLab = cerr ? '#C62828' : '#4A5D73'; out.tdsColor = cerr ? '#C62828' : '#4A5D73';
+  out.tdsMsg = cerr ? '✕ Code incorrect. Il vous reste ' + (3 - tries) + ' essai' + (3 - tries > 1 ? 's' : '') + '.' : '';
+  out.onTds = (e) => this.setState({ code: e.target.value, cerr: false });
+  out.onTdsOk = () => {
+    const st = this.state || {}; if (st.tdsBusy) return;
+    if ((st.code || '').replace(/\D/g, '') === '123456') { this.setState({ tdsBusy: true }); setTimeout(() => { this.setState({ tdsBusy: false }); this.capture(); }, 900); return; }
+    const t = (st.tries || 0) + 1;
+    if (t >= 3) { const a = (st.attempts || 0) + 1; this.setState({ phase: a >= 3 ? 'locked' : 'declined', attempts: a, reason: 'auth', tries: 0, cerr: false }); return; }
+    this.setState({ tries: t, cerr: true });
+  };
+  out.onTdsCancel = () => this.setState({ phase: 'declined', reason: 'cancel', attempts: (s.attempts || 0) });
+  out.onRestart = () => { try { window.sessionStorage.removeItem('payStart'); } catch (e) {} window.location.href = 'results.html'; };
   return out;
 }
 }
@@ -200,7 +290,7 @@ renderVals() {
 <script>
 DCLite.mount(document.querySelector('[data-dc-root]'), Component);
 window.DatePicker && DatePicker.init();
-window.PaxPicker && PaxPicker.init(); window.FormHelpers && FormHelpers.init();
+window.PaxPicker && PaxPicker.init(); window.FormHelpers && FormHelpers.init(); window.Currency && Currency.init();
 I18N.init();
 
 </script>

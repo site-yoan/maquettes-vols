@@ -74,8 +74,19 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 <a href="billet.html" class="hdr-bill" style="color:#0F1F33;text-decoration:none;padding:12px 4px">Mes billets</a>
 <a href="login.html" class="nb" style="color:#fff;background:#0B3C75;text-decoration:none;padding:12px 18px;border-radius:8px">Se connecter</a>
 </div></div></header>
-<div style="max-width:1200px;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:20px">
-<section style="background:#E3EEF9;border-radius:12px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between"><div><h1 style="margin:0 0 4px;font:700 28px 'Space Grotesk',sans-serif">Billets émis</h1><div style="font-size:15px;color:#2B4A6B">Confirmation envoyée par e-mail. Référence de réservation : [RÉFÉRENCE]</div></div><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#F28C28;color:#0F1F33;text-decoration:none;font-weight:700;font-size:16px;" class="btn">Télécharger les billets (PDF)</a></section>
+<sc-if value="{{ gated }}" hint-placeholder-val="{{ true }}"><div style="max-width:520px;margin:32px auto;padding:0 24px"><div style="background:#fff;border:1px solid #D5DEE8;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:14px;box-shadow:0 8px 24px rgba(15,31,51,.08)">
+<h1 style="margin:0;font:700 26px 'Space Grotesk',sans-serif">Retrouver mon billet</h1>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#4A5D73">Pour protéger vos informations, saisissez la référence et le nom d'un passager, tels qu'ils figurent dans votre e-mail de confirmation.</p>
+<sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}"><div role="status" style="background:#FDECEA;border:2px solid #C62828;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px"><strong style="color:#C62828;font-size:16px">Trop de tentatives.</strong><div style="font-size:15px;line-height:1.55;color:#0F1F33">Pour votre sécurité, l'accès est suspendu 15 minutes. Vous pouvez aussi ouvrir le lien reçu dans votre e-mail de confirmation.</div></div></sc-if>
+<sc-if value="{{ notLocked }}" hint-placeholder-val="{{ true }}"><form style="display:flex;flex-direction:column;gap:4px" onSubmit="{{ onGate }}"><div style="display:flex;flex-direction:column;gap:6px"><label for="gRef" style="font-size:13px;font-weight:600;color:{{ gRefLab }}">Référence de réservation</label><input id="gRef" type="text" value="{{ gRefValue }}" onChange="{{ onGRef }}" autocomplete="off" aria-describedby="gRefm" aria-invalid="{{ gRefInvalid }}" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ gRefBorder }};background:{{ gRefBg }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><div id="gRefm" aria-live="polite" style="min-height:18px;font-size:13px;font-weight:600;color:{{ gRefColor }}">{{ gRefMsg }}</div></div><div style="display:flex;flex-direction:column;gap:6px"><label for="gName" style="font-size:13px;font-weight:600;color:{{ gNameLab }}">Nom de famille du passager</label><input id="gName" type="text" value="{{ gNameValue }}" onChange="{{ onGName }}" autocomplete="off" aria-describedby="gNamem" aria-invalid="{{ gNameInvalid }}" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ gNameBorder }};background:{{ gNameBg }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><div id="gNamem" aria-live="polite" style="min-height:18px;font-size:13px;font-weight:600;color:{{ gNameColor }}">{{ gNameMsg }}</div></div>
+<p aria-live="polite" style="margin:0;min-height:20px;font-size:14px;font-weight:600;color:#C62828">{{ gateMsg }}</p><button type="button" class="btn" onClick="{{ onGate }}" disabled="{{ gBusy }}" aria-busy="{{ gBusyStr }}" style="position:relative;overflow:hidden;min-height:56px;width:100%;border:0;border-radius:10px;background:#F28C28;color:#0F1F33;font:700 17px Inter,sans-serif;cursor:pointer;"><sc-if value="{{ gBusy }}" hint-placeholder-val="{{ false }}"><span class="bar" aria-hidden="true"><i></i></span></sc-if><span style="position:relative">{{ gateLabel }}</span></button></form></sc-if>
+<div style="font-size:14px;color:#4A5D73;text-align:center">Vous avez un compte ? <a href="login.html">Connectez-vous</a> pour voir tous vos billets.</div>
+<div style="background:#FAFCFE;border:1px dashed #9FB0C2;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.6;color:#4A5D73"><strong>MAQUETTE · accès de démonstration</strong><br>Référence : <code style="font-weight:700">MR-4K7Q2D</code><br>Nom : <code style="font-weight:700">{{ demoName }}</code><br><button type="button" class="lnk" onClick="{{ fillGate }}" style="margin-top:6px;color:#0B3C75">Remplir les champs pour moi</button></div>
+</div></div></sc-if>
+<sc-if value="{{ unlocked }}" hint-placeholder-val="{{ false }}"><div style="max-width:1200px;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:20px">
+<sc-if value="{{ reqSent }}" hint-placeholder-val="{{ false }}"><div role="status" style="background:#FDEBD3;border:2px solid #8A5300;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px"><strong style="color:#8A5300;font-size:16px">Demande d'annulation envoyée (réf. ANN-20417).</strong><div style="font-size:15px;line-height:1.55;color:#0F1F33">Notre équipe vous répond par e-mail sous 48 heures ouvrées. Votre billet reste valable tant que la demande n'est pas acceptée, et aucun remboursement n'est versé avant validation.</div><div><button type="button" class="lnk" onClick="{{ onWithdraw }}" style="color:#0B3C75">Retirer ma demande</button></div></div></sc-if>
+<section style="background:#E3EEF9;border-radius:12px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between"><div><h1 style="margin:0 0 4px;font:700 28px 'Space Grotesk',sans-serif">Billets émis</h1><div style="font-size:15px;color:#2B4A6B">Confirmation envoyée par e-mail. Référence de réservation : <strong>MR-4K7Q2D</strong></div></div><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#F28C28;color:#0F1F33;text-decoration:none;font-weight:700;font-size:16px;" class="btn">Télécharger les billets (PDF)</a></section>
+<div id="curNote" style="display:none;font-size:13px;color:#4A5D73"></div>
 <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
 <main style="flex:1 1 560px;min-width:0;background:#fff;border:1px solid #D5DEE8;border-radius:12px;overflow:hidden">
 <section style="padding:24px 28px;display:flex;flex-direction:column;gap:18px"><div style="font:700 20px 'Space Grotesk',sans-serif">Air Lagon · {{ routeRound }}</div><div><div style="font-size:13px;font-weight:700;color:#B85C00;margin-bottom:8px">ALLER · {{ depLongY }}</div><div style="display:flex;align-items:center;gap:14px"><div style="min-width:64px"><div style="font:700 22px 'Space Grotesk',sans-serif">22:05</div><div style="font-size:13px;color:#4A5D73">{{ fromCode }}</div></div>
@@ -88,14 +99,23 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 <section style="padding:24px 28px;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 4px;font:700 20px 'Space Grotesk',sans-serif">Passagers</h2><sc-if value="{{ pRow1 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>{{ pLabel1 }}</strong> · {{ pName1 }}</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></sc-if><sc-if value="{{ pRow2 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>{{ pLabel2 }}</strong> · {{ pName2 }}</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></sc-if><sc-if value="{{ pRow3 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>{{ pLabel3 }}</strong> · {{ pName3 }}</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></sc-if><sc-if value="{{ pRow4 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>{{ pLabel4 }}</strong> · {{ pName4 }}</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></sc-if><sc-if value="{{ pRow5 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>{{ pLabel5 }}</strong> · {{ pName5 }}</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></sc-if><sc-if value="{{ pRow6 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>{{ pLabel6 }}</strong> · {{ pName6 }}</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></sc-if><sc-if value="{{ pRow7 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>{{ pLabel7 }}</strong> · {{ pName7 }}</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></sc-if><sc-if value="{{ pRow8 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>{{ pLabel8 }}</strong> · {{ pName8 }}</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></sc-if><sc-if value="{{ pRow9 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid #D5DEE8;font-size:15px"><span><strong>{{ pLabel9 }}</strong> · {{ pName9 }}</span><span style="color:#4A5D73">N° de billet [N° BILLET]</span></div></sc-if></section>
 <sc-if value="{{ hasIns }}" hint-placeholder-val="{{ false }}"><section style="padding:24px 28px;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 4px;font:700 20px 'Space Grotesk',sans-serif">Assurance voyage · {{ insName }}</h2><p style="margin:0;line-height:1.6;color:#2B4A6B">Contrat n° [N° DE CONTRAT]. Document d'information et conditions : [DOCUMENT D'INFORMATION À FOURNIR].</p></section></sc-if>
 <section style="padding:24px 28px;border-top:1px solid #D5DEE8"><h2 style="margin:0 0 4px;font:700 20px 'Space Grotesk',sans-serif">Conditions de votre tarif</h2><p style="margin:0 0 16px;line-height:1.6;color:#2B4A6B">Modification : [CONDITIONS DU TARIF]. Annulation : [CONDITIONS DU TARIF]. Ces règles sont celles affichées au moment de votre achat.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">Modifier mon vol</a><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">Demander une annulation</a><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">Ajouter au calendrier</a></div></section></main>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">Modifier mon vol</a><sc-if value="{{ canCancel }}" hint-placeholder-val="{{ true }}"><button type="button" class="ghost" onClick="{{ onCOpen }}" style="min-height:48px;box-sizing:border-box;padding:0 20px;border:1px solid #0B3C75;border-radius:8px;background:#fff;color:#0B3C75;font:600 15px Inter,sans-serif;min-height:48px;padding:0 22px">Demander une annulation</button></sc-if><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;" class="btn2">Ajouter au calendrier</a></div><sc-if value="{{ cancelOpen }}" hint-placeholder-val="{{ false }}"><div role="region" aria-label="Demande d'annulation" style="margin-top:16px;border:2px solid #0B3C75;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;background:#FAFCFE">
+<h3 style="margin:0;font:700 18px 'Space Grotesk',sans-serif">Demande d'annulation</h3>
+<p style="margin:0;font-size:14px;line-height:1.6;color:#4A5D73">Estimation d'après les conditions du tarif ([CONDITIONS DU TARIF], valeurs fictives). Le montant définitif est confirmé par notre équipe.</p>
+<div style="font-size:14px;line-height:1.8;border:1px solid #D5DEE8;border-radius:10px;padding:12px 14px;background:#fff"><div style="display:flex;justify-content:space-between"><span>Montant payé</span><span>{{ cPaid }}</span></div><div style="display:flex;justify-content:space-between"><span>Frais de service (non remboursables)</span><span>− {{ cFee }}</span></div><div style="display:flex;justify-content:space-between"><span>Pénalité de la compagnie</span><span>− {{ cPen }}</span></div><sc-if value="{{ hasIns }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between"><span>Assurance voyage (non remboursable)</span><span>− {{ cIns }}</span></div></sc-if><div style="display:flex;justify-content:space-between;font-weight:700;border-top:1px solid #D5DEE8;margin-top:6px;padding-top:6px"><span>Remboursement estimé</span><span>{{ cRefund }}</span></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="cReason" style="font-size:13px;font-weight:600;color:{{ cReasonLab }}">Motif de la demande</label><select id="cReason" value="{{ cReasonValue }}" onChange="{{ onCReason }}" aria-describedby="cReasonM" aria-invalid="{{ cReasonInvalid }}" style="min-height:48px;box-sizing:border-box;width:100%;border:2px solid {{ cReasonBorder }};background:{{ cReasonBg }};border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"><option value="">Choisir un motif</option><option value="plans">Changement de plans</option><option value="health">Raison médicale</option><option value="error">Erreur de réservation</option><option value="airline">Vol modifié ou annulé par la compagnie</option><option value="other">Autre</option></select><div id="cReasonM" aria-live="polite" style="min-height:18px;font-size:13px;font-weight:600;color:#C62828">{{ cReasonMsg }}</div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="cNote" style="font-size:13px;font-weight:600;color:#4A5D73">Précisions (obligatoires si « Autre »)</label><textarea id="cNote" rows="3" onChange="{{ onCNote }}" style="box-sizing:border-box;width:100%;border:1px solid #9FB0C2;border-radius:8px;padding:10px 12px;font:500 15px Inter,sans-serif;color:#0F1F33">{{ cNoteValue }}</textarea><div aria-live="polite" style="min-height:18px;font-size:13px;font-weight:600;color:#C62828">{{ cNoteMsg }}</div></div>
+<div><label style="display:flex;gap:10px;align-items:flex-start;min-height:44px;font-size:14px;line-height:1.5;padding:8px 10px;border-radius:8px;border:2px solid {{ cAckBorder }};background:{{ cAckBg }}"><input type="checkbox" checked="{{ cAckChk }}" onChange="{{ onCAck }}" style="margin-top:3px;width:18px;height:18px;flex:none"><span>Je comprends que, si la demande est acceptée, l'annulation est définitive et que le remboursement est versé sur la carte utilisée pour le paiement.</span></label><div aria-live="polite" style="margin:2px 0 0 10px;min-height:18px;font-size:13px;font-weight:600;color:#C62828">{{ cAckMsg }}</div></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="btn" onClick="{{ onCSend }}" style="min-height:48px;padding:0 22px;border:0;border-radius:8px;background:#F28C28;color:#0F1F33;font:700 16px Inter,sans-serif">Envoyer ma demande</button><button type="button" class="ghost" onClick="{{ onCClose }}" style="min-height:48px;padding:0 20px;border:1px solid #9FB0C2;border-radius:8px;background:#fff;color:#0F1F33;font:600 15px Inter,sans-serif">Fermer sans envoyer</button></div></div></sc-if></section></main>
 <aside aria-label="Paiement" style="flex:0 1 340px;min-width:0;max-width:100%;background:#fff;border:1px solid #D5DEE8;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px"><h2 style="margin:0;font:700 20px 'Space Grotesk',sans-serif">Paiement</h2>
-<div style="display:flex;justify-content:space-between;font-size:15px"><span>Montant débité</span><strong>{{ grandDec }} EUR</strong></div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Statut</span><strong style="color:#0B3C75">Payé</strong></div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Date</span><span>[DATE DU PAIEMENT]</span></div>
-<hr style="border:0;border-top:1px solid #D5DEE8;width:100%;margin:2px 0"><div style="font-size:13px;color:#4A5D73;line-height:1.5">Besoin d'aide ? Un conseiller répond à vos questions. [CANAL ET HORAIRES À DÉFINIR]</div><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;margin-top:4px" class="btn2">Contacter un conseiller</a></aside></div></div></div>
-
+<div style="display:flex;justify-content:space-between;font-size:15px"><span>Montant débité</span><strong>{{ grandDec }} EUR</strong></div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Statut</span><strong style="color:{{ stColor }}">{{ stLabel }}</strong></div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Date</span><span>[DATE DU PAIEMENT]</span></div>
+<hr style="border:0;border-top:1px solid #D5DEE8;width:100%;margin:2px 0"><div style="font-size:13px;color:#4A5D73;line-height:1.5">Besoin d'aide ? Un conseiller répond à vos questions. [CANAL ET HORAIRES À DÉFINIR]</div><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#fff;border:1px solid #0B3C75;color:#0B3C75;text-decoration:none;font-weight:600;font-size:16px;margin-top:4px" class="btn2">Contacter un conseiller</a></aside></div></div></sc-if></div>
+<footer style="background:#0F1F33;color:#BFD6EE;font:14px Inter,sans-serif"><div style="max-width:1200px;margin:0 auto;padding:20px 24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center"><span>© [MARQUE]</span><nav aria-label="Informations légales" style="display:flex;flex-wrap:wrap;gap:0 20px"><a href="terms.html" style="color:#fff;padding:12px 0">Conditions générales de vente</a><a href="privacy.html" style="color:#fff;padding:12px 0">Politique de confidentialité</a><a href="legal.html" style="color:#fff;padding:12px 0">Mentions légales</a></nav></div></footer>
 </div>
 <script src="dc-lite.js"></script>
+<script src="i18n-extra.js"></script>
 <script src="i18n.js"></script>
+<script src="currency.js"></script>
 <script src="datepicker.js"></script>
 <script src="paxpicker.js"></script>
 <script src="forms.js"></script>
@@ -163,8 +183,8 @@ fares() {
 paxOut() {
   const f = this.fares(), p = f.p, o = {};
   const pr = (x) => p.a * x + p.c * Math.round(x * 0.75) + p.i * Math.round(x * 0.1);
-  let name = '';
-  try { name = window.localStorage.getItem('p1name') || ''; } catch (e) {}
+  let name = '', names = {};
+  try { name = window.localStorage.getItem('p1name') || ''; names = JSON.parse(window.localStorage.getItem('pnames') || '{}') || {}; } catch (e) {}
   Object.assign(o, { paxLabel: p.label, paxLine: p.line, cabinLabel: p.cabin, tkStr: this.money(f.tk), txStr: this.money(f.tx), feStr: this.money(f.fe), subStr: this.money(f.sub),
     insStr: this.money(f.it), grandStr: this.money(f.grand), grandDec: this.fmt(f.grand) + ',00', hasIns: f.ins !== 'none', noIns: f.ins === 'none',
     insName: f.ins === 'plus' ? 'Complète' : f.ins === 'ess' ? 'Essentielle' : '', travelers: p.n, payLabelStatic: 'Payer ' + this.money(f.grand),
@@ -177,7 +197,7 @@ paxOut() {
     o['pRow' + k] = k <= p.n;
     o['pLabel' + k] = 'Passager ' + k + ' · ' + (kinds[k - 1] || 'Adulte');
     o['pBtn' + k] = 'Ajouter le passager ' + k;
-    o['pName' + k] = k === 1 && name ? name : '[PRÉNOM NOM]';
+    o['pName' + k] = k === 1 && name ? name : (names[k] || '[PRÉNOM NOM]');
   }
   return o;
 }
@@ -186,8 +206,69 @@ destOut() {
   return Object.assign({}, d, this.paxOut(), { fromCity: F.c, fromCode: F.k, toCity: T.c, toCode: T.k, routeShort: F.c + ' → ' + T.c, routeRound: F.c + ' ⇄ ' + T.c,
     routeBar: F.c + ' (' + F.k + ') → ' + T.c + ' (' + T.k + ') · ' + d.rangeY + ' · ' + this.pax().line });
 }
+
+norm(t) { return (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[\s-]+/g, '').toUpperCase(); }
+ok() { try { return window.sessionStorage.getItem('ticketOK') === '1'; } catch (e) { return false; } }
+demoLast() { let n = ''; try { n = window.localStorage.getItem('p1name') || ''; } catch (e) {} const p = n.trim().split(/\s+/); return p.length > 1 ? p[p.length - 1] : 'Martin'; }
+cancelState() { try { return window.localStorage.getItem('cancelReq') === '1'; } catch (e) { return false; } }
+g(k) { return ((this.state && this.state.g) || {})[k] || ''; }
 renderVals() {
-return this.destOut();
+  const s = this.state || {}, out = this.destOut(), unlocked = this.ok() || !!s.unlocked;
+  out.gated = !unlocked; out.unlocked = unlocked;
+  // --- porte d'accès invité
+  const att = !!s.gatt, fails = s.fails || 0;
+  out.locked = fails >= 5; out.notLocked = fails < 5; out.demoName = this.demoLast();
+  [['gRef', 'Champ requis'], ['gName', 'Champ requis']].forEach((a) => {
+    const k = a[0], v = this.g(k), empty = v.trim() === '', err = att && empty;
+    out[k + 'Value'] = v; out[k + 'Msg'] = err ? '✕ ' + a[1] : '';
+    out[k + 'Border'] = err ? '#C62828' : '#9FB0C2'; out[k + 'Color'] = '#C62828'; out[k + 'Bg'] = err ? '#FDECEA' : '#fff';
+    out[k + 'Lab'] = err ? '#C62828' : '#4A5D73'; out[k + 'Invalid'] = err ? 'true' : 'false';
+    out['on' + k[0].toUpperCase() + k.slice(1)] = (e) => { const ng = Object.assign({}, (this.state && this.state.g) || {}); ng[k] = e.target.value; this.setState({ g: ng, gerr: false }); };
+  });
+  out.gBusy = !!s.gbusy; out.gBusyStr = s.gbusy ? 'true' : 'false'; out.gateLabel = s.gbusy ? 'Vérification…' : 'Afficher mon billet';
+  const miss = (this.g('gRef').trim() ? 0 : 1) + (this.g('gName').trim() ? 0 : 1);
+  out.gateMsg = att && miss ? 'Complétez ' + miss + ' champ' + (miss > 1 ? 's' : '') + ' pour continuer.' : (s.gerr ? "Nous ne trouvons pas de réservation avec ces informations. Vérifiez la référence et le nom tels qu'ils figurent dans votre e-mail de confirmation." : '');
+  out.fillGate = () => this.setState({ g: { gRef: 'MR-4K7Q2D', gName: this.demoLast() }, gatt: false, gerr: false });
+  out.onGate = (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    const st = this.state || {}; if (st.gbusy || (st.fails || 0) >= 5) return;
+    if (!this.g('gRef').trim() || !this.g('gName').trim()) { this.setState({ gatt: true }); return; }
+    this.setState({ gatt: true, gbusy: true });
+    setTimeout(() => {
+      if (this.norm(this.g('gRef')) === 'MR4K7Q2D' && this.norm(this.g('gName')) === this.norm(this.demoLast())) { try { window.sessionStorage.setItem('ticketOK', '1'); } catch (e2) {} this.setState({ gbusy: false, unlocked: true }); }
+      else this.setState({ gbusy: false, gerr: true, fails: ((this.state || {}).fails || 0) + 1 });
+    }, 900);
+  };
+  // --- statut + demande d'annulation
+  const req = s.req !== undefined ? s.req : this.cancelState(), f = this.fares(), p = f.p;
+  const pen = 80 * (p.a + p.c), refund = Math.max(0, f.sub - f.fe - pen);
+  out.reqSent = !!req; out.canCancel = !req; out.cancelOpen = !!s.copen && !req;
+  out.stLabel = req ? 'Annulation demandée' : 'Payé'; out.stColor = req ? '#8A5300' : '#0B3C75';
+  out.cPaid = this.money(f.grand); out.cFee = this.money(f.fe); out.cPen = this.money(pen); out.cIns = this.money(f.it); out.cRefund = this.money(refund);
+  const ca = !!s.catt, reason = s.creason || '', note = s.cnote || '', ack = !!s.cack;
+  const noteBad = reason === 'other' && note.trim().length < 10;
+  out.cReasonValue = reason; out.cReasonMsg = ca && !reason ? '✕ Choisissez un motif' : '';
+  const rb = ca && !reason;
+  out.cReasonBorder = rb ? '#C62828' : '#9FB0C2'; out.cReasonBg = rb ? '#FDECEA' : '#fff'; out.cReasonLab = rb ? '#C62828' : '#4A5D73'; out.cReasonInvalid = rb ? 'true' : 'false';
+  out.cNoteValue = note; out.cNoteMsg = ca && noteBad ? '✕ Décrivez votre situation en quelques mots (10 caractères minimum)' : '';
+  out.cAckBorder = ca && !ack ? '#C62828' : 'transparent'; out.cAckBg = ca && !ack ? '#FDECEA' : 'transparent'; out.cAckMsg = ca && !ack ? '✕ Cochez la case pour envoyer la demande' : '';
+  out.onCOpen = () => {
+    this.setState({ copen: true, catt: false, creason: '', cnote: '', cack: false });
+    setTimeout(() => { document.querySelectorAll('[aria-label="Demande d\'annulation"] input[type=checkbox]').forEach((c) => { c.checked = false; }); document.querySelectorAll('[aria-label="Demande d\'annulation"] textarea').forEach((c) => { c.value = ''; }); }, 0);
+  };
+  out.onCClose = () => this.setState({ copen: false, catt: false });
+  out.onCReason = (e) => this.setState({ creason: e.target.value });
+  out.onCNote = (e) => this.setState({ cnote: e.target.value });
+  out.onCAck = (e) => this.setState({ cack: !!e.target.checked });
+  out.cAckChk = ack ? 'true' : false;
+  out.onCSend = () => {
+    const st = this.state || {};
+    if (!st.creason || (st.creason === 'other' && (st.cnote || '').trim().length < 10) || !st.cack) { this.setState({ catt: true }); return; }
+    try { window.localStorage.setItem('cancelReq', '1'); } catch (e) {}
+    this.setState({ req: true, copen: false, catt: false });
+  };
+  out.onWithdraw = () => { try { window.localStorage.removeItem('cancelReq'); } catch (e) {} this.setState({ req: false, creason: '', cnote: '', cack: false }); };
+  return out;
 }
 }
 
@@ -195,7 +276,7 @@ return this.destOut();
 <script>
 DCLite.mount(document.querySelector('[data-dc-root]'), Component);
 window.DatePicker && DatePicker.init();
-window.PaxPicker && PaxPicker.init(); window.FormHelpers && FormHelpers.init();
+window.PaxPicker && PaxPicker.init(); window.FormHelpers && FormHelpers.init(); window.Currency && Currency.init();
 I18N.init();
 
 </script>

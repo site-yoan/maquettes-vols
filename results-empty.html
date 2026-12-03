@@ -94,10 +94,12 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 <div style="padding:20px 28px 28px;border-top:1px solid #D5DEE8;display:flex;flex-direction:column;gap:12px"><div><div style="font:700 18px 'Space Grotesk',sans-serif;margin-bottom:4px">Être prévenu d'un vol direct</div><div style="font-size:14px;color:#4A5D73;line-height:1.5">Nous vous écrivons dès qu'un vol direct {{ routeShort }} apparaît à cette date ou à une date voisine.</div></div>
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end"><div style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px"><label for="al" style="font-size:13px;font-weight:600;color:#4A5D73">Votre e-mail</label><input id="al" type="text" value="" style="min-height:48px;box-sizing:border-box;width:100%;border:1px solid #9FB0C2;border-radius:8px;padding:0 12px;font:500 16px Inter,sans-serif;color:#0F1F33"></div><a href="#" style="min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:8px;background:#F28C28;color:#0F1F33;text-decoration:none;font-weight:700;font-size:16px;flex:0 0 auto" class="btn">Créer l'alerte prix</a></div></div>
 </main></div></div></div>
-
+<footer style="background:#0F1F33;color:#BFD6EE;font:14px Inter,sans-serif"><div style="max-width:1200px;margin:0 auto;padding:20px 24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center"><span>© [MARQUE]</span><nav aria-label="Informations légales" style="display:flex;flex-wrap:wrap;gap:0 20px"><a href="terms.html" style="color:#fff;padding:12px 0">Conditions générales de vente</a><a href="privacy.html" style="color:#fff;padding:12px 0">Politique de confidentialité</a><a href="legal.html" style="color:#fff;padding:12px 0">Mentions légales</a></nav></div></footer>
 </div>
 <script src="dc-lite.js"></script>
+<script src="i18n-extra.js"></script>
 <script src="i18n.js"></script>
+<script src="currency.js"></script>
 <script src="datepicker.js"></script>
 <script src="paxpicker.js"></script>
 <script src="forms.js"></script>
@@ -165,8 +167,8 @@ fares() {
 paxOut() {
   const f = this.fares(), p = f.p, o = {};
   const pr = (x) => p.a * x + p.c * Math.round(x * 0.75) + p.i * Math.round(x * 0.1);
-  let name = '';
-  try { name = window.localStorage.getItem('p1name') || ''; } catch (e) {}
+  let name = '', names = {};
+  try { name = window.localStorage.getItem('p1name') || ''; names = JSON.parse(window.localStorage.getItem('pnames') || '{}') || {}; } catch (e) {}
   Object.assign(o, { paxLabel: p.label, paxLine: p.line, cabinLabel: p.cabin, tkStr: this.money(f.tk), txStr: this.money(f.tx), feStr: this.money(f.fe), subStr: this.money(f.sub),
     insStr: this.money(f.it), grandStr: this.money(f.grand), grandDec: this.fmt(f.grand) + ',00', hasIns: f.ins !== 'none', noIns: f.ins === 'none',
     insName: f.ins === 'plus' ? 'Complète' : f.ins === 'ess' ? 'Essentielle' : '', travelers: p.n, payLabelStatic: 'Payer ' + this.money(f.grand),
@@ -179,7 +181,7 @@ paxOut() {
     o['pRow' + k] = k <= p.n;
     o['pLabel' + k] = 'Passager ' + k + ' · ' + (kinds[k - 1] || 'Adulte');
     o['pBtn' + k] = 'Ajouter le passager ' + k;
-    o['pName' + k] = k === 1 && name ? name : '[PRÉNOM NOM]';
+    o['pName' + k] = k === 1 && name ? name : (names[k] || '[PRÉNOM NOM]');
   }
   return o;
 }
@@ -197,7 +199,7 @@ return this.destOut();
 <script>
 DCLite.mount(document.querySelector('[data-dc-root]'), Component);
 window.DatePicker && DatePicker.init();
-window.PaxPicker && PaxPicker.init(); window.FormHelpers && FormHelpers.init();
+window.PaxPicker && PaxPicker.init(); window.FormHelpers && FormHelpers.init(); window.Currency && Currency.init();
 I18N.init();
 
 </script>

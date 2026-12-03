@@ -85,7 +85,7 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 <label style="display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:10px;border:2px solid {{ border_plus }};background:{{ bg_plus }};cursor:pointer;min-height:44px"><input type="radio" name="ins" value="plus" checked="{{ chk_plus }}" onChange="{{ pick_plus }}" style="margin-top:4px"><span style="flex:1"><strong style="font-size:16px">Complète</strong><span style="display:block;font-size:14px;color:#4A5D73;line-height:1.5">L'Essentielle, plus assistance médicale, rapatriement et retard de vol.</span></span><span style="text-align:right;font-size:14px;white-space:nowrap"><strong style="display:block;font-size:16px">{{ plusPer }}</strong><span style="color:#4A5D73">{{ plusTot }}</span></span></label></div>
 <p id="insm" aria-live="polite" style="margin:0;min-height:18px;font-size:13px;font-weight:600;color:#C62828">{{ insMsg }}</p></section>
 <section style="padding:24px 28px;border-top:1px solid #D5DEE8;display:flex;flex-direction:column;gap:6px"><h2 style="margin:0 0 4px;font:700 20px 'Space Grotesk',sans-serif">Conditions</h2><p style="margin:0 0 6px;font-size:14px;color:#4A5D73;line-height:1.5">Modification : [CONDITIONS DU TARIF]. Annulation : [CONDITIONS DU TARIF]. Bagages : 1 bagage cabine + 1 bagage en soute 23 kg par adulte.</p>
-<div><label style="display:flex;gap:10px;align-items:flex-start;min-height:44px;font-size:15px;line-height:1.5;padding:8px 10px;border-radius:8px;border:2px solid {{ be_acc1 }};background:{{ bb_acc1 }}"><input type="checkbox" id="acc1" onChange="{{ on_acc1 }}" aria-describedby="acc1m" aria-invalid="{{ inv_acc1 }}" style="margin-top:4px;width:18px;height:18px;flex:none"><span>J'ai lu et j'accepte les conditions générales de vente [CGV À FOURNIR] et les conditions du tarif choisi.</span></label><p id="acc1m" aria-live="polite" style="margin:2px 0 0 10px;min-height:18px;font-size:13px;font-weight:600;color:#C62828">{{ msg_acc1 }}</p></div>
+<div><label style="display:flex;gap:10px;align-items:flex-start;min-height:44px;font-size:15px;line-height:1.5;padding:8px 10px;border-radius:8px;border:2px solid {{ be_acc1 }};background:{{ bb_acc1 }}"><input type="checkbox" id="acc1" onChange="{{ on_acc1 }}" aria-describedby="acc1m" aria-invalid="{{ inv_acc1 }}" style="margin-top:4px;width:18px;height:18px;flex:none"><span>J'ai lu et j'accepte les <a href='terms.html' target='_blank' rel='noopener'>conditions générales de vente</a> (version 1.0), la <a href='privacy.html' target='_blank' rel='noopener'>politique de confidentialité</a> (version 1.0) et les conditions du tarif choisi.</span></label><p id="acc1m" aria-live="polite" style="margin:2px 0 0 10px;min-height:18px;font-size:13px;font-weight:600;color:#C62828">{{ msg_acc1 }}</p></div>
 <sc-if value="{{ showAcc2 }}" hint-placeholder-val="{{ false }}"><div><label style="display:flex;gap:10px;align-items:flex-start;min-height:44px;font-size:15px;line-height:1.5;padding:8px 10px;border-radius:8px;border:2px solid {{ be_acc2 }};background:{{ bb_acc2 }}"><input type="checkbox" id="acc2" onChange="{{ on_acc2 }}" aria-describedby="acc2m" aria-invalid="{{ inv_acc2 }}" style="margin-top:4px;width:18px;height:18px;flex:none"><span>J'ai pris connaissance du document d'information de l'assurance [DOCUMENT D'INFORMATION À FOURNIR].</span></label><p id="acc2m" aria-live="polite" style="margin:2px 0 0 10px;min-height:18px;font-size:13px;font-weight:600;color:#C62828">{{ msg_acc2 }}</p></div></sc-if></section>
 <section style="padding:24px 28px;border-top:1px solid #D5DEE8;display:flex;flex-direction:column;gap:10px"><p aria-live="polite" style="margin:0;min-height:20px;font-size:14px;font-weight:600;color:#C62828">{{ summaryMsg }}</p><button type="button" class="btn" onClick="{{ onNext }}" disabled="{{ busy }}" aria-busy="{{ busyStr }}" style="position:relative;overflow:hidden;min-height:56px;width:100%;border:0;border-radius:10px;background:#F28C28;color:#0F1F33;font:700 17px Inter,sans-serif;cursor:pointer;"><sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><span class="bar" aria-hidden="true"><i></i></span></sc-if><span style="position:relative">{{ nextLabel }}</span></button><div style="font-size:13px;color:#4A5D73;text-align:center">Vous ne payez qu'à l'étape suivante.</div></section>
 </div></main>
@@ -97,10 +97,12 @@ button,a{cursor:pointer}.btn:disabled{transform:none!important;box-shadow:none!i
 <sc-if value="{{ hasIns }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;"><span>Assurance voyage · {{ insName }}</span><span>{{ insStr }}</span></div></sc-if>
 <hr style="border:0;border-top:1px solid #D5DEE8;width:100%;margin:2px 0"><div style="display:flex;justify-content:space-between;align-items:baseline"><strong>Total à régler</strong><span style="font:700 26px 'Space Grotesk',sans-serif;color:#B85C00">{{ grandStr }}</span></div></aside>
 </div></div>
-
+<footer style="background:#0F1F33;color:#BFD6EE;font:14px Inter,sans-serif"><div style="max-width:1200px;margin:0 auto;padding:20px 24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center"><span>© [MARQUE]</span><nav aria-label="Informations légales" style="display:flex;flex-wrap:wrap;gap:0 20px"><a href="terms.html" style="color:#fff;padding:12px 0">Conditions générales de vente</a><a href="privacy.html" style="color:#fff;padding:12px 0">Politique de confidentialité</a><a href="legal.html" style="color:#fff;padding:12px 0">Mentions légales</a></nav></div></footer>
 </div>
 <script src="dc-lite.js"></script>
+<script src="i18n-extra.js"></script>
 <script src="i18n.js"></script>
+<script src="currency.js"></script>
 <script src="datepicker.js"></script>
 <script src="paxpicker.js"></script>
 <script src="forms.js"></script>
@@ -168,8 +170,8 @@ fares() {
 paxOut() {
   const f = this.fares(), p = f.p, o = {};
   const pr = (x) => p.a * x + p.c * Math.round(x * 0.75) + p.i * Math.round(x * 0.1);
-  let name = '';
-  try { name = window.localStorage.getItem('p1name') || ''; } catch (e) {}
+  let name = '', names = {};
+  try { name = window.localStorage.getItem('p1name') || ''; names = JSON.parse(window.localStorage.getItem('pnames') || '{}') || {}; } catch (e) {}
   Object.assign(o, { paxLabel: p.label, paxLine: p.line, cabinLabel: p.cabin, tkStr: this.money(f.tk), txStr: this.money(f.tx), feStr: this.money(f.fe), subStr: this.money(f.sub),
     insStr: this.money(f.it), grandStr: this.money(f.grand), grandDec: this.fmt(f.grand) + ',00', hasIns: f.ins !== 'none', noIns: f.ins === 'none',
     insName: f.ins === 'plus' ? 'Complète' : f.ins === 'ess' ? 'Essentielle' : '', travelers: p.n, payLabelStatic: 'Payer ' + this.money(f.grand),
@@ -182,7 +184,7 @@ paxOut() {
     o['pRow' + k] = k <= p.n;
     o['pLabel' + k] = 'Passager ' + k + ' · ' + (kinds[k - 1] || 'Adulte');
     o['pBtn' + k] = 'Ajouter le passager ' + k;
-    o['pName' + k] = k === 1 && name ? name : '[PRÉNOM NOM]';
+    o['pName' + k] = k === 1 && name ? name : (names[k] || '[PRÉNOM NOM]');
   }
   return o;
 }
@@ -229,7 +231,7 @@ renderVals() {
     if (this.state && this.state.busy) return;
     const c = this.chosen(), ok = c !== '' && !!(this.state && this.state.acc1) && !((c === 'ess' || c === 'plus') && !(this.state && this.state.acc2));
     if (!ok) { this.setState({ attempted: true }); return; }
-    try { window.localStorage.setItem('accepted', '1'); } catch (e) {}
+    try { window.localStorage.setItem('accepted', '1'); window.localStorage.setItem('consent', JSON.stringify({ terms: '1.0', privacy: '1.0', at: new Date().toISOString() })); } catch (e) {}
     this.setState({ busy: true, attempted: true });
     setTimeout(() => { window.location.href = 'payment.html'; }, 700);
   };
@@ -241,7 +243,7 @@ renderVals() {
 <script>
 DCLite.mount(document.querySelector('[data-dc-root]'), Component);
 window.DatePicker && DatePicker.init();
-window.PaxPicker && PaxPicker.init(); window.FormHelpers && FormHelpers.init();
+window.PaxPicker && PaxPicker.init(); window.FormHelpers && FormHelpers.init(); window.Currency && Currency.init();
 I18N.init();
 
 </script>

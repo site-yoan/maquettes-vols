@@ -135,6 +135,7 @@
     "Choisissez votre date de départ": "Choose your departure date", "Choisissez votre date de retour": "Choose your return date",
     "lun": "Mon", "mar": "Tue", "mer": "Wed", "jeu": "Thu", "ven": "Fri", "sam": "Sat", "dim": "Sun"
   };
+  if (window.I18N_EXTRA) { for (var xk in window.I18N_EXTRA) D[xk] = window.I18N_EXTRA[xk]; }
 
 
   Object.assign(D, {
@@ -307,6 +308,7 @@
     [/^(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) (\d{4})$/, function (m, mo, y) { return FULL[mo] + ' ' + y; }],
     [/^dès (.+)$/, 'from $1']
   ];
+  if (window.I18N_RULES) { for (var xr = 0; xr < window.I18N_RULES.length; xr++) R.unshift(window.I18N_RULES[xr]); }
 
   /* ---------- tokens applied to every string ---------- */
   var PH = { '[MARQUE]': '[BRAND]', '[PRIX]': '[PRICE]', '[RÉFÉRENCE]': '[REFERENCE]', '[PRÉNOM NOM]': '[FIRST LAST NAME]', '[N° BILLET]': '[TICKET NO.]', '[CONDITIONS DU TARIF]': '[FARE CONDITIONS]', '[DATE DU PAIEMENT]': '[PAYMENT DATE]', '[CANAL ET HORAIRES À DÉFINIR]': '[CHANNEL AND HOURS TBD]', '[PRESTATAIRE DE PAIEMENT À CHOISIR]': '[PAYMENT PROVIDER TBD]', '[CGV À FOURNIR]': '[TERMS OF SALE TO BE PROVIDED]', '[MENTIONS LÉGALES À FOURNIR]': '[LEGAL NOTICE TO BE PROVIDED]', '[ASSUREUR À CHOISIR]': '[INSURER TBD]', '[DOCUMENT D\'INFORMATION À FOURNIR]': '[INFORMATION DOCUMENT TO BE PROVIDED]', '[N° DE CONTRAT]': '[POLICY NUMBER]', '[MÉTHODE DE VÉRIFICATION À DÉFINIR]': '[VERIFICATION METHOD TBD]' };
