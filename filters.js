@@ -125,6 +125,8 @@
       });
     });
     order(); sync();
+    var ds = $('.dscroll'), sel = ds && $('.chipd[style*="background:#0B3C75"]', ds);
+    if (sel && ds.scrollWidth > ds.clientWidth) ds.scrollLeft = sel.offsetLeft - (ds.clientWidth - sel.offsetWidth) / 2;
   }
   window.ResultFilters = { init: init };
 })();

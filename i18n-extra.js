@@ -201,6 +201,7 @@ window.I18N_EXTRA = {
 "✕ Ajoutez un commentaire (10 caractères minimum)": "✕ Add a comment (10 characters minimum)",
 "✕ Cochez la case pour confirmer": "✕ Tick the box to confirm",
 "Indiquez une adresse e-mail valide.": "Enter a valid email address.",
+"Modifier": "Edit",
 "Filtres rapides": "Quick filters",
 "Tout effacer": "Clear all",
 "Fermer les filtres": "Close filters",
