@@ -29,3 +29,6 @@ Les choix sont conservés d'une page à l'autre dans le navigateur (localStorage
 
 ## Page résultats (4 déc.)
 Les filtres sont cachés derrière le bouton « Filtres » (panneau sur place sur ordinateur, tiroir plein écran sur mobile). « Direct » et « Moins de 600 € » sont des raccourcis. Le tri et les filtres agissent sur les 4 vols de démonstration. Chaque carte a « Détails du tarif ».
+
+## Passagers (4 déc.)
+L'étape Passagers demande aussi, pour chaque voyageur : sexe, nationalité, numéro de passeport, date d'expiration (au moins 6 mois après le retour) et pays de délivrance. Ces données restent dans la page (rien n'est enregistré). Les formalités de visa sont à cadrer avec l'agence.

@@ -39,7 +39,7 @@
   function scan(n) {
     var el = n.nodeType === 3 ? n.parentElement : n;
     if (!el || !el.closest) return;
-    var s = el.closest('[role=status],[aria-live]');
+    var s = el.closest('[role=status]');
     if (s && /^\s*✓/.test(s.textContent || '')) pop(s);
   }
   new MutationObserver(function (list) { list.forEach(function (m) { scan(m.target); m.addedNodes && m.addedNodes.forEach(scan); }); })
