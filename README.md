@@ -26,3 +26,6 @@ Toutes les pages s'adaptent à la taille de l'écran (téléphone, tablette, ord
 - Toutes les données sont fictives ; les textes entre crochets (`[MARQUE]`, `[CGV À FOURNIR]`…) sont à remplacer.
 
 Les choix sont conservés d'une page à l'autre dans le navigateur (localStorage).
+
+## Page résultats (4 déc.)
+Les filtres sont cachés derrière le bouton « Filtres » (panneau sur place sur ordinateur, tiroir plein écran sur mobile). « Direct » et « Moins de 600 € » sont des raccourcis. Le tri et les filtres agissent sur les 4 vols de démonstration. Chaque carte a « Détails du tarif ».
