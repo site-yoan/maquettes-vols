@@ -195,5 +195,23 @@
   });
   document.addEventListener('submit', function () { setTimeout(focusInvalid, 120); });
 
-  window.FormHelpers = { init: function () { initDob(); } };
+  /* ---------- 3. date fields: type digits only, the slashes are added automatically ---------- */
+  var DATE_SEL = 'input[id$="dob"],input[id$="pexp"]';
+  function fmtDate(v) {
+    var d = String(v || '').replace(/\D/g, '').slice(0, 8);
+    return d.slice(0, 2) + (d.length > 2 ? '/' + d.slice(2, 4) : '') + (d.length > 4 ? '/' + d.slice(4) : '');
+  }
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!el || !el.matches || !el.matches(DATE_SEL)) return;
+    var f = fmtDate(el.value);
+    if (el.value !== f) { el.value = f; try { el.setSelectionRange(f.length, f.length); } catch (x) {} }
+  }, true); /* capture: runs before the page's own input handler, which then reads the formatted value */
+  function initDates() {
+    Array.prototype.forEach.call(document.querySelectorAll(DATE_SEL), function (el) {
+      el.setAttribute('inputmode', 'numeric'); el.setAttribute('maxlength', '10'); el.setAttribute('autocomplete', 'off');
+    });
+  }
+
+  window.FormHelpers = { init: function () { initDob(); initDates(); } };
 })();
