@@ -202,6 +202,7 @@ window.I18N_EXTRA = {
 "✕ Cochez la case pour confirmer": "✕ Tick the box to confirm",
 "Indiquez une adresse e-mail valide.": "Enter a valid email address.",
 "Modifier": "Edit",
+"Prix des dates proches": "Prices for nearby dates",
 "Filtres rapides": "Quick filters",
 "Tout effacer": "Clear all",
 "Fermer les filtres": "Close filters",
